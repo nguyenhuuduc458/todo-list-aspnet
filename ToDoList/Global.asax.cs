@@ -13,6 +13,7 @@ namespace ToDoList
         {
             AreaRegistration.RegisterAllAreas();
             UnityConfig.RegisterComponents();
+
             RouteConfig.RegisterRoutes(RouteTable.Routes);
         }
     }

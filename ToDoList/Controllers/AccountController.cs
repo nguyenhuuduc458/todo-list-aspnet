@@ -37,5 +37,9 @@ namespace ToDoList.Controllers
             return false;
         }
 
+        public ActionResult Logout()
+        {
+            return RedirectToAction("Index", "Account");
+        }
     }
 }

@@ -1,7 +1,7 @@
 # ToDo list app
 > Subject: building software according to model classification model
 
-> Description: The app includes some main functions such as booking a tour, choosing a place to visit, etc
+> Make a task list, mark the completed tasks, modify next day's to-do list
 
 ### Prerequisites
 
@@ -9,10 +9,11 @@
 - Have a basic knowledge of the `C# programming language`
 - Familiar with `Visual Studio IDE`
 - Proficient in using `SQL server`
+- Knowledge of Entity Framework library and database first concept
 
 ### Clone
 
-- Clone this repository to your local machine using  `https://gitlab.com/nguyenhuuduc458/PhanLop.git`
+- Clone this repository to your local machine using  `https://gitlab.com/nguyenhuuduc458/todolistapp.git`
 
 ### Team 
 > Nguyễn Hữu Đức 

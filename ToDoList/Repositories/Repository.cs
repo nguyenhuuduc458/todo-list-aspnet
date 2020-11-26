@@ -1,57 +1,62 @@
-﻿//using System;
-//using System.Collections.Generic;
-//using System.Linq;
-//using System.Linq.Expressions;
-//using Microsoft.EntityFramework;
-//namespace ToDoList.Repositories
-//{
-//    public class Repository<T> where T: class
-//    {
-//        protected DbContext Context { get; private set; }
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Data.Entity;
+using ToDoList.Models;
 
-//        public Repository(DbContext context)
-//        {
-//            Context = context;
-//        }
-//        public void Add(T Entity)
-//        {
-//            Context.Set<T>().Add(Entity);
-//        }
+namespace ToDoList.Repositories
+{
+    public class Repository<T> where T : class
+    {
+        protected readonly DbContext Context;
 
-//        public void AddRange(IEnumerable<T> Entities)
-//        {
-//            Context.Set<T>().AddRange(Entities);
-//        }
+        public Repository()
+        {
+            Context = new ToDoListEntities();
+        }
+        public void Add(T Entity)
+        {
+            Context.Set<T>().Add(Entity);
+            complete();
+        }
 
-//        public IEnumerable<T> Find(Expression<Func<T, bool>> predicate)
-//        {
-//            return Context.Set<T>().Where(predicate);
-//        }
+        public void AddRange(IEnumerable<T> Entities)
+        {
+            Context.Set<T>().AddRange(Entities);
+            complete();
+        }
 
-//        public IEnumerable<T> GetAll()
-//        {
-//            return Context.Set<T>().ToList();
-//        }
+        public IEnumerable<T> Find(Expression<Func<T, bool>> predicate)
+        {
+            return Context.Set<T>().Where(predicate);
+        }
 
-//        public T GetById(int id)
-//        {
-//            return Context.Set<T>().Find(id);
-//        }
+        public IEnumerable<T> GetAll()
+        {
+            return Context.Set<T>().ToList();
+        }
 
-//        public void Remove(T Entity)
-//        {
-//            Context.Set<T>().Remove(Entity);
-//        }
+        public T GetById(int id)
+        {
+            return Context.Set<T>().Find(id);
+        }
 
-//        public void RemoveRange(IEnumerable<T> Entities)
-//        {
-//            Context.Set<T>().RemoveRange(Entities);
-//        }
+        public void Remove(T Entity)
+        {
+            Context.Set<T>().Remove(Entity);
+            complete();
+        }
 
-//        public void Update(T Entity)
-//        {
-//            Context.Set<T>().Update(Entity);
-//        }
+        public void RemoveRange(IEnumerable<T> Entities)
+        {
+            Context.Set<T>().RemoveRange(Entities);
+            complete();
+        }
 
-//    }
-//}
+        public void complete()
+        {
+            Context.SaveChanges();
+        }
+    }
+}

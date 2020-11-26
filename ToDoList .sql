@@ -1,0 +1,120 @@
+﻿-- Drop database if exists
+USE master
+IF EXISTS ( SELECT * FROM sys.databases WHERE name = 'ToDoList' )
+DROP DATABASE ToDoList
+
+-- Create database
+CREATE DATABASE ToDoList
+USE ToDoList
+
+CREATE TABLE TaskStatus
+(
+	Id INT IDENTITY(1,1),
+	StatusName NVARCHAR(50) NOT NULL,
+	PRIMARY KEY (Id)
+)
+
+CREATE TABLE Role
+(
+	Id INT IDENTITY (1,1),
+	RoleName NVARCHAR(50) NOT NULL,
+	_Description NVARCHAR(255),
+	PRIMARY KEY (Id)
+)
+
+CREATE TABLE Employee
+(
+	Id INT IDENTITY(1,1),
+	Name NVARCHAR(50) NOT NULL,
+	BirthDate DATE NOT NULL,
+	Gender NVARCHAR(4) NOT NULL,
+	Email VARCHAR(255) NOT NULL,
+	_Password VARCHAR(255) NOT NULL,
+	IsActive BIT DEFAULT 0,			-- 0: not active, 1: active
+	RoleId INT NOT NULL,
+	PRIMARY KEY (Id),
+	CONSTRAINT FK_EMPLOYEE_ROLE FOREIGN KEY(RoleId) References dbo.Role(Id)
+)
+
+CREATE TABLE Task
+(
+	Id INT IDENTITY(1,1),
+	Title NVARCHAR(255) NOT NULL,
+	StartDate DATETIME NOT NULL,
+	EndDate DATETIME NOT NULL,
+	Scope BIT NOT NULL,				-- 0: private, 1: public
+	StatusId INT NOT NULL,
+	FileId INT NOT NULL,
+	PRIMARY KEY (Id),
+	CONSTRAINT FK_TASK_TASKSTATUS FOREIGN KEY(StatusId) REFERENCES dbo.TaskStatus(Id) 
+)
+
+CREATE TABLE Comment
+(
+	Id INT IDENTITY(1,1),
+	Content NVARCHAR(255) NOT NULL,
+	EmployeeId INT NOT NULL,
+	TaskId INT NOT NULL,
+	PRIMARY KEY (Id),
+	CONSTRAINT FK_COMMENT_EMPLOYEE FOREIGN KEY(EmployeeId) REFERENCES dbo.Employee(Id),
+	CONSTRAINT FK_COMMENT_TASK FOREIGN KEY(TaskId) REFERENCES dbo.Task(Id)
+)
+
+CREATE TABLE Assignment
+(
+	Id INT IDENTITY(1, 1),
+	EmployeeId INT NOT NULL,
+	TaskId INT NOT NULL,
+	Duty NVARCHAR(50),
+	PRIMARY KEY (Id),
+	CONSTRAINT FK_ASSIGNMENT_EMPLOYEE FOREIGN KEY(EmployeeId) REFERENCES dbo.Employee(Id),
+	CONSTRAINT FK_ASSIGNMENT_TASK FOREIGN KEY(TaskId) REFERENCES dbo.Task(Id),
+)
+
+CREATE TABLE FileManager
+(
+	Id INT IDENTITY(1, 1),
+	_Path NVARCHAR(255) NOT NULL,
+	TaskId INT NOT NULL,
+	PRIMARY KEY (Id),
+	CONSTRAINT FK_FILEMANAGER_TASK FOREIGN KEY(TaskId) REFERENCES dbo.Task(Id)
+)
+
+CREATE TABLE TaskLog
+(
+	Id INT IDENTITY(1, 1),
+	EmployeeId INT NOT NULL,
+	TaskId INT NOT NULL,
+	Content NVARCHAR(255) NOT NULL,
+	_TimeStamp DATETIME NOT NULL,
+	PRIMARY KEY (Id),
+	CONSTRAINT FK_TASKLOG_EMPLOYEE FOREIGN KEY(EmployeeId) REFERENCES dbo.Employee(Id),
+	CONSTRAINT FK_TASKLOG_TASK FOREIGN KEY(TaskId) REFERENCES dbo.Task(Id)
+)
+
+/* INSERT DATAS */
+--TABLE TaskStatus
+INSERT INTO dbo.TaskStatus
+		( StatusName )
+VALUES  
+		( N'Đang làm'),
+		( N'Đã xong'),
+		( N'Trễ hạn')
+
+--TABLE Role
+INSERT INTO dbo.Role
+        ( RoleName, [_Description] )
+VALUES  
+        ( N'Lãnh đạo', N'Quản lý nhân viên, xem danh sách công việc'),
+		( N'Nhân viên', N'Lập danh sách các công việc, đánh dấu công việc hoặc chỉnh sửa danh sách công việc')
+
+--TABLE Employee
+select * from Employee
+INSERT INTO dbo.Employee 
+VALUES
+	(N'Nguyễn Hữu Đức', '10/04/1989', 'Nam', 'nguyenhuuduc458@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Phạm Minh Hiển', '26/06/1989', 'Nam', 'pmhien2703@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Mạc Vĩ Hào', '10/06/1989', 'Nam', 'mvhix9@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Hoàng Minh Triết', '10/07/1995', 'Nam', 'hoangminhtriet@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Lê Việt Hoàng', '10/08/1999', 'Nam', 'leviethoang@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Quản trị viên', '10/04/1999', 'Nam', 'root@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1)

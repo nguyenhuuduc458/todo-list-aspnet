@@ -1,44 +1,63 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Web;
 using System.Web.Mvc;
+using System.Web.SessionState;
+using ToDoList.Models;
+using ToDoList.Services;
 
 namespace ToDoList.Controllers
 {
+    [SessionState(SessionStateBehavior.Default)]
     public class AccountController : Controller
     {
+        private EmployeeService _service;
+        public AccountController()
+        {
+            _service = new EmployeeService();
+        }
+
+
         // GET: Account
         public ActionResult Index()
         {
+            if(Session["username"] != null)
+            {
+                return RedirectToAction("Index", "Home");
+
+            }
             return View();
         }
 
-        public string GetMd5hash(MD5 md5hash, string input)
+        [HttpPost]
+        public ActionResult Index([Bind(Include = "Email, C_Password")] Employee user)
         {
-            byte[] data = md5hash.ComputeHash(Encoding.UTF8.GetBytes(input));
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < data.Length; i++)
+            string username = user.Email;
+            string password = user.C_Password;
+            Employee employee = _service.Login(username, password);
+            if (employee == null)
             {
-                sb.Append(data[i].ToString("X2"));
+                @ViewData["Error"] = "Tên đăng nhập hoặc mật khẩu không hợp lệ";
+                return View();
             }
-            return sb.ToString();
-        }
-
-        public bool VerifyMd5Hash(MD5 md5hash, string input, string hash)
-        {
-            var hashOfInput = GetMd5hash(md5hash, input);
-            if (String.Compare(hash, hashOfInput) == 0)
+            else
             {
-                return true;
+               if(employee.IsActive == true)
+                {
+                    Session["name"] = employee.Name;
+                    Session["username"] = employee.Email;
+                    Session["role"] = Convert.ToString(employee.RoleId);
+                    return RedirectToAction("Index", "Home"); 
+                } else
+                {
+                    @ViewData["Error"] = "Tài khoản đã bị khóa";
+                    return View();
+                }
             }
-            return false;
         }
 
         public ActionResult Logout()
         {
+            Session.Clear();
+            Session.Abandon();
             return RedirectToAction("Index", "Account");
         }
     }

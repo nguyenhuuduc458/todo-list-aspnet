@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="0912acb7786d4a8baaa0b2c51b4d336f" Name="Diagram1">
+        <EntityTypeShape EntityType="ToDoListModel.Assignment" Width="1.5" PointX="5.25" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToDoListModel.Comment" Width="1.5" PointX="5.25" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToDoListModel.Employee" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToDoListModel.FileManager" Width="1.5" PointX="5.25" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToDoListModel.Role" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToDoListModel.sysdiagram" Width="1.5" PointX="7.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToDoListModel.Task" Width="1.5" PointX="3" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToDoListModel.TaskLog" Width="1.5" PointX="5.25" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToDoListModel.TaskStatu" Width="1.5" PointX="0.75" PointY="6.625" IsExpanded="true" />
+        <AssociationConnector Association="ToDoListModel.FK_ASSIGNMENT_EMPLOYEE" ManuallyRouted="false" />
+        <AssociationConnector Association="ToDoListModel.FK_ASSIGNMENT_TASK" ManuallyRouted="false" />
+        <AssociationConnector Association="ToDoListModel.FK_COMMENT_EMPLOYEE" ManuallyRouted="false" />
+        <AssociationConnector Association="ToDoListModel.FK_COMMENT_TASK" ManuallyRouted="false" />
+        <AssociationConnector Association="ToDoListModel.FK_EMPLOYEE_ROLE" ManuallyRouted="false" />
+        <AssociationConnector Association="ToDoListModel.FK_TASKLOG_EMPLOYEE" ManuallyRouted="false" />
+        <AssociationConnector Association="ToDoListModel.FK_FILEMANAGER_TASK" ManuallyRouted="false" />
+        <AssociationConnector Association="ToDoListModel.FK_TASK_TASKSTATUS" ManuallyRouted="false" />
+        <AssociationConnector Association="ToDoListModel.FK_TASKLOG_TASK" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

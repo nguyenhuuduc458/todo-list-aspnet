@@ -11,6 +11,10 @@ namespace ToDoList.Controllers
         // GET: Home
         public ActionResult Index()
         {
+            if (Session["username"] == null)
+            {
+                return RedirectToAction("Index", "Account");
+            }
             return View();
         }
     }

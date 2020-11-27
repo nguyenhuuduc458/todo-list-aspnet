@@ -45,6 +45,8 @@ namespace ToDoList.Controllers
                     Session["name"] = employee.Name;
                     Session["username"] = employee.Email;
                     Session["role"] = Convert.ToString(employee.RoleId);
+                    Session["userId"] = Convert.ToString(employee.Id);
+
                     return RedirectToAction("Index", "Home"); 
                 } else
                 {

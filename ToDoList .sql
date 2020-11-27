@@ -44,7 +44,6 @@ CREATE TABLE Task
 	EndDate DATETIME NOT NULL,
 	Scope BIT NOT NULL,				-- 0: private, 1: public
 	StatusId INT NOT NULL,
-	FileId INT NOT NULL,
 	PRIMARY KEY (Id),
 	CONSTRAINT FK_TASK_TASKSTATUS FOREIGN KEY(StatusId) REFERENCES dbo.TaskStatus(Id) 
 )
@@ -109,12 +108,36 @@ VALUES
 		( N'Nhân viên', N'Lập danh sách các công việc, đánh dấu công việc hoặc chỉnh sửa danh sách công việc')
 
 --TABLE Employee
-select * from Employee
 INSERT INTO dbo.Employee 
 VALUES
 	(N'Nguyễn Hữu Đức', '10/04/1989', 'Nam', 'nguyenhuuduc458@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
-	(N'Phạm Minh Hiển', '26/06/1989', 'Nam', 'pmhien2703@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Phạm Minh Hiển', '12/06/1989', 'Nam', 'pmhien2703@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Mạc Vĩ Hào', '10/06/1989', 'Nam', 'mvhix9@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Hoàng Minh Triết', '10/07/1995', 'Nam', 'hoangminhtriet@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Lê Việt Hoàng', '10/08/1999', 'Nam', 'leviethoang@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Quản trị viên', '10/04/1999', 'Nam', 'root@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1)
+
+--TABLE TASK
+INSERT INTO dbo.Task
+VALUES 
+	(N'Cập nhật database', '10/04/2020 08:30:00 AM', '10/16/2020 08:30:00 AM', 0,1),
+	(N'Sửa báo cáo thống kê', '12/04/2020 08:30:00 AM', '12/07/2020 08:30:00 AM', 0,1),
+	(N'Thống kê hàng tồn', '12/04/2020 08:30:00', '12/07/2020 08:30:00', 0,1),
+	(N'Lập báo cáo nhập hàng','12/04/2020 08:30:00', '12/07/2020 08:30:00', 0,1),
+	(N'Lập báo cáo lương nhân viên','12/04/2020 08:30:00', '12/07/2020 08:30:00', 0,1)
+
+--TABLE ASSIGNMENT
+INSERT INTO dbo.Assignment
+VALUES 
+	(5, 5, null),
+	(5, 6, null),
+	(5, 7, null),
+	(6, 5, null),
+	(6, 8, null),
+	(6, 9, null)
+	select * from Assignment
+	select * from task
+	select * from TaskStatus
+	select * from TaskLog
+	select * from employee
+

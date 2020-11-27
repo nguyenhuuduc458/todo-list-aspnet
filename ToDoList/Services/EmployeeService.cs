@@ -8,12 +8,13 @@ using System.Web;
 using System.Web.Mvc;
 using ToDoList.Models;
 using ToDoList.Repositories;
+using ToDoList.ViewModel;
 
 namespace ToDoList.Services
 {
     public class EmployeeService
     {
-
+        private int pageSize = 3;
         private EmployeeRepository employeeRepository;
 
         public EmployeeService()
@@ -27,7 +28,7 @@ namespace ToDoList.Services
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < data.Length; i++)
             {
-                sb.Append(data[i].ToString("X2"));
+                sb.Append(data[i].ToString("x2"));
             }
             return sb.ToString();
         }
@@ -47,16 +48,16 @@ namespace ToDoList.Services
             MD5 md5 = MD5.Create();
             var hashPassword = GetMd5hash(md5, password);
 
-            Expression<Func<Employee, bool>> predicate = m => m.Email.Equals(username) && m.C_Password.Equals(hashPassword);
+            Expression<Func<Employee, bool>> predicate = m => m.Email.Equals(username) && m.C_Password.ToLower().Equals(hashPassword.ToLower());
             Employee employee = employeeRepository.Find(predicate).FirstOrDefault();
 
             return employee == null ? null : employee;
         }
 
-        public IEnumerable<Employee> getAllEmployee(string sortOrder, string filter)
+        public EmployeeIndexVM getAllEmployee(string sortOrder, string filter, int pageIndex)
         {
             Expression<Func<Employee, bool>> predicate = m => m.RoleId == 2;
-
+           
             if(!String.IsNullOrEmpty(filter))
             {
                 predicate = m => m.Name.ToLower().Contains(filter.ToLower());    
@@ -79,7 +80,11 @@ namespace ToDoList.Services
                     employees = employees.OrderBy(e => e.Email);
                     break;
             }
-            return employees.ToList();
+
+            return new EmployeeIndexVM
+            {
+                Employees = PaginatedList<Employee>.Create(employees.ToList(), pageIndex, pageSize)
+            };
 
         }
 
@@ -93,5 +98,52 @@ namespace ToDoList.Services
             employeeRepository.complete();
         } 
 
+        public void createEmployee(Employee employee)
+        {
+            employee.C_Password = GetMd5hash(MD5.Create(), "123456");
+            employee.IsActive = true;
+            employeeRepository.Add(employee);
+        }
+
+        public bool isExistEmail(string email, int? id)
+        {
+            var employees = employeeRepository.GetAll();
+            foreach(Employee employee in employees) {
+                if (id != null) {
+                    if (employee.Email.Equals(email) && id == employee.Id)
+                    {
+                        return false;
+                    } else if(employee.Email.Equals(email) && id != employee.Id)
+                    {
+                        return true;
+                    }
+                } else
+                {
+                    if (employee.Email.Equals(email))
+                    {
+                        return true;
+                    }
+                }
+               
+            }
+            return false;
+        }
+
+        public Employee getById(int? id)
+        {
+            if (id == null) return new Employee();
+            return employeeRepository.GetById(id.GetValueOrDefault());
+        }
+
+        public void edit(Employee employee)
+        {
+            Employee e = getById(employee.Id);
+            if (e == null) return;
+            e.Name = employee.Name;
+            e.BirthDate = employee.BirthDate;
+            e.Gender = employee.Gender;
+            e.RoleId = employee.RoleId;
+            employeeRepository.complete();
+        }
     }
 }

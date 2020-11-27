@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using ToDoList.Models;
 using ToDoList.Services;
+using ToDoList.ViewModel;
 
 namespace ToDoList.Controllers
 {
@@ -17,26 +19,121 @@ namespace ToDoList.Controllers
             _service = new EmployeeService();
         }
 
-        public ActionResult Index(String sortOrder, String filter)
+        public ActionResult Index(string sortOrder,string searchString, string currentFilter,  int pageIndex = 1)
         {
+            ViewBag.currenSort = sortOrder;
             ViewBag.sortName = String.IsNullOrEmpty(sortOrder) ? "Name" : "";
             ViewBag.sortBirthDate = sortOrder == "Birthdate_desc" ? "Birthdate" : "Birthdate_desc";
-            ViewBag.filterValue = filter;
 
-            IEnumerable<Employee> employees = _service.getAllEmployee(sortOrder, filter);
-            if(Session["username"] == null)
+            if(searchString != null)
             {
-                return RedirectToAction("Index", "Account");
+                pageIndex = 1;
+            } else
+            {
+                searchString = currentFilter;
             }
-            return View(employees);
+
+            ViewBag.currentFilter = searchString;
+
+            if (Session["username"] != null && Session["role"].Equals("1"))
+            {
+                EmployeeIndexVM vm = _service.getAllEmployee(sortOrder, searchString, pageIndex);
+                return View(vm);
+            }
+                return RedirectToAction("Index", "Account");
+
+        }
+
+        public ActionResult Create()
+        {
+
+            if (Session["username"] != null && Session["role"].Equals("1"))
+            {
+                return View();
+            }
+            return RedirectToAction("Index", "Account");
+
         }
 
         [HttpPost]
+        public ActionResult Create([Bind(Include ="Name, Birthdate, Gender, Email, RoleId")]  Employee employee)
+        {
+            if (Session["username"] != null && Session["role"].Equals("1"))
+            {
+                if (ModelState.IsValid && !_service.isExistEmail(employee.Email, null))
+                {
+                    ViewBag.genderError = "";
+                    ViewBag.roleError = "";
+                    _service.createEmployee(employee);
+                    return RedirectToAction("Index", "Employee");
+                }
+                if (_service.isExistEmail(employee.Email, null))
+                {
+                    ViewBag.errorMessage = "Email is existed";
+                }
+                if (employee.Gender.Equals("0"))
+                {
+                    ViewBag.genderError = "Vui lòng chọn giới tính";
+                } else
+                {
+                    ViewBag.genderVal = employee.Gender;
+                }
+                if(employee.RoleId == 0 )
+                {
+                    ViewBag.roleError = "Vui lòng chọn chức vụ";
+                } else
+                {
+                    ViewBag.roleVal = employee.RoleId;
+                }
+                return View(employee);
+            }
+            return RedirectToAction("Index", "Account");
+            
+        }
+
+        public ActionResult Edit(int? id)
+        {
+            if(Session["username"] == null || id == 0)
+            {
+                return RedirectToAction("Index", "Account");
+            }
+            Employee employee = _service.getById(id);
+            if (employee == null)
+            {
+                return HttpNotFound();
+            }
+            ViewBag.genderVal = employee.Gender;
+            ViewBag.roleVal = employee.RoleId;
+            return View(employee);
+        }
+
+        [HttpPost] 
+        public ActionResult Edit([Bind(Include = "Id, Name, Birthdate, Gender, Email, RoleId")]  Employee employee)
+        {
+            if (ModelState.IsValid && !_service.isExistEmail(employee.Email, employee.Id ))
+            {
+                _service.edit(employee);
+                return RedirectToAction("Index");
+            }
+            if (_service.isExistEmail(employee.Email, employee.Id))
+            {
+                ViewBag.errorMessage = "Email is existed";
+            }
+            ViewBag.genderVal = employee.Gender;
+            ViewBag.roleVal = employee.RoleId;
+            return View(employee);
+        }
+        [HttpPost]
         public ActionResult lockAndUnlockUser(String userId, bool status)
         {
-            _service.lockAndUnlockUser(Int32.Parse(userId), status);
-            string message = !status ? "Đã khóa người dùng" : "Đã mở khóa người dùng";
-            return Json(new { Message = message});
+            if (Session["username"] != null && Session["role"].Equals("1"))
+            {
+                _service.lockAndUnlockUser(Int32.Parse(userId), status);
+                string message = !status ? "Đã khóa người dùng" : "Đã mở khóa người dùng";
+                return Json(new { Message = message });
+            }
+            return RedirectToAction("Index", "Account");
+
         }
     }
 }

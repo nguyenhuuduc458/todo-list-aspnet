@@ -1,0 +1,50 @@
+﻿using System;
+using System.Web.Mvc;
+using ToDoList.Services;
+using ToDoList.ViewModel;
+
+namespace ToDoList.Controllers
+{
+    public class TaskController : Controller
+    {
+        private TaskService _service;
+        public TaskController()
+        {
+            _service = new TaskService();
+        }
+
+        // GET: Task
+        public ActionResult Index(string searchString, string currentFilter, int pageIndex = 1)
+        {
+         
+            if (Session["userId"] != null)
+            {
+                int userId = Convert.ToInt32(Session["userId"]);
+                if (searchString != null)
+                {
+                    pageIndex = 1;
+                }
+                else
+                {
+                    searchString = currentFilter;
+                }
+                ViewBag.currentFilter = searchString;
+                TaskIndexVM vm = _service.getAllTaskOfUser(searchString, pageIndex, userId);
+                return View(vm);
+            }
+            return RedirectToAction("Index", "Account");
+        }
+
+        [HttpPost]
+        public ActionResult updateScopeOfTask(string taskId, bool scope)
+        {
+            if(Session["userId"] != null)
+            {
+                _service.updateScopeOfTask(Int32.Parse(taskId), scope);
+                string message = scope ? "Đã cập nhật trạng thái thành public " : "Đã cập nhật trạng thái thành private";
+                return Json(new { Message = message });
+            }
+            return RedirectToAction("Index", "Account");
+        }
+    }
+}

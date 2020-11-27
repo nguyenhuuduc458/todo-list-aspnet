@@ -29,7 +29,6 @@ namespace ToDoList.Models
         public System.DateTime EndDate { get; set; }
         public bool Scope { get; set; }
         public int StatusId { get; set; }
-        public int FileId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Assignment> Assignments { get; set; }

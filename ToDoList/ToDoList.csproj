@@ -191,7 +191,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
-    <Compile Include="Controllers\tam.cs" />
+    <Compile Include="Controllers\TaskController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -208,9 +208,6 @@
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Role.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\sysdiagram.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Task.cs">
@@ -238,10 +235,15 @@
       <DependentUpon>ToDoListDB.edmx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\AssignmentRepository.cs" />
     <Compile Include="Repositories\EmployeeRepository.cs" />
     <Compile Include="Repositories\Repository.cs" />
     <Compile Include="Repositories\TaskRepository.cs" />
     <Compile Include="Services\EmployeeService.cs" />
+    <Compile Include="Services\PaginatedList.cs" />
+    <Compile Include="Services\TaskService.cs" />
+    <Compile Include="ViewModel\EmployeeIndexVM.cs" />
+    <Compile Include="ViewModel\TaskIndexVM.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\web.config" />
@@ -258,12 +260,10 @@
     <Content Include="scripts\jquery-1.10.2.min.map" />
     <Content Include="Views\Shared\_QTMenu.cshtml" />
     <Content Include="Views\Employee\Index.cshtml" />
-    <Content Include="Views\tam\Create.cshtml" />
-    <Content Include="Views\tam\Delete.cshtml" />
-    <Content Include="Views\tam\Details.cshtml" />
-    <Content Include="Views\tam\Edit.cshtml" />
-    <Content Include="Views\tam\Index.cshtml" />
     <Content Include="Views\Shared\_IsActive.cshtml" />
+    <Content Include="Views\Employee\Create.cshtml" />
+    <Content Include="Views\Employee\Edit.cshtml" />
+    <Content Include="Views\Task\Index.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

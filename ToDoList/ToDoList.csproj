@@ -239,10 +239,13 @@
     <Compile Include="Repositories\EmployeeRepository.cs" />
     <Compile Include="Repositories\Repository.cs" />
     <Compile Include="Repositories\TaskRepository.cs" />
+    <Compile Include="Repositories\TaskStatusRepository.cs" />
     <Compile Include="Services\EmployeeService.cs" />
     <Compile Include="Services\PaginatedList.cs" />
     <Compile Include="Services\TaskService.cs" />
+    <Compile Include="Services\TaskStatusService.cs" />
     <Compile Include="ViewModel\EmployeeIndexVM.cs" />
+    <Compile Include="ViewModel\TaskCreateVM.cs" />
     <Compile Include="ViewModel\TaskIndexVM.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -264,6 +267,7 @@
     <Content Include="Views\Employee\Create.cshtml" />
     <Content Include="Views\Employee\Edit.cshtml" />
     <Content Include="Views\Task\Index.cshtml" />
+    <Content Include="Views\Task\Create.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -14,10 +14,12 @@ namespace ToDoList.Services
         int pageSize = 3;
         private TaskRepository taskRepository;
         private AssignmentRepository assignmentRepository;
+        private TaskStatusRepository taskStatusRepository;
         public TaskService()
         {
             taskRepository = new TaskRepository();
             assignmentRepository = new AssignmentRepository();
+            taskStatusRepository = new TaskStatusRepository();
         }
 
         public TaskIndexVM getAllTaskOfUser(string filter, int pageIndex, int userId)
@@ -72,7 +74,24 @@ namespace ToDoList.Services
             Task task = taskRepository.GetById(taskId);
             task.Scope = scope;
             taskRepository.complete();
+        }
 
+        public TaskCreateVM getTaskCreateVM()
+        {
+            TaskCreateVM vm = new ViewModel.TaskCreateVM();
+            vm.taskStatus = taskStatusRepository.GetAll().ToList();
+            return vm;
+        }
+
+        //===================TEST - HIỂN
+        public List<TaskStatu> GetAll()
+        {
+            return taskStatusRepository.GetAll().ToList();
+        }
+
+        public void Add(Task task)
+        {
+            taskRepository.Add(task);
         }
     }
 }

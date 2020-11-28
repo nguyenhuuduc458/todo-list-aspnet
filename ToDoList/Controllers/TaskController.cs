@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Web.Mvc;
+using ToDoList.Models;
 using ToDoList.Services;
 using ToDoList.ViewModel;
 
@@ -50,6 +52,28 @@ namespace ToDoList.Controllers
               
             }
             return RedirectToAction("Index", "Account");
+        }
+
+        public ActionResult Create()
+        {
+            if (Session["userId"] != null)
+            {
+                List<TaskStatu> taskStatus = _service.GetAll();
+
+                SelectList listStatus = new SelectList(taskStatus, "Id", "StatusName", 1);
+
+                ViewBag.listStatus = listStatus;
+                return View(new Task());
+
+            }
+            return RedirectToAction("Index", "Account");
+        }
+
+        [HttpPost]
+        public ActionResult Create(Task Task)
+        {
+            _service.Add(Task);
+            return RedirectToAction("Index", "Task");
         }
 
         [HttpPost]

@@ -19,18 +19,35 @@ namespace ToDoList.Controllers
          
             if (Session["userId"] != null)
             {
-                int userId = Convert.ToInt32(Session["userId"]);
-                if (searchString != null)
+                if(Session["role"] == "2")
                 {
-                    pageIndex = 1;
-                }
-                else
+                    int userId = Convert.ToInt32(Session["userId"]);
+                    if (searchString != null)
+                    {
+                        pageIndex = 1;
+                    }
+                    else
+                    {
+                        searchString = currentFilter;
+                    }
+                    ViewBag.currentFilter = searchString;
+                    TaskIndexVM vm = _service.getAllTaskOfUser(searchString, pageIndex, userId);
+                    return View(vm);
+                } else
                 {
-                    searchString = currentFilter;
+                    if (searchString != null)
+                    {
+                        pageIndex = 1;
+                    }
+                    else
+                    {
+                        searchString = currentFilter;
+                    }
+                    ViewBag.currentFilter = searchString;
+                    TaskIndexVM vm = _service.getAllTask(searchString, pageIndex);
+                    return View(vm);
                 }
-                ViewBag.currentFilter = searchString;
-                TaskIndexVM vm = _service.getAllTaskOfUser(searchString, pageIndex, userId);
-                return View(vm);
+              
             }
             return RedirectToAction("Index", "Account");
         }

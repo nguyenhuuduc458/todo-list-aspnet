@@ -38,10 +38,21 @@ namespace ToDoList.Services
 
         }
 
-        //public TaskIndexVM getAllTask(String filter, int pageIndex)
-        //{
-            
-        //}
+        public TaskIndexVM getAllTask(String filter, int pageIndex)
+        {
+            Expression<Func<Task, bool>> predicate = m => true;
+
+            if (!String.IsNullOrEmpty(filter))
+            {
+                predicate = m => m.Title.ToLower().Contains(filter.ToLower());
+            }
+            var tasks = taskRepository.Find(predicate);
+            return new TaskIndexVM
+            {
+                Tasks = PaginatedList<Task>.Create(tasks.ToList(), pageIndex, pageSize)
+            };
+        }
+
         public bool isExistsTaskOfUser(int userId)
         {
             var assignments = assignmentRepository.GetAll();

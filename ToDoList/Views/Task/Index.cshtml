@@ -1,8 +1,15 @@
 ﻿@model ToDoList.ViewModel.TaskIndexVM
 @{
+    if(Session["role"].Equals("2"))
+    {
+        ViewBag.h3 = "Bảng quản lý công việc cá nhân";
+    } else
+    {
+        ViewBag.h3 = "Bảng quản lý công việc của tất cả các nhân viên";
+    }
     ViewBag.Title = "Quản lý công việc";
 }
-<h3>Bảng công việc cá nhân</h3>
+<h3>@ViewBag.h3</h3>
     <p>
         @Html.ActionLink("Thêm công việc", "Create")
     </p>

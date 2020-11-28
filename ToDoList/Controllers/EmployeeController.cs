@@ -117,7 +117,7 @@ namespace ToDoList.Controllers
             }
             if (_service.isExistEmail(employee.Email, employee.Id))
             {
-                ViewBag.errorMessage = "Email is existed";
+                ViewBag.errorMessage = "Email đã tồn tại vui lòng nhập địa chỉ email khác";
             }
             ViewBag.genderVal = employee.Gender;
             ViewBag.roleVal = employee.RoleId;

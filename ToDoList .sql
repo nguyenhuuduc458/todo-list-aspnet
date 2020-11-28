@@ -135,6 +135,7 @@ VALUES
 	(6, 5, null),
 	(6, 8, null),
 	(6, 9, null)
+
 	select * from Assignment
 	select * from task
 	select * from TaskStatus

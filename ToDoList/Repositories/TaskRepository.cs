@@ -25,5 +25,59 @@ namespace ToDoList.Repositories
                         
             return tasks;
         }
+
+        public List<EmployeeAssignWorkModel> getEmployeeAssignToTask(int taskId)
+        {
+            var employees = from e in context.Employees
+                            join a in context.Assignments
+                            on e.Id equals a.EmployeeId
+                            where a.TaskId == taskId
+                            select new EmployeeAssignWorkModel
+                            {
+                                Id = e.Id,
+                                Name = e.Name,
+                                Duty = a.Duty
+                            };
+            return employees.ToList();
+        }
+
+
+        public List<FileManager> loadFileOfTask(int taskId)
+        {
+            var files = from f in context.FileManagers
+                        where f.TaskId == taskId
+                        select f;
+            return files.ToList();
+        }
+
+        public IEnumerable<CommentModel> loadCommentOfTask(int taskId)
+        {
+            var comments = from m in context.Comments
+                           join e in context.Employees
+                           on m.EmployeeId equals e.Id
+                           where m.TaskId == taskId
+                           select new CommentModel
+                           {
+                               Name = e.Name, 
+                               Content = m.Content
+                           };
+
+            return comments.AsEnumerable().Reverse().ToList();
+        }
+
+        public List<TaskLogModel> loadTaskLogOfTask(int taskId)
+        {
+            var comments = from t in context.TaskLogs
+                           join e in context.Employees
+                           on t.EmployeeId equals e.Id
+                           where t.TaskId == taskId
+                           select new TaskLogModel
+                           {
+                               Name = e.Name,
+                               Content = t.Content,
+                               Timestamp = t.C_TimeStamp
+                           };
+            return comments.ToList();
+        }
     }
 }

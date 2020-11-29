@@ -201,13 +201,18 @@
     <Compile Include="Models\Comment.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CommentModel.cs" />
     <Compile Include="Models\Employee.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\EmployeeAssignWorkModel.cs" />
     <Compile Include="Models\FileManager.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Role.cs">
+      <DependentUpon>ToDoListDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagram.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Task.cs">
@@ -216,6 +221,7 @@
     <Compile Include="Models\TaskLog.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TaskLogModel.cs" />
     <Compile Include="Models\TaskStatu.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
@@ -236,12 +242,15 @@
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\AssignmentRepository.cs" />
+    <Compile Include="Repositories\CommentRepository.cs" />
     <Compile Include="Repositories\EmployeeRepository.cs" />
     <Compile Include="Repositories\Repository.cs" />
+    <Compile Include="Repositories\TaskLogRepsitory.cs" />
     <Compile Include="Repositories\TaskRepository.cs" />
     <Compile Include="Services\EmployeeService.cs" />
     <Compile Include="Services\PaginatedList.cs" />
     <Compile Include="Services\TaskService.cs" />
+    <Compile Include="ViewModel\DetailTaskVM.cs" />
     <Compile Include="ViewModel\EmployeeIndexVM.cs" />
     <Compile Include="ViewModel\TaskIndexVM.cs" />
   </ItemGroup>
@@ -264,6 +273,9 @@
     <Content Include="Views\Employee\Create.cshtml" />
     <Content Include="Views\Employee\Edit.cshtml" />
     <Content Include="Views\Task\Index.cshtml" />
+    <Content Include="Views\Task\Detail.cshtml" />
+    <Content Include="Views\Task\View.cshtml" />
+    <Content Include="Views\Shared\_CommentPartial.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

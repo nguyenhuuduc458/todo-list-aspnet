@@ -93,6 +93,7 @@ CREATE TABLE TaskLog
 
 /* INSERT DATAS */
 --TABLE TaskStatus
+	
 INSERT INTO dbo.TaskStatus
 		( StatusName )
 VALUES  
@@ -115,7 +116,14 @@ VALUES
 	(N'Mạc Vĩ Hào', '10/06/1989', 'Nam', 'mvhix9@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Hoàng Minh Triết', '10/07/1995', 'Nam', 'hoangminhtriet@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Lê Việt Hoàng', '10/08/1999', 'Nam', 'leviethoang@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Phạm Tuyết Quỳnh Như', '06/25/1999', 'Nữ', 'nguyenquynhnhu@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Lê Phương Thảo', '03/25/1999', 'Nữ', 'lephuongthao@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Nguyễn Xuân Mai', '08/07/1999', 'Nữ', 'nguyenxuanmai@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Nguyễn Trúc Quỳnh', '05/06/1999', 'Nữ', 'nguyentrucquynh@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
+	(N'Phạm Trúc Quỳnh', '04/02/1999', 'Nữ', 'phamtrucquynh@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Quản trị viên', '10/04/1999', 'Nam', 'root@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1)
+
+
 
 --TABLE TASK
 INSERT INTO dbo.Task
@@ -129,16 +137,44 @@ VALUES
 --TABLE ASSIGNMENT
 INSERT INTO dbo.Assignment
 VALUES 
-	(5, 5, null),
-	(5, 6, null),
-	(5, 7, null),
-	(6, 5, null),
-	(6, 8, null),
-	(6, 9, null)
+	(11, 10, N'Lập trình viên'),
+	(12,10 , N'Lập trình viên'),
+	(16, 11, N'Kế toán'),
+	(17, 11, N'Kế toán'),
+	(18, 11,N'Kế toán'),
+	(13, 12, N'Kế toán'),
+	(14, 12, N'Thủ kho'),
+	(15, 12, N'Thủ kho'),
+	(14, 13, N'Thủ kho'),
+	(13, 13, N'Kế toán'),
+	(14, 13, N'Thủ kho'),
+	(16, 14, N'Kế toán')
 
+
+--TABLE TASKLOG
+INSERT INTO dbo.TaskLog
+VALUES 
+	(11, 10, N'Khởi tạo công việc','2020-10-04 08:30:00.000'),
+	(12,10 , N'Được quản trị viên phân công tham gia vào công việc', '2020-10-04 08:31:00.000'),
+	(16, 11, N'Khởi tạo công việc','2020-10-04 08:32:00.000'),
+	(17, 11, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:33:00.000'),
+	(18, 11,N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:34:00.000'),
+	(13, 12, N'Khởi tạo công việc','2020-10-04 08:35:00.000'),
+	(14, 12, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:36:00.000'),
+	(15, 12, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:37:00.000'),
+	(14, 13, N'Khởi tạo công việc','2020-10-04 08:38:00.000'),
+	(13, 13, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:39:00.000'),
+	(14, 13, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:40:00.000'),
+	(16, 14, N'Khởi tạo công việc','2020-10-04 08:41:00.000')
 	select * from Assignment
-	select * from task
+	
 	select * from TaskStatus
 	select * from TaskLog
+	select * from task
 	select * from employee
+	select * from comment
+	use ToDoList 
 
+	delete from Assignment
+	delete from Employee
+	delete from TaskLog

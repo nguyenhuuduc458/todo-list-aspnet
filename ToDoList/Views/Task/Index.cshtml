@@ -10,37 +10,40 @@
     ViewBag.Title = "Quản lý công việc";
 }
 <h3>@ViewBag.h3</h3>
-    <p>
-        @Html.ActionLink("Thêm công việc", "Create")
-    </p>
+<br/>
+
 @using (Html.BeginForm("Index", "Task", FormMethod.Get))
 {
-    <p>
-        Tìm kiếm: <input type="text" name="searchString" value="@ViewBag.currentFilter" placeholder="Nhập tên công việc"/>
+    <div class="form-group">
+        <span class="search-label">Tìm kiếm:</span>
+        <input type="text" name="searchString" value="@ViewBag.currentFilter" placeholder="Nhập tên công việc" style="width: 200px;"/>
         <input type="submit" value="Tìm kiếm" />
-    </p>
-}  
-    <table class="table">
-        <tr>
-            <th>
-                Tiêu đề
-            </th>
-            <th>
-                Ngày bắt đầu
-            </th>
-            <th>
-                Ngày kết thúc
-            </th>
-            <th>
-                Phạm vi
-            </th>
-            <th>
-                Trạng thái
-            </th>
-            <th></th>
-        </tr>
-    
-    @foreach (var item in Model.Tasks) {
+        @Html.ActionLink("Thêm công việc", "Create", null, new { @class = "add-btn btn btn-primary"})
+    </div>
+}
+<br/>
+<table class="table">
+    <tr>
+        <th>
+            Tiêu đề
+        </th>
+        <th>
+            Ngày bắt đầu
+        </th>
+        <th>
+            Ngày kết thúc
+        </th>
+        <th>
+            Phạm vi
+        </th>
+        <th>
+            Trạng thái
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model.Tasks)
+    {
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.Title)
@@ -71,8 +74,8 @@
                 @Html.DisplayFor(modelItem => item.TaskStatu.StatusName)
             </td>
             <td>
-                @Html.ActionLink("Sửa", "Edit", new { id=item.Id }) |
-                @Html.ActionLink("Chi tiết", "Detail", new { id=item.Id }) |
+                @Html.ActionLink("Sửa", "Edit", new { id = item.Id }) |
+                @Html.ActionLink("Chi tiết", "Detail", new { id = item.Id }) |
             </td>
         </tr>
     }
@@ -85,7 +88,7 @@
 <ul class="pagination justify-content-end" style="margin:20px 0">
     <li class="page-item">
         <a class="page-link" style="@disPre"
-           href="@Url.Action("Index", "Task", new { pageIndex= Model.Tasks.PageIndex - 1, currentFilter = ViewBag.currentFilter })">Previous</a>
+           href="@Url.Action("Index", "Task", new { pageIndex= Model.Tasks.PageIndex - 1, currentFilter = ViewBag.currentFilter })"><</a>
     </li>
     @{
         for (int i = 1; i <= Model.Tasks.TotalPages; i++)
@@ -135,7 +138,7 @@
     }
     <li class="page-item">
         <a class="page-link" style="@disNext"
-           href="@Url.Action("Index", "Task", new { pageIndex= Model.Tasks.PageIndex + 1 ,  currentFilter = ViewBag.currentFilter })">Next</a>
+           href="@Url.Action("Index", "Task", new { pageIndex= Model.Tasks.PageIndex + 1 ,  currentFilter = ViewBag.currentFilter })">></a>
     </li>
 </ul>
 

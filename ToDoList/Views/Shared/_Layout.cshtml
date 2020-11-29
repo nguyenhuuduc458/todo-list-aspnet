@@ -15,26 +15,34 @@
     <link rel="stylesheet" href=@Url.Content("/Content/lib/bootstrap/dist/css/bootstrap.min.css") />
     <link rel="stylesheet" href=@Url.Content("/Content/css/site.css") />
    
-      @*Custom styles for this template*@ 
+    @*Custom styles for this template*@ 
     <link href=@Url.Content("/Content/BoostrapPageIndex/css/simple-sidebar.css") rel="stylesheet">
-   
-</head>
-<style>
-    th > a {
-        text-decoration: none;
-        color: white;
-    }
-
+    <link href=@Url.Content("/Content/css/task_detail.css") rel="stylesheet"/>
+    <style type="text/css" rel="stylesheet">
+        th > a {
+            text-decoration: none;
+            color: #000000;
+        }
+        
         th > a:hover {
             text-decoration: none;
-            color: white;
+        }
+        
+        .active {
+            background-color: 0xDAE0E5 !important;
+            color: 0x1E1E1E !important;
         }
 
-    .active {
-        background-color: 0xDAE0E5 !important;
-        color: 0x1E1E1E !important;
-    }
-</style>
+        .search-label {
+            font-weight: bold;
+        }
+
+        .add-btn {
+            float: right;
+        }
+    </style>
+</head>
+
 <body>
     <div class="d-flex" id="wrapper">
 

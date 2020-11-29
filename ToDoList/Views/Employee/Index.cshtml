@@ -5,32 +5,28 @@
 }
 
 <h3>Quản lý nhân viên</h3>
+<br/>
 
-<p>
-    @Html.ActionLink("Thêm nhân viên", "Create")
-</p>
-<style>
-    a{
-        color:black
-    }
-</style>
 @using (Html.BeginForm("Index", "Employee", FormMethod.Get))
 {
-    <p>
-        Tìm kiếm: <input type="text" name="searchString" value="@ViewBag.currentFilter" />
+    <div class="form-group">
+        <span class="search-label">Tìm kiếm:</span> 
+        <input type="text" name="searchString" value="@ViewBag.currentFilter" placeholder="Nhập họ và tên nhân viên" style="width: 200px;" />
         <input type="submit" value="Tìm kiếm" />
-    </p>
+        @Html.ActionLink("Thêm nhân viên", "Create", null, new { @class = "add-btn btn btn-primary"})
+    </div>
 }  
+<br/>
 <table class="table">
     <tr>
         <th>
-            <p>@Html.ActionLink("Họ tên", "Index", new { sortOrder = ViewBag.sortName , currentFilter = ViewBag.currentFilter})</p>
+            @Html.ActionLink("Họ tên", "Index", new { sortOrder = ViewBag.sortName , currentFilter = ViewBag.currentFilter})
         </th>
         <th>
-            <p>@Html.ActionLink("Ngày sinh", "Index", new { sortOrder = ViewBag.sortBirthdate , currentFilter = ViewBag.currentFilter})</p> 
+            @Html.ActionLink("Ngày sinh", "Index", new { sortOrder = ViewBag.sortBirthdate , currentFilter = ViewBag.currentFilter}) 
         </th>
         <th>
-            <p>Giới tính</p>
+            Giới tính
         </th>
         <th>
             Email
@@ -77,7 +73,7 @@
      
         <td>
             @Html.ActionLink("Sửa", "Edit", new { id=item.Id }) |
-            @Html.ActionLink("Chi tiết", "Details", new { id=item.Id }) 
+            @Html.ActionLink("Chi tiết", "Detail", new { id=item.Id }) 
         </td>
     </tr>
 }
@@ -91,7 +87,7 @@
 <ul class="pagination justify-content-end" style="margin:20px 0">
     <li class="page-item">
         <a class="page-link" style="@disPre"
-           href="@Url.Action("Index", "Employee", new { pageIndex= Model.Employees.PageIndex - 1 , sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">Previous</a>
+           href="@Url.Action("Index", "Employee", new { pageIndex= Model.Employees.PageIndex - 1 , sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><</a>
     </li>
     @{
         for (int i = 1; i <= Model.Employees.TotalPages; i++)
@@ -141,7 +137,7 @@
     }
     <li class="page-item">
         <a class="page-link" style="@disNext"
-           href="@Url.Action("Index", "Employee", new { pageIndex= Model.Employees.PageIndex + 1 , sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">Next</a>
+           href="@Url.Action("Index", "Employee", new { pageIndex= Model.Employees.PageIndex + 1 , sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">></a>
     </li>
 </ul>
 

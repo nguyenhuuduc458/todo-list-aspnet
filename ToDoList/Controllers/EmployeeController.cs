@@ -135,5 +135,21 @@ namespace ToDoList.Controllers
             return RedirectToAction("Index", "Account");
 
         }
+        public ActionResult Details(int? id)
+        {
+            if (Session["username"] == null || id == 0)
+            {
+                return RedirectToAction("Index", "Account");
+            }
+            Employee employee = _service.getById(id);
+            TaskService taskService = new TaskService();
+            TaskIndexVM taskIndexVM = taskService.getAllTaskOfUser("", 1, id==null?0:(int)id);
+            if (employee == null)
+            {
+                return HttpNotFound();
+            }
+            var tuple = new Tuple<Employee, TaskIndexVM>(employee, taskIndexVM);
+            return View(tuple);
+        }
     }
 }

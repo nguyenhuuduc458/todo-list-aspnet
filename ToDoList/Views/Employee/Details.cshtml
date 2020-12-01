@@ -1,0 +1,185 @@
+﻿@model Tuple<ToDoList.Models.Employee, ToDoList.ViewModel.TaskIndexVM>
+    <div>
+        <h4>Employee</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(tuple => tuple.Item1.Name)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(tuple => tuple.Item1.Name)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(tuple => tuple.Item1.BirthDate)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(tuple => tuple.Item1.BirthDate)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(tuple => tuple.Item1.Gender)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(tuple => tuple.Item1.Gender)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(tuple => tuple.Item1.Email)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(tuple => tuple.Item1.Email)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(tuple => tuple.Item1.C_Password)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(tuple => tuple.Item1.C_Password)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(tuple => tuple.Item1.IsActive)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(tuple => tuple.Item1.IsActive)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(tuple => tuple.Item1.Role.RoleName)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(tuple => tuple.Item1.Role.RoleName)
+            </dd>
+
+        </dl>
+        <table class="table">
+            <tr>
+                <th>
+                    Tiêu đề
+                </th>
+                <th>
+                    Ngày bắt đầu
+                </th>
+                <th>
+                    Ngày kết thúc
+                </th>
+                <th>
+                    Phạm vi
+                </th>
+                <th>
+                    Trạng thái
+                </th>
+                <th></th>
+            </tr>
+            @foreach (var item in Model.Item2.Tasks)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.StartDate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EndDate)
+                    </td>
+                    <td>
+                        @if (item.Scope == true)
+                        {
+                            <select class="Scope">
+                                <option value="true" id="@item.Id" selected>public</option>
+                                <option value="false" id="@item.Id">private</option>
+                            </select>
+                        }
+                        else
+                        {
+                            <select class="Scope">
+                                <option value="true" id="@item.Id">public</option>
+                                <option value="false" id="@item.Id" selected>private</option>
+                            </select>
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TaskStatu.StatusName)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Sửa", "Edit", new { id = item.Id }) |
+                        @Html.ActionLink("Chi tiết", "Details", new { id = item.Id }) |
+                    </td>
+                </tr>
+            }
+        </table>
+        @{
+            var disNext = !Model.Item2.Tasks.HasNext ? " visibility: hidden" : "";
+            var disPre = !Model.Item2.Tasks.HasPrevious ? " visibility: hidden" : "";
+        }
+
+        <ul class="pagination justify-content-end" style="margin:20px 0">
+            <li class="page-item">
+                <a class="page-link" style="@disPre"
+                   href="@Url.Action("Index", "Task", new { pageIndex= Model.Item2.Tasks.PageIndex - 1, currentFilter = ViewBag.currentFilter })">Previous</a>
+            </li>
+            @{
+                for (int i = 1; i <= Model.Item2.Tasks.TotalPages; i++)
+                {
+                    //Nếu số tổng số trang >=8 thì sẽ hiện ... và sẽ hiện trang : i-2 , i-1 , i , i+1 ,i+2
+                    if (Model.Item2.Tasks.TotalPages >= 8 && @i >= Model.Item2.Tasks.PageIndex - 2 && @i <= Model.Item2.Tasks.PageIndex + 2)
+                    {
+                        if (@i == Model.Item2.Tasks.PageIndex - 2 && @i > 1)
+                        {
+                            <li class="page-item"><a class="page-link">...</a></li>
+                        }
+                        if (@i == Model.Item2.Tasks.PageIndex)
+                        {
+                            <li class="page-item active">
+                                <a class="page-link "> @i </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="page-item ">
+                                <a class="page-link"
+                                   href="@Url.Action("Index", "Task", new { pageIndex=i ,  currentFilter = ViewBag.currentFilter })">@i</a>
+                            </li>
+                        }
+                        if (@i == Model.Item2.Tasks.PageIndex + 2 && @i < Model.Item2.Tasks.TotalPages)
+                        {
+                            <li class="page-item"><a class="page-link">...</a></li>
+                        }
+                    }
+                    else if (Model.Item2.Tasks.TotalPages < 8) //Nếu số tổng số trang <8 thì sẽ hiện hết các trang
+                    {
+                        if (@i == Model.Item2.Tasks.PageIndex)
+                        {
+                            <li class="page-item active">
+                                <a class="page-link "> @i </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="@Url.Action("Index", "Task", new { pageIndex= i, currentFilter = ViewBag.currentFilter })">@i</a>
+                            </li>
+                        }
+                    }
+                }
+            }
+            <li class="page-item">
+                <a class="page-link" style="@disNext"
+                   href="@Url.Action("Index", "Task", new { pageIndex= Model.Item2.Tasks.PageIndex + 1 ,  currentFilter = ViewBag.currentFilter })">Next</a>
+            </li>
+        </ul>
+    </div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Item1.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

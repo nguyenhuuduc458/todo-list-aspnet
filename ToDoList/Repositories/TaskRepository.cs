@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity.Core.Objects;
 using System.Linq;
 using System.Web;
 using ToDoList.Models;
@@ -22,10 +23,11 @@ namespace ToDoList.Repositories
                         on a.TaskId equals t.Id
                         where a.EmployeeId == userId
                         select t;
-                        
+
             return tasks;
         }
 
+        /*DETAIL PAGE*/
         public List<EmployeeAssignWorkModel> getEmployeeAssignToTask(int taskId)
         {
             var employees = from e in context.Employees
@@ -40,7 +42,6 @@ namespace ToDoList.Repositories
                             };
             return employees.ToList();
         }
-
 
         public List<FileManager> loadFileOfTask(int taskId)
         {
@@ -58,7 +59,7 @@ namespace ToDoList.Repositories
                            where m.TaskId == taskId
                            select new CommentModel
                            {
-                               Name = e.Name, 
+                               Name = e.Name,
                                Content = m.Content
                            };
 
@@ -79,5 +80,43 @@ namespace ToDoList.Repositories
                            };
             return comments.ToList();
         }
+
+        /*STATISTICAL PAGE*/
+        public string findCreatorOfTask(int taskId)
+        {
+            var creators = from a in context.Assignments
+                           join e in context.Employees
+                           on a.EmployeeId equals e.Id
+                           where a.TaskId == taskId
+                           select e.Name;
+            return creators.FirstOrDefault().ToString();
+        }
+
+        public IEnumerable<StatiscalTaskByStatusModel> loadStatiscalTaskByStatus(DateTime startDate, DateTime endDate, int statusId)
+        {
+            var criteriaStatistical = from t in context.Tasks
+                                      where (EntityFunctions.TruncateTime(t.StartDate) >= EntityFunctions.TruncateTime(startDate) && EntityFunctions.TruncateTime(t.EndDate) <= EntityFunctions.TruncateTime(endDate)) && t.StatusId == statusId
+                                      select new StatiscalTaskByStatusModel
+                                      {
+                                          Id = t.Id,
+                                          Title = t.Title,
+                                          StartDate = t.StartDate,
+                                          EndDate = t.EndDate,
+                                          Scope = t.Scope,
+                                          statusId = t.StatusId
+
+                                      };
+
+            List<StatiscalTaskByStatusModel> result = criteriaStatistical.ToList();
+           
+            //set creator for each task
+            foreach (StatiscalTaskByStatusModel model in result)
+            {
+                int taskId = model.Id;
+                model.Creator = findCreatorOfTask(taskId);
+            }
+
+            return result.AsEnumerable();
+         }
     }
 }

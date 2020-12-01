@@ -1,0 +1,73 @@
+﻿<style>
+    .project-list > tbody > tr > td {
+        padding: 12px 8px;
+    }
+
+        .project-list > tbody > tr > td .avatar {
+            width: 22px;
+            border: 1px solid #CCC;
+        }
+</style>
+
+<div class="container bootstrap snippets bootdey">
+    <div class="row">
+        <div class="col-md-3">
+            <label>Từ ngày</label>
+            <input type="date" id="startDate" name="startDate" class="form-control validate" required />
+        </div>
+        <div class="col-md-3">
+            <label>Đến ngày</label>
+            <input type="date" id="endDate" name="endDate" class="form-control validate" required />
+        </div>
+        <div class="col-md-3">
+            <label>Loại thống kê</label>
+            <select id="statisticalType" class="form-control validate">
+                <option value="0" selected>[Chọn loại thống kê]</option>
+                <option value="1">Công việc trễ hạn</option>
+                <option value="2">Trạng thái công việc</option>
+            </select>
+        </div>
+        <div id="divTaskStatusOption" @*style="visibility:hidden"*@ class="col-md-3">
+            <label>Trạng thái công việc</label>
+            <select id="taskStatusOption" class="form-control validate">
+                <option value="0" selected>[Trạng thái]</option>
+                <option value="1">Đang làm</option>
+                <option value="2">Đã xong</option>
+                <option value="3">Trễ hạn</option>
+            </select>
+        </div>
+    </div>
+    <br />
+    <div id="divStatisticalResult">
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        //$("#statisticalType").change(function () {
+        //    var statisticalType = $("#statisticalType").val();
+        //    if (statisticalType == "1") {
+        //        $("#divTaskStatusOption").css("visibility", "hidden")
+        //    } else {
+        //        $("#divTaskStatusOption").css("visibility", "")
+        //    }
+        //});
+
+        //request load statistical task status data
+        $(".validate").on('change', function () {
+            var startDate = $("#startDate").val();
+            var endDate = $("#endDate").val();
+            var taskStatusOption = $("#taskStatusOption").val();
+            var statisticalType = $("#statisticalType").val();
+            if (statisticalType == "2" && startDate != null && endDate != null && taskStatusOption != "0") {
+                $.ajax({
+                    type: "Get",
+                    url: "/Statistical/loadStatiscalTaskByStatus",
+                    data: { startDate: startDate, endDate: endDate, statusId: taskStatusOption },
+                    success: function (response) {
+                        $("#divStatisticalResult").html(response);
+                    }
+                })
+            }
+        })
+    });
+</script>

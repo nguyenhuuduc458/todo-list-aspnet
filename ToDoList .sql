@@ -147,7 +147,7 @@ VALUES
 	(15, 12, N'Thủ kho'),
 	(14, 13, N'Thủ kho'),
 	(13, 13, N'Kế toán'),
-	(14, 13, N'Thủ kho'),
+	(15, 13, N'Thủ kho'),
 	(16, 14, N'Kế toán')
 
 
@@ -164,7 +164,7 @@ VALUES
 	(15, 12, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:37:00.000'),
 	(14, 13, N'Khởi tạo công việc','2020-10-04 08:38:00.000'),
 	(13, 13, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:39:00.000'),
-	(14, 13, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:40:00.000'),
+	(15, 13, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:40:00.000'),
 	(16, 14, N'Khởi tạo công việc','2020-10-04 08:41:00.000')
 	select * from Assignment
 	

@@ -152,6 +152,7 @@
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\favicon.ico" />
+    <Content Include="Content\jquery.timeago.js" />
     <Content Include="Content\Site.css" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
@@ -191,6 +192,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\StatisticalController.cs" />
     <Compile Include="Controllers\TaskController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -212,6 +214,7 @@
     <Compile Include="Models\Role.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\StatiscalTaskByStatusModel.cs" />
     <Compile Include="Models\sysdiagram.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
@@ -249,9 +252,11 @@
     <Compile Include="Repositories\TaskRepository.cs" />
     <Compile Include="Services\EmployeeService.cs" />
     <Compile Include="Services\PaginatedList.cs" />
+    <Compile Include="Services\StatisticalService.cs" />
     <Compile Include="Services\TaskService.cs" />
     <Compile Include="ViewModel\DetailTaskVM.cs" />
     <Compile Include="ViewModel\EmployeeIndexVM.cs" />
+    <Compile Include="ViewModel\StatisticalIndexVM.cs" />
     <Compile Include="ViewModel\TaskIndexVM.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -276,6 +281,8 @@
     <Content Include="Views\Task\Detail.cshtml" />
     <Content Include="Views\Task\View.cshtml" />
     <Content Include="Views\Shared\_CommentPartial.cshtml" />
+    <Content Include="Views\Statistical\Index.cshtml" />
+    <Content Include="Views\Shared\StatisticalTaskByStatus.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

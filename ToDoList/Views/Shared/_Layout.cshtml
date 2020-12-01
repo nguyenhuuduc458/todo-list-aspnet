@@ -4,49 +4,57 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - MVCPage</title>
-    <link rel="stylesheet" href=@Url.Content("/Content/lib/bootstrap/dist/css/bootstrap.min.css") />
-    <link rel="stylesheet" href= @Url.Content("/Content/css/site.css") />
+
+    @*bootstrap 3*@
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
     <!-- Bootstrap core CSS -->
     <link href=@Url.Content("/Content/BoostrapPageIndex/vendor/bootstrap/css/bootstrap.min.css") rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <!-- Custom styles for this template -->
-    <link href=@Url.Content("/Content/BoostrapPageIndex/css/simple-sidebar.css") rel="stylesheet">
-    <!-- select list plugin  -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/css/bootstrap-select.css" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/js/bootstrap-select.min.js"></script>
-</head>
-<style>
-         th > a {
-            text-decoration: none;
-            color: white;
-        }
+    <link rel="stylesheet" href=@Url.Content("/Content/lib/bootstrap/dist/css/bootstrap.min.css") />
+    <link rel="stylesheet" href=@Url.Content("/Content/css/site.css") />
 
+    @*Custom styles for this template*@
+    <link href=@Url.Content("/Content/BoostrapPageIndex/css/simple-sidebar.css") rel="stylesheet">
+    
+ 
+    </head>
+<style>
         th > a:hover {
             text-decoration: none;
-            color: white;
         }
-
-    .active {
+        
+        .active {
             background-color: 0xDAE0E5 !important;
             color: 0x1E1E1E !important;
         }
-</style>
+
+        .search-label {
+            font-weight: bold;
+        }
+
+        .add-btn {
+            float: right;
+        }
+    </style>
+</head>
+
 <body>
     <div class="d-flex" id="wrapper">
 
         <!-- Sidebar -->
-        <div class="bg-light border-right" id="sidebar-wrapper">
+        <div class="bg-light border-right" id="sidebar-wrapper" style="margin-bottom: -10%; padding-bottom: 10%">
             <div class="sidebar-heading">Thanh tác vụ</div>
-                @if (Session["role"].Equals("2"))
-                {
-                    @Html.Partial("_NVMenu")
+            @if (Session["role"].Equals("2"))
+            {
+                @Html.Partial("_NVMenu")
 
-                } else {
-                    @Html.Partial("_QTMenu")
-                }
+            }
+            else
+            {
+                @Html.Partial("_QTMenu")
+            }
         </div>
         <!-- /#sidebar-wrapper -->
         <!-- Page Content -->
@@ -66,7 +74,7 @@
                                 Xin chào: @Session["Name"]
                             </a>
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                                <a class ="dropdown-item" href="@Url.Action("Logout","Account")" >Đăng xuất</a>
+                                <a class="dropdown-item" href="@Url.Action("Logout","Account")">Đăng xuất</a>
                             </div>
                         </li>
                     </ul>
@@ -77,10 +85,10 @@
                 @RenderBody()
             </div>
             @*<footer class=" border-top footer text-muted"  style="position:fixed; bottom:5px" >
-              <div class="container border-top" style="position:fixed; bottom:5px">
-                  &copy; 2019 - MVCPage - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-              </div>
-            </footer>*@
+                  <div class="container border-top" style="position:fixed; bottom:5px">
+                      &copy; 2019 - MVCPage - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                  </div>
+                </footer>*@
         </div>
         <!-- /#page-content-wrapper -->
         <script src=@Url.Content("/Content/lib/jquery/dist/jquery.min.js")></script>
@@ -92,25 +100,28 @@
     <!-- Bootstrap core JavaScript -->
     <script src=@Url.Content("/Content/BoostrapPageIndex/vendor/jquery/jquery.min.js")></script>
     <script src=@Url.Content("/Content/BoostrapPageIndex/vendor/bootstrap/js/bootstrap.bundle.min.js")></script>
+  
+     @*jquery timeago plugin*@
+    <script src=@Url.Content("/Content/js/jquery.timeago.js")></script>
 
     <!-- Menu Toggle Script -->
     <script>
-    //close-open leftmeu
-    $("#menu-toggle").click(function(e) {
-      e.preventDefault();
-      $("#wrapper").toggleClass("toggled");
-    });
-    //drop down menu
-    $(document).ready(function() {
-     $(".dropdown-toggle").dropdown();
-    });
-    // active left menu
-    $(document).ready(function(){
-      $('#leftmenu a').click(function(){
-        $('a').removeClass("active");
-        $(this).addClass("active");
-      });
-    });
+        //close-open leftmeu
+        $("#menu-toggle").click(function (e) {
+            e.preventDefault();
+            $("#wrapper").toggleClass("toggled");
+        });
+        //drop down menu
+        $(document).ready(function () {
+            $(".dropdown-toggle").dropdown();
+        });
+        // active left menu
+        $(document).ready(function () {
+            $('#leftmenu a').click(function () {
+                $('a').removeClass("active");
+                $(this).addClass("active");
+            });
+        });
     </script>
 </body>
 </html>

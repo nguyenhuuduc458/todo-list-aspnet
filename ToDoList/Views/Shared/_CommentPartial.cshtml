@@ -1,0 +1,49 @@
+﻿@model ToDoList.ViewModel.DetailTaskVM
+@{
+    var srcImage = "";
+    var badgeColor = "";
+    var text = "";
+    if (Session["role"].Equals("1"))
+    {
+        badgeColor = "badge-warning";
+        srcImage = "https://bootdey.com/img/Content/user_1.jpg";
+        text = "Lãnh đạo";
+    }
+    else if(Session["role"].Equals("2"))
+    {
+        badgeColor = "badge-info";
+        srcImage = "https://www.bootdey.com/img/Content/avatar/avatar7.png";
+        text = "Nhân viên";
+    } else
+    {
+        badgeColor = "badge-danger";
+        srcImage = "https://www.bootdey.com/img/Content/avatar/avatar6.png";
+        text = "Ban điều hành";
+    }
+}
+@foreach (var item in Model.Comments)
+{
+    <li class="media">
+        <a href="#" class="pull-left">
+            <img src="@srcImage" alt="" class="img-circle">
+        </a>
+        <div class="media-body">
+            <span class="text-muted pull-right">
+                <small class="text-muted"><time class="timeago" datetime="@item.TimeStamp"></time></small>
+            </span>
+            <strong class="text-success">@item.Name</strong>
+            <br />
+            <small class="text-muted"><span class="badge badge-pill @badgeColor">@text</span></small>
+            <br />
+            <div style="word-wrap: break-word;">
+                @item.Content
+            </div>
+            <br />
+        </div>
+    </li>
+}
+<script>
+    $(document).ready(function () {
+        $('time.timeago').timeago();
+    });
+</script>

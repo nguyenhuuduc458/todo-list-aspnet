@@ -18,6 +18,7 @@ namespace ToDoList.Models
         public string Content { get; set; }
         public int EmployeeId { get; set; }
         public int TaskId { get; set; }
+        public System.DateTime C_TimeStamp { get; set; }
     
         public virtual Employee Employee { get; set; }
         public virtual Task Task { get; set; }

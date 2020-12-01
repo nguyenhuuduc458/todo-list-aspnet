@@ -12,7 +12,6 @@
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="EmployeeId" Type="int" Nullable="false" />
           <Property Name="TaskId" Type="int" Nullable="false" />
-          <Property Name="Duty" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="Comment">
           <Key>
@@ -22,6 +21,7 @@
           <Property Name="Content" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="EmployeeId" Type="int" Nullable="false" />
           <Property Name="TaskId" Type="int" Nullable="false" />
+          <Property Name="_TimeStamp" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="Employee">
           <Key>
@@ -246,7 +246,6 @@
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="EmployeeId" Type="Int32" Nullable="false" />
           <Property Name="TaskId" Type="Int32" Nullable="false" />
-          <Property Name="Duty" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Employee" Relationship="Self.FK_ASSIGNMENT_EMPLOYEE" FromRole="Assignment" ToRole="Employee" />
           <NavigationProperty Name="Task" Relationship="Self.FK_ASSIGNMENT_TASK" FromRole="Assignment" ToRole="Task" />
         </EntityType>
@@ -258,6 +257,7 @@
           <Property Name="Content" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="EmployeeId" Type="Int32" Nullable="false" />
           <Property Name="TaskId" Type="Int32" Nullable="false" />
+          <Property Name="C_TimeStamp" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="Employee" Relationship="Self.FK_COMMENT_EMPLOYEE" FromRole="Comment" ToRole="Employee" />
           <NavigationProperty Name="Task" Relationship="Self.FK_COMMENT_TASK" FromRole="Comment" ToRole="Task" />
         </EntityType>
@@ -498,7 +498,6 @@
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
                 <ScalarProperty Name="TaskId" ColumnName="TaskId" />
-                <ScalarProperty Name="Duty" ColumnName="Duty" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -509,6 +508,7 @@
                 <ScalarProperty Name="Content" ColumnName="Content" />
                 <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
                 <ScalarProperty Name="TaskId" ColumnName="TaskId" />
+                <ScalarProperty Name="C_TimeStamp" ColumnName="_TimeStamp" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

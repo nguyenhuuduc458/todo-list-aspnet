@@ -14,15 +14,19 @@ namespace ToDoList.Services
         int pageSize = 3;
         private TaskRepository taskRepository;
         private AssignmentRepository assignmentRepository;
+        private CommentRepository commentRepository;
+        private TaskLogRepsitory taskLogRepository;
         public TaskService()
         {
             taskRepository = new TaskRepository();
             assignmentRepository = new AssignmentRepository();
+            commentRepository = new CommentRepository();
+            taskLogRepository = new TaskLogRepsitory();
         }
 
         public TaskIndexVM getAllTaskOfUser(string filter, int pageIndex, int userId)
         {
-            if (!isExistsTaskOfUser(userId)) return new TaskIndexVM();
+            if (!isExistsTaskOfUser(userId)) return null;
 
             var tasks = taskRepository.getTaskOfUser(userId);
 
@@ -56,21 +60,22 @@ namespace ToDoList.Services
         public bool isExistsTaskOfUser(int userId)
         {
             var assignments = assignmentRepository.GetAll();
-            foreach(Assignment assignment in assignments )
+            foreach (Assignment assignment in assignments)
             {
-                if(assignment.EmployeeId == userId) {
+                if (assignment.EmployeeId == userId)
+                {
                     return true;
                 }
             }
             return false;
-         }
+        }
 
         public IEnumerable<Task> filterTaskByTitle(IEnumerable<Task> tasks, String title)
         {
             List<Task> results = new List<Task>();
-            foreach(Task task in tasks)
+            foreach (Task task in tasks)
             {
-                if(task.Title.Contains(title))
+                if (task.Title.Contains(title))
                 {
                     results.Add(task);
                 }
@@ -80,10 +85,66 @@ namespace ToDoList.Services
 
         public void updateScopeOfTask(int taskId, bool scope)
         {
+            //update status of task
             Task task = taskRepository.GetById(taskId);
             task.Scope = scope;
             taskRepository.complete();
+        }
 
+        // everytime when load task, run this function to auto update task status when it expired
+        private void autoUpdateTaskStatusWhenExpired(List<Task> task, int? userId)
+        {
+
+        }
+
+        
+        public void writeTaskLogWhenTaskStatusChange(int taskId, string role, string userId, bool scope)
+        {
+            var taskLogContent = "";
+            TaskLog taskLog = new TaskLog();
+            
+            if(role.Equals("1"))
+            {
+                taskLogContent = "Quản trị viên đã cập nhật phạm vi công việc thành " +  Convert.ToString(scope ? "public" : "private");
+            }
+            else if (role.Equals("2"))
+            {
+                taskLogContent = "Nhân viên đã cập nhật phạm vi công việc thành " + Convert.ToString(scope ? "public" : "private");
+            } else
+            {
+                taskLogContent = "Ban điều hành đã cập nhật phạm vi công việc thành " + Convert.ToString(scope ? "public" : "private");
+            }
+
+            taskLog.TaskId = taskId;
+            taskLog.EmployeeId = Int32.Parse(userId);
+            taskLog.Content = taskLogContent;
+            taskLog.C_TimeStamp = DateTime.Now;
+            taskLogRepository.Add(taskLog);
+            taskLogRepository.complete();
+        }
+
+        /*HANDLE IN PAGE TASK DETAIL*/
+        public DetailTaskVM loadTaskDetail(int? taskId)
+        {
+            // get task detail
+            Task task = taskRepository.GetById(taskId.GetValueOrDefault());
+            if (task == null) return null;
+            return new DetailTaskVM
+            {
+                task = task,
+                Comments = taskRepository.loadCommentOfTask(taskId.GetValueOrDefault()),
+                TaskLogs = taskRepository.loadTaskLogOfTask(taskId.GetValueOrDefault()),
+                EmployeeAssign = taskRepository.getEmployeeAssignToTask(taskId.GetValueOrDefault()),
+                Files = taskRepository.loadFileOfTask(taskId.GetValueOrDefault())
+            };
+        }
+
+        
+        public void addComment(Comment comment)
+        {
+            if (comment == null) return;
+            commentRepository.Add(comment);
+            commentRepository.complete();
         }
     }
 }

@@ -1,5 +1,7 @@
 ﻿@model ToDoList.ViewModel.DetailTaskVM
-
+@{ 
+    ViewBag.Title = "Chi tiết công việc";
+}
 <style>
     .comment-wrapper .panel-body {
         max-height: 650px;
@@ -184,6 +186,9 @@
         border-radius: 3px;
     }
 </style>
+@Html.ActionLink("Quay trở lại trang trước", "Index", null, new { @class = "btn btn-info" })
+<br/>
+<br/>
 <div class="row bootstrap">
     @{
         var taskId = Model.task.Id;
@@ -280,7 +285,6 @@
                                                     <tr>
                                                         <th>Mã nhân viên</th>
                                                         <th>Họ và tên</th>
-                                                        <th>Nhiệm vụ</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -289,7 +293,6 @@
                                                         <tr>
                                                             <td>@item.Id</td>
                                                             <td>@item.Name</td>
-                                                            <td>@item.Duty</td>
                                                         </tr>
                                                     }
                                                 </tbody>
@@ -343,27 +346,12 @@
                 </div>
                 <div id="comment" class="panel">
                     <div class="panel-body">
-                        <textarea id="comment-box" class="form-control" placeholder="write a comment..." rows="3"></textarea>
+                        <textarea id="comment-box" class="form-control" placeholder="Thêm bình luận..." rows="3"></textarea>
                         <br>
-                        <button type="button" class="btn btn-info pull-right" id="btnPostComment">Post</button>
+                        <button type="button" class="btn btn-primary pull-right" id="btnPostComment">Đăng</button>
                         <div class="clearfix"></div>
                         <hr>
                         <ul id="list-comment" class="media-list">
-                            <li class="media">
-                                <a href="#" class="pull-left">
-                                    <img src="https://bootdey.com/img/Content/user_1.jpg" alt="" class="img-circle">
-                                </a>
-                                <div class="media-body">
-                                    <span class="text-muted pull-right">
-                                        <small class="text-muted">30 min ago</small>
-                                    </span>
-                                    <strong class="text-success">MartinoMont</strong>
-                                    <p>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                        @*Lorem ipsum dolor sit amet, <a href="#">#consecteturadipiscing </a>.*@
-                                    </p>
-                                </div>
-                            </li>
                             @Html.Partial("_CommentPartial")
                         </ul>
                     </div>
@@ -388,7 +376,7 @@
                             {
                                 <li>
                                     <a target="_blank" href="https://www.totoprayogo.com/#">@item.Name</a>
-                                    <a href="#" class="float-right">@item.Timestamp.ToString("dd/MM/yyyy")</a>
+                                    <small class="text-muted pull-right">@item.Timestamp.ToString("dd/MM/yyyy HH:mm tt")</small>
                                     <p>@item.Content</p>
                                 </li>
                             }
@@ -399,6 +387,7 @@
         </div>
     </div>
 </div>
+
 <script type="text/javascript">
     $(document).ready(function () {
         $("#btnPostComment").attr('disabled', true);
@@ -411,19 +400,24 @@
             }
            
         });
+        
         $("#btnPostComment").click(function () {
             $("#btnPostComment").attr('disabled', true);
             var taskId = @taskId;
             var content = $("#comment-box").val();
-            $("#comment-box").val("");
-            $.ajax({
-                type: "Post",
-                url: "/Task/postComment",
-                data: { taskId: taskId, content:content  },
-                success: function (response) {
-                    $("#list-comment").html(response)
-                }
-            })
+            if($("#comment-box").val().length > 255) {
+                alert("Độ dài chuỗi bình luận vượt quá giới hạn cho phép")
+            } else {
+                $("#comment-box").val("");
+                $.ajax({
+                    type: "Post",
+                    url: "/Task/postComment",
+                    data: { taskId: taskId, content:content  },
+                    success: function (response) {
+                        $("#list-comment").html(response)
+                    }
+                })
+            }
         })
     })
 </script>

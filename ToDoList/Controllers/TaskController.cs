@@ -67,9 +67,9 @@ namespace ToDoList.Controllers
             return RedirectToAction("Index", "Account");
         }
 
-        public ActionResult Detail(int id) // id : taskId
+        public ActionResult Detail(int? id) // id : taskId
         {
-            if (Session["username"] == null)
+            if (Session["username"] == null || id == null)
             {
                 return RedirectToAction("Index", "Account");
             }
@@ -89,6 +89,7 @@ namespace ToDoList.Controllers
             comment.Content = content;
             comment.EmployeeId = Int32.Parse(Session["userId"].ToString());
             comment.TaskId = taskId;
+            comment.C_TimeStamp = DateTime.Now;
             _service.addComment(comment);
             DetailTaskVM vm = _service.loadTaskDetail(taskId);
             return PartialView("_CommentPartial", vm);

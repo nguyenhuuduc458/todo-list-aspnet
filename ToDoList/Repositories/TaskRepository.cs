@@ -38,7 +38,6 @@ namespace ToDoList.Repositories
                             {
                                 Id = e.Id,
                                 Name = e.Name,
-                                Duty = a.Duty
                             };
             return employees.ToList();
         }
@@ -60,7 +59,8 @@ namespace ToDoList.Repositories
                            select new CommentModel
                            {
                                Name = e.Name,
-                               Content = m.Content
+                               Content = m.Content,
+                               TimeStamp = m.C_TimeStamp
                            };
 
             return comments.AsEnumerable().Reverse().ToList();
@@ -78,7 +78,7 @@ namespace ToDoList.Repositories
                                Content = t.Content,
                                Timestamp = t.C_TimeStamp
                            };
-            return comments.ToList();
+            return comments.OrderByDescending(t => t.Timestamp).ToList();
         }
 
         /*STATISTICAL PAGE*/

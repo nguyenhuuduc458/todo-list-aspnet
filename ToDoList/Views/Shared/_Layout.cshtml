@@ -18,27 +18,28 @@
     @*Custom styles for this template*@
     <link href=@Url.Content("/Content/BoostrapPageIndex/css/simple-sidebar.css") rel="stylesheet">
     
-    @*jquery timeago plugin*@
-    <script src="~/Content/jquery.timeago.js"></script> 
-    
-
-</head>
+ 
+    </head>
 <style>
-    th > a {
-        text-decoration: none;
-        color: white;
-    }
-
         th > a:hover {
             text-decoration: none;
-            color: white;
+        }
+        
+        .active {
+            background-color: 0xDAE0E5 !important;
+            color: 0x1E1E1E !important;
         }
 
-    .active {
-        background-color: 0xDAE0E5 !important;
-        color: 0x1E1E1E !important;
-    }
-</style>
+        .search-label {
+            font-weight: bold;
+        }
+
+        .add-btn {
+            float: right;
+        }
+    </style>
+</head>
+
 <body>
     <div class="d-flex" id="wrapper">
 
@@ -99,6 +100,9 @@
     <!-- Bootstrap core JavaScript -->
     <script src=@Url.Content("/Content/BoostrapPageIndex/vendor/jquery/jquery.min.js")></script>
     <script src=@Url.Content("/Content/BoostrapPageIndex/vendor/bootstrap/js/bootstrap.bundle.min.js")></script>
+  
+     @*jquery timeago plugin*@
+    <script src=@Url.Content("/Content/js/jquery.timeago.js")></script>
 
     <!-- Menu Toggle Script -->
     <script>

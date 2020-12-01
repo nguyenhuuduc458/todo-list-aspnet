@@ -151,8 +151,9 @@
   <ItemGroup>
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\css\task_detail.css" />
     <Content Include="Content\favicon.ico" />
-    <Content Include="Content\jquery.timeago.js" />
+    <Content Include="Content\js\jquery.timeago.js" />
     <Content Include="Content\Site.css" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
@@ -215,9 +216,6 @@
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\StatiscalTaskByStatusModel.cs" />
-    <Compile Include="Models\sysdiagram.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
-    </Compile>
     <Compile Include="Models\Task.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
@@ -294,10 +292,8 @@
     <Folder Include="App_Data\" />
     <Folder Include="Content\BoostrapPageIndex\" />
     <Folder Include="Content\bower_components\" />
-    <Folder Include="Content\css\" />
     <Folder Include="Content\dist\" />
     <Folder Include="Content\Images\" />
-    <Folder Include="Content\js\" />
     <Folder Include="Content\lib\" />
     <Folder Include="Content\SmartLogin\" />
   </ItemGroup>

@@ -29,15 +29,21 @@
         </a>
         <div class="media-body">
             <span class="text-muted pull-right">
-                <small class="text-muted"><span class="badge badge-pill @badgeColor">@text</span></small>
+                <small class="text-muted"><time class="timeago" datetime="@item.TimeStamp"></time></small>
             </span>
             <strong class="text-success">@item.Name</strong>
-            <p>
-                @*Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Lorem ipsum dolor sit amet, <a href="#">#consecteturadipiscing </a>.*@
+            <br />
+            <small class="text-muted"><span class="badge badge-pill @badgeColor">@text</span></small>
+            <br />
+            <div style="word-wrap: break-word;">
                 @item.Content
-            </p>
+            </div>
             <br />
         </div>
     </li>
 }
+<script>
+    $(document).ready(function () {
+        $('time.timeago').timeago();
+    });
+</script>

@@ -124,18 +124,18 @@ namespace ToDoList.Services
         }
 
         /*HANDLE IN PAGE TASK DETAIL*/
-        public DetailTaskVM loadTaskDetail(int taskId)
+        public DetailTaskVM loadTaskDetail(int? taskId)
         {
             // get task detail
-            Task task = taskRepository.GetById(taskId);
+            Task task = taskRepository.GetById(taskId.GetValueOrDefault());
             if (task == null) return null;
             return new DetailTaskVM
             {
                 task = task,
-                Comments = taskRepository.loadCommentOfTask(taskId),
-                TaskLogs = taskRepository.loadTaskLogOfTask(taskId),
-                EmployeeAssign = taskRepository.getEmployeeAssignToTask(taskId),
-                Files = taskRepository.loadFileOfTask(taskId)
+                Comments = taskRepository.loadCommentOfTask(taskId.GetValueOrDefault()),
+                TaskLogs = taskRepository.loadTaskLogOfTask(taskId.GetValueOrDefault()),
+                EmployeeAssign = taskRepository.getEmployeeAssignToTask(taskId.GetValueOrDefault()),
+                Files = taskRepository.loadFileOfTask(taskId.GetValueOrDefault())
             };
         }
 

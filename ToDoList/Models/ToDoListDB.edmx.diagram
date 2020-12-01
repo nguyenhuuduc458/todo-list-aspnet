@@ -4,13 +4,12 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="ef0d5534cb594a4e82c535999ef225d0" Name="Diagram1">
-        <EntityTypeShape EntityType="ToDoListModel.Assignment" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="ToDoListModel.Comment" Width="1.5" PointX="5.25" PointY="2.625" IsExpanded="true" />
+      <Diagram DiagramId="31cb96ae0c0d486a8edafaa6bce12c9d" Name="Diagram1">
+        <EntityTypeShape EntityType="ToDoListModel.Assignment" Width="1.5" PointX="5.25" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToDoListModel.Comment" Width="1.5" PointX="5.25" PointY="2.5" IsExpanded="true" />
         <EntityTypeShape EntityType="ToDoListModel.Employee" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
         <EntityTypeShape EntityType="ToDoListModel.FileManager" Width="1.5" PointX="5.25" PointY="11.75" IsExpanded="true" />
         <EntityTypeShape EntityType="ToDoListModel.Role" Width="1.5" PointX="0.75" PointY="1.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="ToDoListModel.sysdiagram" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="ToDoListModel.Task" Width="1.5" PointX="3" PointY="5.125" IsExpanded="true" />
         <EntityTypeShape EntityType="ToDoListModel.TaskLog" Width="1.5" PointX="5.25" PointY="8.5" IsExpanded="true" />
         <EntityTypeShape EntityType="ToDoListModel.TaskStatu" Width="1.5" PointX="0.75" PointY="6" IsExpanded="true" />

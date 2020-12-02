@@ -15,5 +15,22 @@ namespace ToDoList.Repositories
             get { return Context as ToDoListEntities; }
         }
 
+        public List<Employee> GetEmployeeByTaskId(int id)
+        {
+            var result = from e in context.Employees
+                         join a in context.Assignments
+                         on e.Id equals a.EmployeeId
+                         where a.TaskId == id
+                         select e;
+            return result.ToList();
+        }
+
+        public List<Assignment> GetAssignByTaskId(int id)
+        {
+            var result = from a in context.Assignments
+                         where a.TaskId == id
+                         select a;
+            return result.ToList();
+        }
     }
 }

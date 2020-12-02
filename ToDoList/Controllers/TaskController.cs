@@ -16,7 +16,7 @@ namespace ToDoList.Controllers
         }
 
         // GET: Task
-        public ActionResult Index(string searchString, string currentFilter, int pageIndex = 1)
+        public ActionResult Index(string searchString, string currentFilter,string filterByTaskStatus, int pageIndex = 1)
         {
          
             if (Session["userId"] != null)
@@ -32,6 +32,13 @@ namespace ToDoList.Controllers
                     {
                         searchString = currentFilter;
                     }
+                    List<TaskStatu> listTaskStatus = _service.GetAllTaskStatus();
+                    //ViewBag.listTaskStatus = 
+                    if(String.IsNullOrEmpty(filterByTaskStatus))
+                    {
+
+                    }
+
                     ViewBag.currentFilter = searchString;
                     TaskIndexVM vm = _service.getAllTaskOfUser(searchString, pageIndex, userId);
                     return View(vm);
@@ -58,22 +65,131 @@ namespace ToDoList.Controllers
         {
             if (Session["userId"] != null)
             {
-                List<TaskStatu> taskStatus = _service.GetAll();
+                List<TaskStatu> taskStatus = _service.GetAllTaskStatus();
+                List<Employee> employee = _service.GetAllEmployee();
 
+                SelectList listEmployee = new SelectList(employee, "Id", "Name", 1);
                 SelectList listStatus = new SelectList(taskStatus, "Id", "StatusName", 1);
 
+                ViewBag.listEmployee = listEmployee;
                 ViewBag.listStatus = listStatus;
-                return View(new Task());
+                return View(new TaskCreateVM());
 
             }
             return RedirectToAction("Index", "Account");
         }
 
         [HttpPost]
-        public ActionResult Create(Task Task)
+        public ActionResult Create(TaskCreateVM TaskCreateVM)
         {
-            _service.Add(Task);
-            return RedirectToAction("Index", "Task");
+            if (Session["userId"] != null)
+            {
+                Task task = new Task();
+                task.EndDate = TaskCreateVM.EndDate;
+                task.StartDate = TaskCreateVM.StartDate;
+                task.Scope = TaskCreateVM.Scope;
+                task.Title = TaskCreateVM.Title;
+                task.StatusId = TaskCreateVM.StatusId;
+
+                _service.Add(task);
+
+                foreach(int employeeId in TaskCreateVM.EmployeeIsAssigned)
+                {
+                    Assignment a = new Assignment();
+                    a.EmployeeId = employeeId;
+                    a.TaskId = task.Id;
+
+                    _service.AddAssignment(a);
+                }
+
+                return RedirectToAction("Index", "Task");
+            }
+            return RedirectToAction("Index", "Account");
+        }
+
+
+        public ActionResult Edit(int id)
+        {
+            if (Session["userId"] == null || id == 0)
+            {
+                return RedirectToAction("Index", "Account");
+            }
+            else
+            {
+                TaskCreateVM vm = _service.getTaskCreateVM(id);
+
+                List<Employee> listEmployee = _service.GetAllEmployee();
+                List<Employee> EmployeeIsAssigned = _service.GetEmployeeByTaskId(id);
+
+                MultiSelectList MTEmployeeIsAssigned = new MultiSelectList(listEmployee, "Id", "Name", _service.ListEmployeeIdIsAssign(EmployeeIsAssigned) );
+                ViewBag.MTEmployeeIsAssigned = MTEmployeeIsAssigned;
+
+                ViewBag.Scope = vm.Scope;
+
+                List<TaskStatu> taskStatus = _service.GetAllTaskStatus();
+                SelectList listStatus = new SelectList(taskStatus, "Id", "StatusName");
+                ViewBag.listStatus = listStatus;
+
+                return View(vm);
+            }
+        }
+
+        [HttpPost]
+        public ActionResult Edit(TaskCreateVM TaskCreateVM)
+        {
+            if (Session["userId"] == null)
+            {
+                return RedirectToAction("Index", "Account");
+            }
+            else
+            {
+                Task t = new Task();
+                t.Id = TaskCreateVM.Id;
+                t.Scope = TaskCreateVM.Scope;
+                t.StartDate = TaskCreateVM.StartDate;
+                t.EndDate = TaskCreateVM.EndDate;
+                t.StatusId = TaskCreateVM.StatusId;
+                t.Title = TaskCreateVM.Title;
+
+                
+
+                
+
+                //WriteLog
+
+                string log = _service.writeTaskLogWhenTitleChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.Title);
+                log += _service.writeTaskLogWhenStartDateChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StartDate);
+                log += _service.writeTaskLogWhenEndDateChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.EndDate);
+                log += _service.writeTaskLogWhenStatusChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StatusId);
+                log += _service.writeTaskLogAssignChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(),TaskCreateVM.EmployeeIsAssigned);
+
+                _service.Add
+
+                //Delete all assign have task id
+                _service.RemoveAssignByTaskId(t.Id);
+
+                foreach (int employeeId in TaskCreateVM.EmployeeIsAssigned)
+                {
+                    Assignment a = new Assignment();
+                    a.EmployeeId = employeeId;
+                    a.TaskId = t.Id;
+
+                    _service.AddAssignment(a);
+                }
+                _service.Update(t);
+
+                return RedirectToAction("Index", "Task");
+            }
+        }
+
+        private int ParseSessionRoleToInt()
+        {
+            return Int32.Parse(Session["role"].ToString());
+        }
+
+        private int ParseSessionUserIdToInt()
+        {
+            return Int32.Parse(Session["userId"].ToString());
         }
 
         [HttpPost]

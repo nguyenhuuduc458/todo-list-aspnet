@@ -1,4 +1,4 @@
-﻿@model ToDoList.Models.Task
+﻿@model ToDoList.ViewModel.TaskCreateVM
 @{
     ViewBag.Title = "Thêm công việc";
 }
@@ -39,17 +39,17 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Scope, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                <div class="checkbox">
                     @*@Html.EditorFor(model => model.Scope)*@
                     <select name="@Model.Scope" class="form-control">
-                        <option value="0" selected>[Chọn loại]</option>
-                        <option value=1 >Public</option>
-                        <option value=0 >Private</option>
+                        <option value=true selected>Public</option>
+                        <option value=false >Private</option>
                     </select>
                     @Html.ValidationMessageFor(model => model.Scope, "", new { @class = "text-danger" })
-                </div>
             </div>
         </div>
+
+        
+
 
         <div class="form-group">
             @Html.LabelFor(model => model.StatusId, htmlAttributes: new { @class = "control-label col-md-2" })
@@ -58,6 +58,17 @@
                 @Html.ValidationMessageFor(model => model.StatusId, "", new { @class = "text-danger" })
             </div>
         </div>
+        @if (Session["role"].ToString().Equals("1"))
+        {
+            <div class="form-group">
+                @Html.LabelFor(model => model.EmployeeIsAssigned, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownList("EmployeeIsAssigned", (MultiSelectList)ViewBag.listEmployee, htmlAttributes: new { multiple = "multiple", @class = "form-control" })
+                </div>
+            </div>
+        }
+        
+
 
         <div class="form-group">
             <div class="col-md-offset-2 col-md-10">

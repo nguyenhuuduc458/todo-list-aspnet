@@ -60,7 +60,7 @@ namespace ToDoList.Controllers
             if (Session["userId"] != null)
             {
                 _service.updateScopeOfTask(Int32.Parse(taskId), scope);
-                _service.writeTaskLogWhenTaskStatusChange(Int32.Parse(taskId), Convert.ToString(Session["role"]), Convert.ToString(Session["userId"]), scope);
+                _service.writeTaskLogWhenTaskScopeChange(Int32.Parse(taskId), Convert.ToString(Session["role"]), Convert.ToString(Session["userId"]), scope);
                 string message = scope ? "Đã cập nhật trạng thái thành public " : "Đã cập nhật trạng thái thành private";
                 return Json(new { Message = message });
             }

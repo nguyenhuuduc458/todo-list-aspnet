@@ -92,13 +92,20 @@ namespace ToDoList.Services
         }
 
         // everytime when load task, run this function to auto update task status when it expired
-        private void autoUpdateTaskStatusWhenExpired(List<Task> task, int? userId)
+        private void autoUpdateTaskStatusWhenExpired(List<Task> tasks)
         {
-
+            foreach(Task task in tasks )
+            {
+                if(DateTime.Compare(task.EndDate, DateTime.Now) > 0 && task.StatusId == 1 )
+                {
+                    task.StatusId = 2;
+                    taskRepository.complete();
+                }
+            }
         }
 
         
-        public void writeTaskLogWhenTaskStatusChange(int taskId, string role, string userId, bool scope)
+        public void writeTaskLogWhenTaskScopeChange(int taskId, string role, string userId, bool scope)
         {
             var taskLogContent = "";
             TaskLog taskLog = new TaskLog();

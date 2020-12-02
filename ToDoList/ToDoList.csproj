@@ -215,6 +215,7 @@
     <Compile Include="Models\Role.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\StatiscalExpiredTaskModel.cs" />
     <Compile Include="Models\StatiscalTaskByStatusModel.cs" />
     <Compile Include="Models\Task.cs">
       <DependentUpon>ToDoListDB.tt</DependentUpon>
@@ -281,6 +282,8 @@
     <Content Include="Views\Shared\_CommentPartial.cshtml" />
     <Content Include="Views\Statistical\Index.cshtml" />
     <Content Include="Views\Shared\StatisticalTaskByStatus.cshtml" />
+    <Content Include="Views\Shared\StatiscalExpiredTask.cshtml" />
+    <Content Include="Views\Shared\_ModalView.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

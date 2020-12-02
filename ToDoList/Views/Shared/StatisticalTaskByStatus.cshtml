@@ -55,7 +55,7 @@
                     </td>
                     <td><img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="Avatar" class="avatar img-circle"> <a href="#">@item.Creator</a></td>
                     <td><span class="label @statusColor">@statusText</span></td>
-                    <td><button type="button" class="btn btn-outline-secondary">Chi tiết</button></td>
+                    <td><button type="button" class="btn btn-outline-secondary"><a href="@Url.Action("Detail", "Task", new { id=item.Id })" style="text-decoration:none; color: black;">Chi tiết</a></button></td>
                 </tr>
                         }
         </tbody>
@@ -64,11 +64,10 @@
         var disNext = !Model.statisticalTasks.HasNext ? " visibility: hidden" : "";
         var disPre = !Model.statisticalTasks.HasPrevious ? " visibility: hidden" : "";
     }
-
-    <ul class="pagination justify-content-end" style="margin:20px 0">
+    <ul id="paginationStatusOfTask" class="pagination justify-content-end" style="margin:20px 0">
         <li class="page-item">
             <a class="page-link" style="@disPre"
-               href="@Url.Action("loadStatiscalTaskByStatus", "Task", new { pageIndex= Model.statisticalTasks.PageIndex - 1, startDate= ViewBag.startDate, endDate=ViewBag.endDate, statusId = ViewBag.statusId })">Previous</a>
+               href="" data-pageIndex="@Model.statisticalTasks.PageIndex - 1"><</a>
         </li>
         @{
             for (int i = 1; i <= Model.statisticalTasks.TotalPages; i++)
@@ -78,24 +77,24 @@
                 {
                     if (@i == Model.statisticalTasks.PageIndex - 2 && @i > 1)
                     {
-                        <li class="page-item"><a class="page-link">...</a></li>
+                        <li class="page-item"><a class="page-link" data-pageIndex="">...</a></li>
                     }
                     if (@i == Model.statisticalTasks.PageIndex)
                     {
                         <li class="page-item active">
-                            <a class="page-link "> @i </a>
+                            <a class="page-link " data-pageIndex="@i"> @i </a>
                         </li>
                     }
                     else
                     {
                         <li class="page-item ">
                             <a class="page-link"
-                              href="@Url.Action("loadStatiscalTaskByStatus", "Task", new { pageIndex= i, startDate= ViewBag.startDate, endDate=ViewBag.endDate, statusId = ViewBag.statusId })">@i</a>
+                               href="" data-pageIndex="@i">@i</a>
                         </li>
                     }
                     if (@i == Model.statisticalTasks.PageIndex + 2 && @i < Model.statisticalTasks.TotalPages)
                     {
-                        <li class="page-item"><a class="page-link">...</a></li>
+                        <li class="page-item"><a class="page-link" data-pageIndex="">...</a></li>
                     }
                 }
                 else if (Model.statisticalTasks.TotalPages < 8) //Nếu số tổng số trang <8 thì sẽ hiện hết các trang
@@ -103,22 +102,25 @@
                     if (@i == Model.statisticalTasks.PageIndex)
                     {
                         <li class="page-item active">
-                            <a class="page-link "> @i </a>
+                            <a class="page-link " data-pageIndex="@i"> @i </a>
                         </li>
                     }
                     else
                     {
                         <li class="page-item">
                             <a class="page-link"
-                               href="@Url.Action("loadStatiscalTaskByStatus", "Task", new { pageIndex= i, startDate= ViewBag.startDate, endDate=ViewBag.endDate, statusId = ViewBag.statusId })">@i</a>
+                               href="" data-pageIndex="@i">@i</a>
                         </li>
                     }
                 }
             }
         }
         <li class="page-item">
-            <a class="page-link" style="@disNext"
-              href="@Url.Action("loadStatiscalTaskByStatus", "Task", new { pageIndex= Model.statisticalTasks.PageIndex + 1, startDate= ViewBag.startDate, endDate=ViewBag.endDate, statusId = ViewBag.statusId })">Next</a>
+            @{
+                var nextPage = Model.statisticalTasks.PageIndex + 1;
+            }
+            <a class="page-link" style="@disNext" data-pageIndex="@nextPage"
+               href="">></a>
         </li>
     </ul>
     <!-- END PROJECT TABLE -->

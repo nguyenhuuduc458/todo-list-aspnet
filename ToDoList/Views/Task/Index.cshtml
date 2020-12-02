@@ -78,8 +78,15 @@
                 @Html.DisplayFor(modelItem => item.TaskStatu.StatusName)
             </td>
             <td>
-                @Html.ActionLink("Sửa", "Edit", new { id = item.Id }) |
-                @Html.ActionLink("Chi tiết", "Detail", new { id = item.Id }) |
+                @if (@item.EndDate.CompareTo(DateTime.Now) < 0)
+                {
+                    @Html.ActionLink("Sửa |", "Edit", new { id = item.Id })
+                }
+                else
+                {
+                    <span>Sửa |</span>
+                }
+                @Html.ActionLink("Chi tiết", "Detail", new { id = item.Id })
             </td>
         </tr>
     }

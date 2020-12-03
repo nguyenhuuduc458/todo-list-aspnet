@@ -38,6 +38,7 @@ namespace ToDoList.Models
         [Required(ErrorMessage = "Vui lòng nhập Email")]
         public string Email { get; set; }
         public string C_Password { get; set; }
+        [Display(Name = "Trạng thái")]
         public Nullable<bool> IsActive { get; set; }
         [Display(Name = "Vai trò")]
         [Required(ErrorMessage = "Vui lòng chọn chức vụ")]

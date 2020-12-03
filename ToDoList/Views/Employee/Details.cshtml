@@ -1,10 +1,14 @@
-﻿@model Tuple<ToDoList.Models.Employee, ToDoList.ViewModel.TaskIndexVM>
+﻿@{ 
+    ViewBag.Title = "Chi tiết thông tin nhân viên";
+}
+
+@model Tuple<ToDoList.Models.Employee, ToDoList.ViewModel.TaskIndexVM>
     <div>
         <h4>Thông tin chi tiết của nhân viên</h4>
         <hr />
         <dl class="dl-horizontal">
             <dt>
-                @Html.DisplayNameFor(tuple => tuple.Item1.Name)
+                @Html.DisplayNameFor(tuple => tuple.Item1.Name):
             </dt>
 
             <dd>
@@ -12,7 +16,7 @@
             </dd>
 
             <dt>
-                @Html.DisplayNameFor(tuple => tuple.Item1.BirthDate)
+                @Html.DisplayNameFor(tuple => tuple.Item1.BirthDate):
             </dt>
 
             <dd>
@@ -24,7 +28,7 @@
             </dd>
 
             <dt>
-                @Html.DisplayNameFor(tuple => tuple.Item1.Gender)
+                @Html.DisplayNameFor(tuple => tuple.Item1.Gender):
             </dt>
 
             <dd>
@@ -32,14 +36,14 @@
             </dd>
 
             <dt>
-                @Html.DisplayNameFor(tuple => tuple.Item1.Email)
+                @Html.DisplayNameFor(tuple => tuple.Item1.Email):
             </dt>
 
             <dd>
                 @Html.DisplayFor(tuple => tuple.Item1.Email)
             </dd>
             <dt>
-                @Html.DisplayNameFor(tuple => tuple.Item1.IsActive)
+                @Html.DisplayNameFor(tuple => tuple.Item1.IsActive):
             </dt>
             <dd>
                 @{
@@ -133,7 +137,7 @@
                         @{
                             if (!item.StatusId.ToString().Equals("3"))
                             {
-                                @Html.ActionLink("Sửa |", "Edit", new { id = item.Id }) 
+                                @Html.ActionLink("Sửa |", "Task/Edit", new { id = item.Id }) 
                             }
                             else
                             {
@@ -141,7 +145,7 @@
                             }
                         }
                        
-                        @Html.ActionLink("Chi tiết", "Details", new { id = item.Id }) |
+                        @Html.ActionLink("Chi tiết", "Task/Details", new { id = item.Id }) |
                     </td>
                 </tr>
             }

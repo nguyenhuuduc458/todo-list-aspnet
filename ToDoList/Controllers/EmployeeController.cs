@@ -22,10 +22,11 @@ namespace ToDoList.Controllers
         public ActionResult Index(string sortOrder,string searchString, string currentFilter,  int pageIndex = 1)
         {
             ViewBag.currenSort = sortOrder;
-            ViewBag.sortName = String.IsNullOrEmpty(sortOrder) ? "Name" : "";
-            ViewBag.sortBirthDate = sortOrder == "Birthdate_desc" ? "Birthdate" : "Birthdate_desc";
 
-            if(searchString != null)
+            ViewBag.sortName = String.IsNullOrEmpty(sortOrder) ? "Name_desc" : "";
+            ViewBag.sortBirthDate = sortOrder == "Birthdate" ? "Birthdate_desc" : "Birthdate";
+
+            if (searchString != null)
             {
                 pageIndex = 1;
             } else

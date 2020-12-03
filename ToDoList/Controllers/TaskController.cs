@@ -163,7 +163,7 @@ namespace ToDoList.Controllers
                 log += _service.writeTaskLogWhenStatusChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StatusId);
                 log += _service.writeTaskLogAssignChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(),TaskCreateVM.EmployeeIsAssigned);
 
-                _service.Add
+                //_service.Add
 
                 //Delete all assign have task id
                 _service.RemoveAssignByTaskId(t.Id);

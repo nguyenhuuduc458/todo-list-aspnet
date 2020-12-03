@@ -4,6 +4,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Data.Entity;
 using ToDoList.Models;
+using System.Data.Entity.Migrations;
 
 namespace ToDoList.Repositories
 {
@@ -51,6 +52,12 @@ namespace ToDoList.Repositories
         public void RemoveRange(IEnumerable<T> Entities)
         {
             Context.Set<T>().RemoveRange(Entities);
+            complete();
+        }
+
+        public void Update(T entity)
+        {
+            Context.Set<T>().AddOrUpdate(entity);
             complete();
         }
 

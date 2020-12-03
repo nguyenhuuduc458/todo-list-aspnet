@@ -292,8 +292,11 @@
                                                         @foreach (var item in Model.EmployeeAssign)
                                                         {
                                                             <tr>
-                                                                <td>@item.Id</td>
-                                                                <td>@item.Name</td>
+                                                                @if (item.roleId != 1 && item.roleId != 3)
+                                                                {
+                                                                    <td>@item.Id</td>
+                                                                    <td>@item.Name</td>
+                                                                }
                                                             </tr>
                                                         }
                                                     </tbody>

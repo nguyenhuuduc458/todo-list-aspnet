@@ -86,3 +86,13 @@
 <div>
     @Html.ActionLink("Back to List", "Index")
 </div>
+
+
+<script>
+    $(document).ready(function () {
+        // auto remove expired status
+        $("#StatusId option[value='3']").each(function () {
+            $(this).remove();
+        });
+    })
+</script>

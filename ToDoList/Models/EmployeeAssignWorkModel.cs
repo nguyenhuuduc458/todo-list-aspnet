@@ -9,6 +9,6 @@ namespace ToDoList.Models
     {
         public int Id { get; set; }
         public string Name { get; set; }
-        public string Duty { get; set;  }
+        public int roleId { get; set; }
     }
 }

@@ -13,8 +13,6 @@ namespace ToDoList.Repositories
         {
             get { return Context as ToDoListEntities; }
         }
-<<<<<<< HEAD
-=======
 
         public List<Employee> GetEmployeeByTaskId(int id)
         {
@@ -33,6 +31,5 @@ namespace ToDoList.Repositories
                          select a;
             return result.ToList();
         }
->>>>>>> feature/create_edit_task
     }
 }

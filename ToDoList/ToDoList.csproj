@@ -266,7 +266,6 @@
     <Compile Include="Services\StatisticalService.cs" />
     <Compile Include="Services\TaskService.cs" />
     <Compile Include="ViewModel\DetailTaskVM.cs" />
-    <Compile Include="ViewModel\EmployeeIndexVM.cs" />
     <Compile Include="ViewModel\StatisticalIndexVM.cs" />
     <Compile Include="Services\TaskStatusService.cs" />
     <Compile Include="ViewModel\EmployeeIndexVM.cs" />

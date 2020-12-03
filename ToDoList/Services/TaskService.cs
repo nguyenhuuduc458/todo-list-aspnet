@@ -151,12 +151,13 @@ namespace ToDoList.Services
             };
         }
 
-        
+
         public void addComment(Comment comment)
         {
             if (comment == null) return;
             commentRepository.Add(comment);
             commentRepository.complete();
+        }
 
         public void AddAssignment(Assignment a)
         {

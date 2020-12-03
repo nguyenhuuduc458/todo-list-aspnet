@@ -22,29 +22,8 @@
     </div>
 }
 <br/>
-<table class="table">
-    <tr>
-        <th>
-            Tiêu đề
-        </th>
-        <th>
-            Ngày bắt đầu
-        </th>
-        <th>
-            Ngày kết thúc
-        </th>
-        <th>
-            Phạm vi
-        </th>
-        <th>
-            Trạng thái
-        </th>
-        <th></th>
-    </tr>
-
     @foreach (var item in Model.Tasks)
     {
-    </p>
 
     <select name="filterByTaskStatus">
         
@@ -193,6 +172,7 @@
                     alert(response.Message)
                 }
             })
+
         })
     })
 </script>

@@ -50,6 +50,7 @@ namespace ToDoList.Repositories
                             {
                                 Id = e.Id,
                                 Name = e.Name,
+                                roleId = e.RoleId
                             };
             return employees.ToList();
         }

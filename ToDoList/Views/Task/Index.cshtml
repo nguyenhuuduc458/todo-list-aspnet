@@ -81,10 +81,35 @@
                 }
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.TaskStatu.StatusName)
+                @{
+                    // 1. Đang làm  2. Đã xong  3. Trễ hạn
+                    var labelStatusColor = "";
+                    var statusText = item.StatusId.ToString();
+                    if (statusText == "1")
+                    {
+                        labelStatusColor = "label-primary";
+                        statusText = "Đang làm";
+                    }
+                    else if (statusText == "2")
+                    {
+                        labelStatusColor = "label-success";
+                        statusText = "Đã xong";
+                    }
+                    else
+                    {
+                        labelStatusColor = "label-danger";
+                        statusText = "Trễ hạn";
+                    }
+                }
+                <div class="bootstrap-tagsinput">
+                    <span class="tag label @labelStatusColor">
+                        @statusText
+                        <span data-role="remove"></span>
+                    </span>
+                </div>
             </td>
             <td>
-                @if (@item.EndDate.CompareTo(DateTime.Now) < 0)
+                @if (item.StatusId != 3 || item.StatusId == 2)
                 {
                     @Html.ActionLink("Sửa |", "Edit", new { id = item.Id })
                 }

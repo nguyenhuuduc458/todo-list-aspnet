@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Data.Entity.Core.Objects;
 using System.Linq;
 using System.Web;
@@ -22,6 +23,17 @@ namespace ToDoList.Repositories
                         join t in context.Tasks
                         on a.TaskId equals t.Id
                         where a.EmployeeId == userId
+                        select t;
+
+            return tasks;
+        }
+
+        public IEnumerable<Task> getTaskOfUserInPeriod(DateTime startDate, DateTime endDate, int userId)
+        {
+            var tasks = from a in context.Assignments
+                        join t in context.Tasks
+                        on a.TaskId equals t.Id
+                        where a.EmployeeId == userId && DbFunctions.TruncateTime(t.StartDate) >= DbFunctions.TruncateTime(startDate) && DbFunctions.TruncateTime(t.EndDate) <= DbFunctions.TruncateTime(endDate)
                         select t;
 
             return tasks;
@@ -55,7 +67,7 @@ namespace ToDoList.Repositories
             var comments = from m in context.Comments
                            join e in context.Employees
                            on m.EmployeeId equals e.Id
-                           where m.TaskId == taskId
+                           where m.TaskId == taskId 
                            select new CommentModel
                            {
                                Name = e.Name,
@@ -95,7 +107,7 @@ namespace ToDoList.Repositories
         public IEnumerable<StatiscalTaskByStatusModel> loadStatiscalTaskByStatus(DateTime startDate, DateTime endDate, int statusId)
         {
             var criteriaStatistical = from t in context.Tasks
-                                      where (EntityFunctions.TruncateTime(t.StartDate) >= EntityFunctions.TruncateTime(startDate) && EntityFunctions.TruncateTime(t.EndDate) <= EntityFunctions.TruncateTime(endDate)) && t.StatusId == statusId
+                                      where (DbFunctions.TruncateTime(t.StartDate) >= DbFunctions.TruncateTime(startDate) && DbFunctions.TruncateTime(t.EndDate) <= DbFunctions.TruncateTime(endDate)) && t.StatusId == statusId
                                       select new StatiscalTaskByStatusModel
                                       {
                                           Id = t.Id,
@@ -118,5 +130,48 @@ namespace ToDoList.Repositories
 
             return result.AsEnumerable();
          }
+
+        public IEnumerable<StatiscalTaskByStatusModel> loadDefaultStatistical(DateTime startDate, DateTime endDate)
+        {
+            var criteriaStatistical = from t in context.Tasks
+                                      where (DbFunctions.TruncateTime(t.StartDate) >= DbFunctions.TruncateTime(startDate) && DbFunctions.TruncateTime(t.EndDate) <= DbFunctions.TruncateTime(endDate))
+                                      select new StatiscalTaskByStatusModel
+                                      {
+                                          Id = t.Id,
+                                          Title = t.Title,
+                                          StartDate = t.StartDate,
+                                          EndDate = t.EndDate,
+                                          Scope = t.Scope,
+                                          statusId = t.StatusId
+
+                                      };
+
+            List<StatiscalTaskByStatusModel> result = criteriaStatistical.ToList();
+
+            //set creator for each task
+            foreach (StatiscalTaskByStatusModel model in result)
+            {
+                int taskId = model.Id;
+                model.Creator = findCreatorOfTask(taskId);
+            }
+
+            return result.AsEnumerable();
+        }
+
+        public IEnumerable<StatiscalExpiredTaskModel> loadStatiscalExpiredTask(DateTime startDate, DateTime endDate)
+        {
+            var expiredTask = context.Employees.Select(e => new StatiscalExpiredTaskModel
+            {
+                EmployeeId = e.Id,
+                Name = e.Name,
+                NumberOfTaskExpired = e.Assignments.Where(a => a.EmployeeId == e.Id)
+                                    .Select(r => r.Task)
+                                    .Where(t => DbFunctions.TruncateTime(t.StartDate) >= DbFunctions.TruncateTime(startDate)
+                                        && DbFunctions.TruncateTime(t.EndDate) <= DbFunctions.TruncateTime(endDate)
+                                        && t.StatusId == 3)
+                                    .Count()
+            });
+            return expiredTask;
+        }
     }
 }

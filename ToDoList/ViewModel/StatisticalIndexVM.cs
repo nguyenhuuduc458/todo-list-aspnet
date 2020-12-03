@@ -10,5 +10,6 @@ namespace ToDoList.ViewModel
     public class StatisticalIndexVM
     {
         public PaginatedList<StatiscalTaskByStatusModel> statisticalTasks { get; set; }
+        public PaginatedList<StatiscalExpiredTaskModel> statisticalExpiredTasks { get; set; }
     }
 }

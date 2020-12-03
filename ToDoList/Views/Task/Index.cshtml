@@ -22,28 +22,34 @@
     </div>
 }
 <br/>
-<table class="table">
-    <tr>
-        <th>
-            Tiêu đề
-        </th>
-        <th>
-            Ngày bắt đầu
-        </th>
-        <th>
-            Ngày kết thúc
-        </th>
-        <th>
-            Phạm vi
-        </th>
-        <th>
-            Trạng thái
-        </th>
-        <th></th>
-    </tr>
-
     @foreach (var item in Model.Tasks)
     {
+
+    <select name="filterByTaskStatus">
+        
+    </select>
+}  
+    <table class="table">
+        <tr>
+            <th>
+                Tiêu đề
+            </th>
+            <th>
+                Ngày bắt đầu
+            </th>
+            <th>
+                Ngày kết thúc
+            </th>
+            <th>
+                Phạm vi
+            </th>
+            <th>
+                Trạng thái
+            </th>
+            <th></th>
+        </tr>
+    
+    @foreach (var item in Model.Tasks) {
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.Title)
@@ -78,8 +84,15 @@
                 @Html.DisplayFor(modelItem => item.TaskStatu.StatusName)
             </td>
             <td>
-                @Html.ActionLink("Sửa", "Edit", new { id = item.Id }) |
-                @Html.ActionLink("Chi tiết", "Detail", new { id = item.Id }) |
+                @if (@item.EndDate.CompareTo(DateTime.Now) < 0)
+                {
+                    @Html.ActionLink("Sửa |", "Edit", new { id = item.Id })
+                }
+                else
+                {
+                    <span>Sửa |</span>
+                }
+                @Html.ActionLink("Chi tiết", "Detail", new { id = item.Id })
             </td>
         </tr>
     }
@@ -159,6 +172,7 @@
                     alert(response.Message)
                 }
             })
+
         })
     })
 </script>

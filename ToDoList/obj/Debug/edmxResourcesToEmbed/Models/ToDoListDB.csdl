@@ -1,0 +1,250 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ToDoListModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Assignment">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+    <Property Name="TaskId" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Employee" Relationship="Self.FK_ASSIGNMENT_EMPLOYEE" FromRole="Assignment" ToRole="Employee" />
+    <NavigationProperty Name="Task" Relationship="Self.FK_ASSIGNMENT_TASK" FromRole="Assignment" ToRole="Task" />
+  </EntityType>
+  <EntityType Name="Comment">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Content" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+    <Property Name="TaskId" Type="Int32" Nullable="false" />
+    <Property Name="C_TimeStamp" Type="DateTime" Nullable="false" Precision="3" />
+    <NavigationProperty Name="Employee" Relationship="Self.FK_COMMENT_EMPLOYEE" FromRole="Comment" ToRole="Employee" />
+    <NavigationProperty Name="Task" Relationship="Self.FK_COMMENT_TASK" FromRole="Comment" ToRole="Task" />
+  </EntityType>
+  <EntityType Name="Employee">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="BirthDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Gender" Type="String" MaxLength="4" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="C_Password" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="RoleId" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Assignments" Relationship="Self.FK_ASSIGNMENT_EMPLOYEE" FromRole="Employee" ToRole="Assignment" />
+    <NavigationProperty Name="Comments" Relationship="Self.FK_COMMENT_EMPLOYEE" FromRole="Employee" ToRole="Comment" />
+    <NavigationProperty Name="Role" Relationship="Self.FK_EMPLOYEE_ROLE" FromRole="Employee" ToRole="Role" />
+    <NavigationProperty Name="TaskLogs" Relationship="Self.FK_TASKLOG_EMPLOYEE" FromRole="Employee" ToRole="TaskLog" />
+  </EntityType>
+  <EntityType Name="FileManager">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="C_Path" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TaskId" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Task" Relationship="Self.FK_FILEMANAGER_TASK" FromRole="FileManager" ToRole="Task" />
+  </EntityType>
+  <EntityType Name="Role">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="C_Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Employees" Relationship="Self.FK_EMPLOYEE_ROLE" FromRole="Role" ToRole="Employee" />
+  </EntityType>
+  <EntityType Name="Task">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Scope" Type="Boolean" Nullable="false" />
+    <Property Name="StatusId" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Assignments" Relationship="Self.FK_ASSIGNMENT_TASK" FromRole="Task" ToRole="Assignment" />
+    <NavigationProperty Name="Comments" Relationship="Self.FK_COMMENT_TASK" FromRole="Task" ToRole="Comment" />
+    <NavigationProperty Name="FileManagers" Relationship="Self.FK_FILEMANAGER_TASK" FromRole="Task" ToRole="FileManager" />
+    <NavigationProperty Name="TaskStatu" Relationship="Self.FK_TASK_TASKSTATUS" FromRole="Task" ToRole="TaskStatus" />
+    <NavigationProperty Name="TaskLogs" Relationship="Self.FK_TASKLOG_TASK" FromRole="Task" ToRole="TaskLog" />
+  </EntityType>
+  <EntityType Name="TaskLog">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+    <Property Name="TaskId" Type="Int32" Nullable="false" />
+    <Property Name="Content" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="C_TimeStamp" Type="DateTime" Nullable="false" Precision="3" />
+    <NavigationProperty Name="Employee" Relationship="Self.FK_TASKLOG_EMPLOYEE" FromRole="TaskLog" ToRole="Employee" />
+    <NavigationProperty Name="Task" Relationship="Self.FK_TASKLOG_TASK" FromRole="TaskLog" ToRole="Task" />
+  </EntityType>
+  <EntityType Name="TaskStatu">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StatusName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Tasks" Relationship="Self.FK_TASK_TASKSTATUS" FromRole="TaskStatus" ToRole="Task" />
+  </EntityType>
+  <Association Name="FK_ASSIGNMENT_EMPLOYEE">
+    <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+    <End Role="Assignment" Type="Self.Assignment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Assignment">
+        <PropertyRef Name="EmployeeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ASSIGNMENT_TASK">
+    <End Role="Task" Type="Self.Task" Multiplicity="1" />
+    <End Role="Assignment" Type="Self.Assignment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Task">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Assignment">
+        <PropertyRef Name="TaskId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_COMMENT_EMPLOYEE">
+    <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+    <End Role="Comment" Type="Self.Comment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Comment">
+        <PropertyRef Name="EmployeeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_COMMENT_TASK">
+    <End Role="Task" Type="Self.Task" Multiplicity="1" />
+    <End Role="Comment" Type="Self.Comment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Task">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Comment">
+        <PropertyRef Name="TaskId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EMPLOYEE_ROLE">
+    <End Role="Role" Type="Self.Role" Multiplicity="1" />
+    <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Role">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Employee">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TASKLOG_EMPLOYEE">
+    <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+    <End Role="TaskLog" Type="Self.TaskLog" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="TaskLog">
+        <PropertyRef Name="EmployeeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_FILEMANAGER_TASK">
+    <End Role="Task" Type="Self.Task" Multiplicity="1" />
+    <End Role="FileManager" Type="Self.FileManager" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Task">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="FileManager">
+        <PropertyRef Name="TaskId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TASK_TASKSTATUS">
+    <End Role="TaskStatus" Type="Self.TaskStatu" Multiplicity="1" />
+    <End Role="Task" Type="Self.Task" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TaskStatus">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Task">
+        <PropertyRef Name="StatusId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TASKLOG_TASK">
+    <End Role="Task" Type="Self.Task" Multiplicity="1" />
+    <End Role="TaskLog" Type="Self.TaskLog" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Task">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="TaskLog">
+        <PropertyRef Name="TaskId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="ToDoListEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Assignments" EntityType="Self.Assignment" />
+    <EntitySet Name="Comments" EntityType="Self.Comment" />
+    <EntitySet Name="Employees" EntityType="Self.Employee" />
+    <EntitySet Name="FileManagers" EntityType="Self.FileManager" />
+    <EntitySet Name="Roles" EntityType="Self.Role" />
+    <EntitySet Name="Tasks" EntityType="Self.Task" />
+    <EntitySet Name="TaskLogs" EntityType="Self.TaskLog" />
+    <EntitySet Name="TaskStatus" EntityType="Self.TaskStatu" />
+    <AssociationSet Name="FK_ASSIGNMENT_EMPLOYEE" Association="Self.FK_ASSIGNMENT_EMPLOYEE">
+      <End Role="Employee" EntitySet="Employees" />
+      <End Role="Assignment" EntitySet="Assignments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ASSIGNMENT_TASK" Association="Self.FK_ASSIGNMENT_TASK">
+      <End Role="Task" EntitySet="Tasks" />
+      <End Role="Assignment" EntitySet="Assignments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_COMMENT_EMPLOYEE" Association="Self.FK_COMMENT_EMPLOYEE">
+      <End Role="Employee" EntitySet="Employees" />
+      <End Role="Comment" EntitySet="Comments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_COMMENT_TASK" Association="Self.FK_COMMENT_TASK">
+      <End Role="Task" EntitySet="Tasks" />
+      <End Role="Comment" EntitySet="Comments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EMPLOYEE_ROLE" Association="Self.FK_EMPLOYEE_ROLE">
+      <End Role="Role" EntitySet="Roles" />
+      <End Role="Employee" EntitySet="Employees" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TASKLOG_EMPLOYEE" Association="Self.FK_TASKLOG_EMPLOYEE">
+      <End Role="Employee" EntitySet="Employees" />
+      <End Role="TaskLog" EntitySet="TaskLogs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_FILEMANAGER_TASK" Association="Self.FK_FILEMANAGER_TASK">
+      <End Role="Task" EntitySet="Tasks" />
+      <End Role="FileManager" EntitySet="FileManagers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TASK_TASKSTATUS" Association="Self.FK_TASK_TASKSTATUS">
+      <End Role="TaskStatus" EntitySet="TaskStatus" />
+      <End Role="Task" EntitySet="Tasks" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TASKLOG_TASK" Association="Self.FK_TASKLOG_TASK">
+      <End Role="Task" EntitySet="Tasks" />
+      <End Role="TaskLog" EntitySet="TaskLogs" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

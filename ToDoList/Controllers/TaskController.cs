@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Web.Mvc;
 using ToDoList.Models;
 using ToDoList.Services;
@@ -103,6 +105,29 @@ namespace ToDoList.Controllers
                     _service.AddAssignment(a);
                 }
 
+                //upload file
+                if(TaskCreateVM.File != null)
+                {
+                    //Use Namespace called :  System.IO  
+                    string FileName = Path.GetFileNameWithoutExtension(TaskCreateVM.File.FileName);
+
+                    //To Get File Extension  
+                    string FileExtension = Path.GetExtension(TaskCreateVM.File.FileName);
+
+                    //Add Current Date To Attached File Name  
+                    FileName = FileName.Trim() + FileExtension;
+
+                    //Get Upload path from Web.Config file AppSettings.  
+                    string UploadPath = @"E:\Baitap\HK7\PhanLop\ToDoList\ToDoList\File\";
+
+                    //Its Create complete path to store in server.  
+                    string path = UploadPath + FileName;
+
+                    //To copy and save file into server.  
+                    TaskCreateVM.File.SaveAs(path);
+
+                }
+
                 return RedirectToAction("Index", "Task");
             }
             return RedirectToAction("Index", "Account");
@@ -152,10 +177,6 @@ namespace ToDoList.Controllers
                 t.StatusId = TaskCreateVM.StatusId;
                 t.Title = TaskCreateVM.Title;
 
-                
-
-                
-
                 //WriteLog
 
                 string log = _service.writeTaskLogWhenTitleChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.Title);
@@ -164,11 +185,18 @@ namespace ToDoList.Controllers
                 log += _service.writeTaskLogWhenStatusChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StatusId);
                 log += _service.writeTaskLogAssignChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(),TaskCreateVM.EmployeeIsAssigned);
 
-                //_service.Add
+                TaskLog tl = new TaskLog();
+                tl.Content = log;
+                tl.EmployeeId = ParseSessionUserIdToInt();
+                tl.C_TimeStamp = DateTime.Now;
+                tl.TaskId = t.Id;
+
+                //_service.Add Task Log
+                _service.AddTaskLog(tl);
 
                 //Delete all assign have task id
                 _service.RemoveAssignByTaskId(t.Id);
-
+                //Add new Assign
                 foreach (int employeeId in TaskCreateVM.EmployeeIsAssigned)
                 {
                     Assignment a = new Assignment();
@@ -177,6 +205,8 @@ namespace ToDoList.Controllers
 
                     _service.AddAssignment(a);
                 }
+
+                //add Task
                 _service.Update(t);
 
                 return RedirectToAction("Index", "Task");

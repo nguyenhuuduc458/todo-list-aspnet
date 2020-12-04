@@ -199,12 +199,12 @@ namespace ToDoList.Services
                 string oldTitle = taskRepository.GetById(taskId).Title;
                 if (role == 1)
                 {
-                    string result = "Quản trị viên sửa tiêu đề công việc từ " + "'" + oldTitle  + "' thành '" + title + "'\n" ;
+                    string result = "+ Quản trị viên sửa tiêu đề công việc từ " + "'" + oldTitle  + "' thành '" + title + "'" + '\n' ;
                     return result;
                 }
                 else
                 {
-                    string result = "Nhân viên sửa tiêu đề công việc từ " + "'" + oldTitle + "' thành '" + title + "'\n";
+                    string result = "+ Nhân viên sửa tiêu đề công việc từ " + "'" + oldTitle + "' thành '" + title + "'\n";
                     return result;
                 }
 
@@ -215,7 +215,7 @@ namespace ToDoList.Services
         private bool isTaskStartDateChange(int taskId, DateTime newDate)
         {
             DateTime oldDate = taskRepository.GetById(taskId).StartDate;
-            if (DateTime.Compare(oldDate,newDate) != 0)
+            if (DateTime.Compare(oldDate,newDate) == 0)
                 return false;
             return true;
         }
@@ -240,12 +240,10 @@ namespace ToDoList.Services
             return null;
         }
 
-
-
         private bool isTaskEndDateChange(int taskId, DateTime newDate)
         {
             DateTime oldDate = taskRepository.GetById(taskId).EndDate;
-            if (DateTime.Compare(oldDate,newDate) != 0)
+            if (DateTime.Compare(oldDate,newDate) == 0)
                 return false;
             return true;
         }
@@ -301,23 +299,31 @@ namespace ToDoList.Services
 
         private bool isTaskAssignChange(int taskId, List<int> newAssign, List<int> oldAssign)
         {
-            foreach(int old in oldAssign)
+            if(newAssign.Count != oldAssign.Count )
             {
-                //note search contains
-                bool flag = true;
-                foreach (int newE in newAssign)
-                {
-                    if (old == newE)
-                    {
-                        flag = false;
-                        break;
-                    }
-                    
-                }
-                if (flag == true)
-                    return true;
+                return true;
             }
-            return false;
+            else
+            {
+                foreach (int old in oldAssign)
+                {
+                    //note search contains
+                    bool flag = true;
+                    foreach (int newE in newAssign)
+                    {
+                        if (old == newE)
+                        {
+                            flag = false;
+                            break;
+                        }
+
+                    }
+                    if (flag == true)
+                        return true;
+                }
+                return false;
+            }
+            
         }
 
         public string getStringEmployeeAssigned(List<int> assign)
@@ -327,6 +333,7 @@ namespace ToDoList.Services
             {
                 result += employeeRepository.GetById(item).Name + ", ";
             }
+            result = result.Remove(result.Length - 2);
             return result;
         }
 
@@ -362,7 +369,7 @@ namespace ToDoList.Services
 
         public void AddTaskLog(TaskLog t)
         {
-            //
+            taskLogRepository.Add(t);
         }
 
         public void Update(Task t)

@@ -168,26 +168,26 @@
     <Content Include="Content\Site.css" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
-    <Content Include="Models\ToDoListDB.Context.tt">
+    <Content Include="Models\ToDoList.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>ToDoListDB.edmx</DependentUpon>
-      <LastGenOutput>ToDoListDB.Context.cs</LastGenOutput>
+      <DependentUpon>ToDoList.edmx</DependentUpon>
+      <LastGenOutput>ToDoList.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="Models\ToDoListDB.tt">
+    <Content Include="Models\ToDoList.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>ToDoListDB.edmx</DependentUpon>
-      <LastGenOutput>ToDoListDB.cs</LastGenOutput>
+      <DependentUpon>ToDoList.edmx</DependentUpon>
+      <LastGenOutput>ToDoList.cs</LastGenOutput>
     </Content>
     <Content Include="scripts\ai.0.22.9-build00167.js" />
     <Content Include="scripts\ai.0.22.9-build00167.min.js" />
     <Content Include="scripts\bootstrap.js" />
     <Content Include="scripts\bootstrap.min.js" />
-    <EntityDeploy Include="Models\ToDoListDB.edmx">
+    <EntityDeploy Include="Models\ToDoList.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>ToDoListDB.Designer.cs</LastGenOutput>
+      <LastGenOutput>ToDoList.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <Content Include="Models\ToDoListDB.edmx.diagram">
-      <DependentUpon>ToDoListDB.edmx</DependentUpon>
+    <Content Include="Models\ToDoList.edmx.diagram">
+      <DependentUpon>ToDoList.edmx</DependentUpon>
     </Content>
     <None Include="scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="scripts\jquery-1.10.2.js" />
@@ -210,48 +210,48 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\Assignment.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
+      <DependentUpon>ToDoList.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Comment.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
+      <DependentUpon>ToDoList.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\CommentModel.cs" />
     <Compile Include="Models\Employee.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
+      <DependentUpon>ToDoList.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\EmployeeAssignWorkModel.cs" />
     <Compile Include="Models\FileManager.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
+      <DependentUpon>ToDoList.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Role.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
+      <DependentUpon>ToDoList.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\StatiscalExpiredTaskModel.cs" />
     <Compile Include="Models\StatiscalTaskByStatusModel.cs" />
     <Compile Include="Models\Task.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
+      <DependentUpon>ToDoList.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TaskLog.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
+      <DependentUpon>ToDoList.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TaskLogModel.cs" />
     <Compile Include="Models\TaskStatu.cs">
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
+      <DependentUpon>ToDoList.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\ToDoListDB.Context.cs">
+    <Compile Include="Models\ToDoList.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>ToDoListDB.Context.tt</DependentUpon>
+      <DependentUpon>ToDoList.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\ToDoListDB.cs">
+    <Compile Include="Models\ToDoList.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>ToDoListDB.tt</DependentUpon>
+      <DependentUpon>ToDoList.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\ToDoListDB.Designer.cs">
+    <Compile Include="Models\ToDoList.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>ToDoListDB.edmx</DependentUpon>
+      <DependentUpon>ToDoList.edmx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\AssignmentRepository.cs" />
@@ -267,6 +267,7 @@
     <Compile Include="Services\StatisticalService.cs" />
     <Compile Include="Services\TaskService.cs" />
     <Compile Include="ViewModel\DetailTaskVM.cs" />
+    <Compile Include="ViewModel\FileVM.cs" />
     <Compile Include="ViewModel\StatisticalIndexVM.cs" />
     <Compile Include="Services\TaskStatusService.cs" />
     <Compile Include="ViewModel\EmployeeIndexVM.cs" />
@@ -317,6 +318,7 @@
     <Folder Include="Content\Images\" />
     <Folder Include="Content\lib\" />
     <Folder Include="Content\SmartLogin\" />
+    <Folder Include="File\" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />

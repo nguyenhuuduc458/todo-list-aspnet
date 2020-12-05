@@ -6,7 +6,7 @@
     var role = Session["role"].ToString();
     DateTime now = DateTime.Now;
 }
-<input id="role" value="@role" type="hidden" /> 
+<input type="hidden" id="role" value="@role" />
 @using (Html.BeginForm("Create", "Task",FormMethod.Post, new { id = "createForm"}))
 {
     @Html.AntiForgeryToken()
@@ -59,7 +59,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.StatusId, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownList("StatusId", (IEnumerable<SelectListItem>)ViewBag.listStatus , htmlAttributes: new { @class = "form-control" })
+                @Html.DropDownList("StatusId", (IEnumerable<SelectListItem>)ViewBag.listStatus , htmlAttributes: new { @class = "form-control", id = "listAssign" })
                 @Html.ValidationMessageFor(model => model.StatusId, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -89,65 +89,47 @@
 
 <script>
     $(document).ready(function () {
-        // check something before submit form
+        //// check something before submit form
       
-        $("#createForm").submit(function () {
-            var title = $("#title").val();
-            var startDate = $("#startDate").val();
-            var endDate = $("#endDate").val();
-            var role = $("#role").val();
-            //if (title == null) {
-            //    alert("Vui lòng nhập tiêu đề công việc")
-            //    return false;
-            //}
-            //if (startDate == null) {
-            //    alert("Vui lòng chọn ngày bắt đầu")
-            //    return false;
-            //}
-            //if (endDate == null) {
-            //    alert("Vui lòng chọn ngày kết thúc")
-            //    return false;
-            //}
-            alert(startDate)
-            var data = startDate.split("T")
-            alert(data[0])
+        //$("#createForm").submit(function () {
+        //    var title = $("#title").val();
+        //    var startDateVal = $("#startDate").val();
+        //    var endDateVal = $("#endDate").val();
+        //    var role = $("#role").val();
+        //    if (title == null) {
+        //        alert("Vui lòng nhập tiêu đề công việc")
+        //        return false;
+        //    }
+        //    if (startDateVal == null) {
+        //        alert("Vui lòng chọn ngày bắt đầu")
+        //        return false;
+        //    }
+        //    if (endDateVal == null) {
+        //        alert("Vui lòng chọn ngày kết thúc")
+        //        return false;
+        //    }
+        //    var startDate = new Date(startDateVal);
+        //    var endDatate = new Date(endDateVal);
+        //    var today = new Date();
+        //    today.setSeconds(0);
+        //    if (endDatate <= today) {
+        //        alert("Thời gian kết thúc công việc phải lớn hơn thời gian hiện tại")
+        //        return false;
+        //    }
+        //    if (startDate > endDatate) {
+        //        alert("Thời gian kết thúc công việc phải sớm hơn thời gian bắt đầu")
+        //        return false;
+        //    }
+        //    if (startDate === endDate) {
+        //        alert("Thời gian bắt đầu công việc không được trùng với thời gian kết thúc công việc")
+        //        return false;
+        //    }
 
-            //alert(convertStringToDate("2020-12-04T16:16"))
-            //alert(toTimeStamp())
-            //if (endDate < today) {
-            //    alert("Ngày kết thúc không hợp lệ" + endDate)
-            //    return false;
-            //}
-            if (startDate == endDate) {
-                alert("Thời gian bắt đầu công việc không được trùng với thời gian kết thúc công việc")
-                return false;
-            }
-            return false;
-        });
+        //    //var listAssign = $("#listAssign");
+        //    //alert(listAssign);
+        //    return false;
+        //});
 
-        function toTimeStamp() {
-            var today = new Date();
-            var day = today.getUTCDate();
-            var month = today.getUTCMonth();
-            var year = today.getUTCFullYear();
-            var hour = today.getHours();
-            var minutes = today.getMinutes();
-            if (hour < 10) {
-                hour = "0" + hour
-            }
-            if (minutes < 10) {
-                minutes = "0" + minutes;
-            }
-            return year + "-" + month + "-" + day + "T" + hour + ":" + minutes;
-        }
-
-        function convertStringToDate(datetime) {
-            var data = datetime.split('T');
-            var date = date[0];
-            var time = date[1]
-            var moment = moment(date + " " + time)
-            return moment.toDate();
-        }
         // auto remove expired status
         $("#StatusId option[value='3']").each(function () {
             $(this).remove();

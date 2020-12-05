@@ -67,7 +67,7 @@ namespace ToDoList.Services
 
             switch (sortOrder)
             {
-                case "Name":
+                case "Name_desc":
                     employees = employees.OrderByDescending(e => e.Name);
                     break;
                 case "Birthdate":
@@ -77,7 +77,7 @@ namespace ToDoList.Services
                     employees = employees.OrderByDescending(e => e.BirthDate);
                     break;
                 default:
-                    employees = employees.OrderBy(e => e.Email);
+                    employees = employees.OrderBy(e => e.Name);
                     break;
             }
 

@@ -8,7 +8,7 @@
     @Html.AntiForgeryToken()
     
     <div class="form-horizontal">
-        <h4>Task</h4>
+        <h4>Thông tin công việc</h4>
         <hr />
         @Html.ValidationSummary(true, "", new { @class = "text-danger" })
         @Html.HiddenFor(model => model.Id)
@@ -84,15 +84,15 @@
 }
 
 <div>
-    @Html.ActionLink("Back to List", "Index")
+    @Html.ActionLink("Quay trở lại trang trước", "Index")
 </div>
 
 
 <script>
     $(document).ready(function () {
         // auto remove expired status
-        $("#StatusId option[value='3']").each(function () {
-            $(this).remove();
-        });
+        //$("#StatusId option[value='3']").each(function () {
+        //    $(this).remove();
+        //});
     })
 </script>

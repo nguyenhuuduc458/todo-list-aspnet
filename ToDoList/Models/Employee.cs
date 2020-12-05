@@ -22,6 +22,7 @@ namespace ToDoList.Models
             this.Comments = new HashSet<Comment>();
             this.TaskLogs = new HashSet<TaskLog>();
         }
+
         public int Id { get; set; }
         [Required(ErrorMessage = "Vui lòng nhập họ tên")]
         [Display(Name = "Họ tên")]
@@ -43,6 +44,7 @@ namespace ToDoList.Models
         [Display(Name = "Vai trò")]
         [Required(ErrorMessage = "Vui lòng chọn chức vụ")]
         public int RoleId { get; set; }
+
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Assignment> Assignments { get; set; }

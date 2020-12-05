@@ -27,9 +27,9 @@
         <div class="col-md-3">
             <label>Loại thống kê</label>
             <select id="statisticalType" class="form-control validate">
-                <option value="0" selected>[Chọn loại thống kê]</option>
+                @*<option value="0" selected>[Chọn loại thống kê]</option>*@
                 <option value="1">Công việc trễ hạn</option>
-                <option value="2">Trạng thái công việc</option>
+                <option value="2" selected>Trạng thái công việc</option>
             </select>
         </div>
         <div id="divTaskStatusOption" class="col-md-3">
@@ -93,7 +93,7 @@
                 }
             })
         }
-      
+
         var loadStatiscalExpiredTaskDetail = function (userId, pageIndex) {
             $.ajax({
                 type: "Get",
@@ -106,7 +106,7 @@
             })
         }
 
-       
+
         $(".validate").on('change', function () {
             var startDate = $("#startDate").val();
             var endDate = $("#endDate").val();
@@ -114,16 +114,14 @@
             var statisticalType = $("#statisticalType").val();
             if (statisticalType == 2) {
                 $("#divTaskStatusOption").css("visibility", "")
-            } else if (statisticalType == 0 || statisticalType == 1) {
+            } else if (statisticalType == 1) {
                 $("#divTaskStatusOption").css("visibility", "hidden")
-                $("#divTaskStatusOption").val("0")
             }
-            if (statisticalType == 2 && startDate != null && endDate != null && taskStatusOption != 0) {
+            if (startDate != null && endDate != null && statisticalType == 2) {
+
                 loadStatiscalTaskByStatus(startDate, endDate, taskStatusOption, 1);
             } else if (statisticalType == 1 && startDate != null && endDate != null) {
                 loadStatiscalExpiredTask(startDate, endDate, 1)
-            } else if (startDate != null && endDate != null && taskStatusOption == 0) {
-                init(1);
             }
         });
 
@@ -135,11 +133,7 @@
             var endDate = $("#endDate").val();
             var taskStatusOption = $("#taskStatusOption").val();
             var statisticalType = $("#statisticalType").val();
-            if (statisticalType == "2" && startDate != null && endDate != null) {
-                loadStatiscalTaskByStatus(startDate, endDate, taskStatusOption, pageIndex);
-            } else {
-                init(pageIndex)
-            }
+            loadStatiscalTaskByStatus(startDate, endDate, taskStatusOption, pageIndex);
         });
 
         //click event pagination for statistical expired task
@@ -149,34 +143,23 @@
             var startDate = $("#startDate").val();
             var endDate = $("#endDate").val();
             var statisticalType = $("#statisticalType").val();
-            if (statisticalType == "1" && startDate != null && endDate != null) {
-                loadStatiscalExpiredTask(startDate, endDate, pageIndex);
-            } else {
-                init(pageIndex)
-            }
+            loadStatiscalExpiredTask(startDate, endDate, pageIndex);
         });
 
-
-    });
-
-    //init statistical
-    function init(pageIndex) {
-        var startDate = $("#startDate").val();
-        var endDate = $("#endDate").val();
-        var statisticalType = $("#statisticalType").val();
-        if ((startDate != null && endDate != null && statisticalType == 2) || (startDate != null && endDate != null && statisticalType == 0)) {
-            $.ajax({
-                type: "Post",
-                url: "/Statistical/initStatistical",
-                data: { startDate: startDate, endDate: endDate, pageIndex: pageIndex },
-                success: function (response) {
-                    $("#divStatisticalResult").html(response);
-                }
-            })
-        } else if (startDate != null && endDate != null && statisticalType == 1) {
-            loadStatiscalExpiredTask(startDate, endDate, 1)
+        //init statistical
+        function init(pageIndex) {
+            var startDate = $("#startDate").val();
+            var endDate = $("#endDate").val();
+            var statisticalType = $("#statisticalType").val();
+            var taskStatusOption = $("#taskStatusOption").val();
+            if ((startDate != null && endDate != null && statisticalType == 2)) {
+                $("#divTaskStatusOption").css("visibility", "")
+                loadStatiscalTaskByStatus(startDate, endDate, taskStatusOption, pageIndex);
+            } else if (startDate != null && endDate != null && statisticalType == 1) {
+                $("#divTaskStatusOption").css("visibility", "hidden")
+                loadStatiscalExpiredTask(startDate, endDate, pageIndex)
+            }
         }
-    }
-
-    init(1);
+        init(1);
+    });
 </script>

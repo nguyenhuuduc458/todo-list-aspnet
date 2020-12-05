@@ -19,6 +19,7 @@ namespace ToDoList.Services
         private TaskLogRepsitory taskLogRepository;
         private TaskStatusRepository taskStatusRepository;
         private EmployeeRepository employeeRepository;
+
         public TaskService()
         {
             taskRepository = new TaskRepository();
@@ -27,6 +28,11 @@ namespace ToDoList.Services
             taskLogRepository = new TaskLogRepsitory();
             taskStatusRepository = new TaskStatusRepository();
             employeeRepository = new EmployeeRepository();
+
+            //auto update task
+            var tasks = taskRepository.GetAll();
+            autoUpdateTaskStatusWhenExpired(tasks.ToList());
+
         }
 
         public TaskIndexVM getAllTaskOfUser(string filter, int pageIndex, int userId)
@@ -37,7 +43,7 @@ namespace ToDoList.Services
 
             if (!String.IsNullOrEmpty(filter))
             {
-                tasks = filterTaskByTitle(tasks, filter);
+               tasks = filterTaskByTitle(tasks, filter);
             }
 
             return new TaskIndexVM
@@ -56,6 +62,23 @@ namespace ToDoList.Services
                 predicate = m => m.Title.ToLower().Contains(filter.ToLower());
             }
             var tasks = taskRepository.Find(predicate);
+
+            return new TaskIndexVM
+            {
+                Tasks = PaginatedList<Task>.Create(tasks.OrderByDescending(m => m.StartDate).ToList(), pageIndex, pageSize)
+            };
+        }
+
+        public TaskIndexVM getAllPublicTask(string searchString, int pageIndex)
+        {
+            Expression<Func<Task, bool>> predicate = m => m.Scope == true;
+
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                predicate = m => m.Title.ToLower().Contains(searchString.ToLower());
+            }
+            var tasks = taskRepository.Find(predicate);
+
             return new TaskIndexVM
             {
                 Tasks = PaginatedList<Task>.Create(tasks.OrderByDescending(m => m.StartDate).ToList(), pageIndex, pageSize)
@@ -68,6 +91,19 @@ namespace ToDoList.Services
             foreach (Assignment assignment in assignments)
             {
                 if (assignment.EmployeeId == userId)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public bool isUserAssignForTask(int userId, int taskId)
+        {
+            var assignments = assignmentRepository.GetAll();
+            foreach (Assignment assignment in assignments)
+            {
+                if (assignment.EmployeeId == userId && assignment.TaskId == taskId)
                 {
                     return true;
                 }
@@ -101,9 +137,10 @@ namespace ToDoList.Services
         {
             foreach(Task task in tasks )
             {
-                if(DateTime.Compare(task.EndDate, DateTime.Now) > 0 && task.StatusId == 1 )
+                bool islater = DateTime.Compare(task.EndDate, DateTime.Now) < 0 && DateTime.Compare(task.StartDate, DateTime.Now) < 0;
+                if (islater && task.StatusId == 1 )
                 {
-                    task.StatusId = 2;
+                    task.StatusId = 3;
                     taskRepository.complete();
                 }
             }

@@ -72,6 +72,7 @@ namespace ToDoList.Repositories
                            select new CommentModel
                            {
                                Name = e.Name,
+                               Role = e.RoleId,
                                Content = m.Content,
                                TimeStamp = m.C_TimeStamp
                            };

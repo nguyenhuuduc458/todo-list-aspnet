@@ -8,6 +8,7 @@ namespace ToDoList.Models
     public class CommentModel
     {
         public string Name { get; set; }
+        public int Role { get; set; }
         public string Content { get; set; }
         public DateTime TimeStamp { get; set; }
     }

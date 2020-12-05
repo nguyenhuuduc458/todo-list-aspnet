@@ -1,28 +1,29 @@
 ﻿@model ToDoList.ViewModel.DetailTaskVM
-@{
+
+@foreach (var item in Model.Comments)
+{
     var srcImage = "";
     var badgeColor = "";
     var text = "";
-    if (Session["role"].Equals("1"))
+    if (item.Role.ToString().Equals("1"))
     {
         badgeColor = "badge-warning";
         srcImage = "https://bootdey.com/img/Content/user_1.jpg";
         text = "Lãnh đạo";
     }
-    else if(Session["role"].Equals("2"))
+    else if (item.Role.ToString().Equals("2"))
     {
         badgeColor = "badge-info";
         srcImage = "https://www.bootdey.com/img/Content/avatar/avatar7.png";
         text = "Nhân viên";
-    } else
+    }
+    else
     {
         badgeColor = "badge-danger";
         srcImage = "https://www.bootdey.com/img/Content/avatar/avatar6.png";
         text = "Ban điều hành";
     }
-}
-@foreach (var item in Model.Comments)
-{
+
     <li class="media">
         <a href="#" class="pull-left">
             <img src="@srcImage" alt="" class="img-circle">

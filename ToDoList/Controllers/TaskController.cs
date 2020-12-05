@@ -62,6 +62,27 @@ namespace ToDoList.Controllers
             return RedirectToAction("Index", "Account");
         }
 
+
+        public ActionResult PublicTask(string searchString, string currentFilter, string filterByTaskStatus, int pageIndex = 1)
+        {
+            if(Session["userId"] == null || Session["role"].ToString().Equals("1") || Session["role"].ToString().Equals("3"))
+            {
+                return RedirectToAction("Index", "Account");
+            }
+
+            if (searchString != null)
+            {
+                pageIndex = 1;
+            }
+            else
+            {
+                searchString = currentFilter;
+            }
+            ViewBag.currentFilter = searchString;
+            TaskIndexVM vm = _service.getAllPublicTask(searchString, pageIndex);
+            return View(vm);
+        }
+
         public ActionResult Create()
         {
             if (Session["userId"] != null)
@@ -117,6 +138,16 @@ namespace ToDoList.Controllers
             }
             else
             {
+                int userId = Int32.Parse(Session["userId"].ToString());
+                int role = Int32.Parse(Session["role"].ToString());
+                if(role != 1)
+                {
+                    if (!_service.isUserAssignForTask(userId, id))
+                    {
+                        return RedirectToAction("PublicTask", "Task");
+                    }
+                }
+                
                 TaskCreateVM vm = _service.getTaskCreateVM(id);
 
                 List<Employee> listEmployee = _service.GetAllEmployee();

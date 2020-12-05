@@ -84,7 +84,7 @@ CREATE TABLE TaskLog
 	Id INT IDENTITY(1, 1),
 	EmployeeId INT NOT NULL,
 	TaskId INT NOT NULL,
-	Content NVARCHAR(255) NOT NULL,
+	Content NVARCHAR(MAX) NOT NULL,
 	_TimeStamp DATETIME NOT NULL,
 	PRIMARY KEY (Id),
 	CONSTRAINT FK_TASKLOG_EMPLOYEE FOREIGN KEY(EmployeeId) REFERENCES dbo.Employee(Id),
@@ -169,14 +169,9 @@ INSERT INTO dbo.TaskLog
 VALUES 
 
 	(1, 1, N'Khởi tạo công việc','2020-10-04 08:30:00.000'),
-	(2, 1, N'Được quản trị viên phân công tham gia vào công việc', '2020-10-04 08:31:00.000'),
 	(3, 2, N'Khởi tạo công việc','2020-12-04 08:32:00.000'),
-	(4, 2, N'Được quản trị viên phân công tham gia vào công việc','2020-12-04 08:33:00.000'),
-	(5, 2, N'Được quản trị viên phân công tham gia vào công việc','2020-12-04 08:34:00.000'),
 	(6, 3, N'Khởi tạo công việc','2020-12-04 08:35:00.000'),
-	(7, 3, N'Được quản trị viên phân công tham gia vào công việc','2020-10-04 08:36:00.000'),
 	(8, 4, N'Khởi tạo công việc','2020-12-04 08:37:00.000'),
-	(9, 4, N'Được quản trị viên phân công tham gia vào công việc','2020-12-04 08:38:00.000'),
 	(10, 5, N'Khởi tạo công việ','2020-12-04 08:39:00.000')
 --TABLE COMMENT
 DELETE FROM dbo.Comment

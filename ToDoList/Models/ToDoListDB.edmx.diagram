@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="31cb96ae0c0d486a8edafaa6bce12c9d" Name="Diagram1">
+      <Diagram DiagramId="8989b14af7034de79018ff782113b448" Name="Diagram1">
         <EntityTypeShape EntityType="ToDoListModel.Assignment" Width="1.5" PointX="5.25" PointY="5.75" IsExpanded="true" />
         <EntityTypeShape EntityType="ToDoListModel.Comment" Width="1.5" PointX="5.25" PointY="2.5" IsExpanded="true" />
         <EntityTypeShape EntityType="ToDoListModel.Employee" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />

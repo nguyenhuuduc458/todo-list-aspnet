@@ -2,7 +2,12 @@
 @{
     ViewBag.Title = "Thêm công việc";
 }
-@using (Html.BeginForm()) 
+@{
+    var role = Session["role"].ToString();
+    DateTime now = DateTime.Now;
+}
+<input id="role" value="@role" type="hidden" /> 
+@using (Html.BeginForm("Create", "Task",FormMethod.Post, new { id = "createForm"}))
 {
     @Html.AntiForgeryToken()
     
@@ -13,7 +18,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control", id="title" } })
                 @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -23,7 +28,7 @@
             <div class="col-md-10">
                 @*@Html.EditorFor(model => model.StartDate, new { htmlAttributes = new { @class = "form-control" } })
                 @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })*@
-               @Html.TextBoxFor(model => model.StartDate, new { type = "datetime-local" })
+               @Html.TextBoxFor(model => model.StartDate, htmlAttributes: new { id = "startDate", type = "datetime-local" })
             </div>
         </div>
 
@@ -32,7 +37,7 @@
             <div class="col-md-10">
                 @*@Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "form-control" } })
                 @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })*@
-                @Html.TextBoxFor(model => model.EndDate, new { type = "datetime-local" })
+                @Html.TextBoxFor(model => model.EndDate, htmlAttributes: new { id = "endDate", type = "datetime-local" })
             </div>
         </div>
 
@@ -61,7 +66,7 @@
         @if (Session["role"].ToString().Equals("1"))
         {
             <div class="form-group">
-                @Html.LabelFor(model => model.EmployeeIsAssigned, htmlAttributes: new { @class = "control-label col-md-2" })
+                <label class="control-label col-md-2">Nhân viên tham gia</label>
                 <div class="col-md-10">
                     @Html.DropDownList("EmployeeIsAssigned", (MultiSelectList)ViewBag.listEmployee, htmlAttributes: new { multiple = "multiple", @class = "form-control" })
                 </div>
@@ -84,6 +89,65 @@
 
 <script>
     $(document).ready(function () {
+        // check something before submit form
+      
+        $("#createForm").submit(function () {
+            var title = $("#title").val();
+            var startDate = $("#startDate").val();
+            var endDate = $("#endDate").val();
+            var role = $("#role").val();
+            //if (title == null) {
+            //    alert("Vui lòng nhập tiêu đề công việc")
+            //    return false;
+            //}
+            //if (startDate == null) {
+            //    alert("Vui lòng chọn ngày bắt đầu")
+            //    return false;
+            //}
+            //if (endDate == null) {
+            //    alert("Vui lòng chọn ngày kết thúc")
+            //    return false;
+            //}
+            alert(startDate)
+            var data = startDate.split("T")
+            alert(data[0])
+
+            //alert(convertStringToDate("2020-12-04T16:16"))
+            //alert(toTimeStamp())
+            //if (endDate < today) {
+            //    alert("Ngày kết thúc không hợp lệ" + endDate)
+            //    return false;
+            //}
+            if (startDate == endDate) {
+                alert("Thời gian bắt đầu công việc không được trùng với thời gian kết thúc công việc")
+                return false;
+            }
+            return false;
+        });
+
+        function toTimeStamp() {
+            var today = new Date();
+            var day = today.getUTCDate();
+            var month = today.getUTCMonth();
+            var year = today.getUTCFullYear();
+            var hour = today.getHours();
+            var minutes = today.getMinutes();
+            if (hour < 10) {
+                hour = "0" + hour
+            }
+            if (minutes < 10) {
+                minutes = "0" + minutes;
+            }
+            return year + "-" + month + "-" + day + "T" + hour + ":" + minutes;
+        }
+
+        function convertStringToDate(datetime) {
+            var data = datetime.split('T');
+            var date = date[0];
+            var time = date[1]
+            var moment = moment(date + " " + time)
+            return moment.toDate();
+        }
         // auto remove expired status
         $("#StatusId option[value='3']").each(function () {
             $(this).remove();

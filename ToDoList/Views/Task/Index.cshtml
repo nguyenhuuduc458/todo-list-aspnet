@@ -1,55 +1,55 @@
 ﻿@model ToDoList.ViewModel.TaskIndexVM
 @{
-    if(Session["role"].Equals("2"))
+    if (Session["role"].Equals("2"))
     {
         ViewBag.h3 = "Bảng quản lý công việc cá nhân";
-    } else
+    }
+    else
     {
         ViewBag.h3 = "Bảng quản lý công việc của tất cả các nhân viên";
     }
     ViewBag.Title = "Quản lý công việc";
 }
 <h3>@ViewBag.h3</h3>
-<br/>
+<br />
 
 @using (Html.BeginForm("Index", "Task", FormMethod.Get))
 {
     <div class="form-group">
         <span class="search-label">Tìm kiếm:</span>
-        <input type="text" name="searchString" value="@ViewBag.currentFilter" placeholder="Nhập tên công việc" style="width: 200px;"/>
+        <input type="text" name="searchString" value="@ViewBag.currentFilter" placeholder="Nhập tên công việc" style="width: 200px;" />
         <input type="submit" value="Tìm kiếm" />
-        @Html.ActionLink("Thêm công việc", "Create", null, new { @class = "add-btn btn btn-primary"})
+        @Html.ActionLink("Thêm công việc", "Create", null, new { @class = "add-btn btn btn-primary" })
     </div>
 }
-<br/>
+<br />
+@foreach (var item in Model.Tasks)
+{
+
+    <select name="filterByTaskStatus"></select>
+}
+<table class="table">
+    <tr>
+        <th>
+            Tiêu đề
+        </th>
+        <th>
+            Ngày bắt đầu
+        </th>
+        <th>
+            Ngày kết thúc
+        </th>
+        <th>
+            Phạm vi
+        </th>
+        <th>
+            Trạng thái
+        </th>
+        <th></th>
+    </tr>
+
     @foreach (var item in Model.Tasks)
     {
-
-    <select name="filterByTaskStatus">
-        
-    </select>
-}  
-    <table class="table">
-        <tr>
-            <th>
-                Tiêu đề
-            </th>
-            <th>
-                Ngày bắt đầu
-            </th>
-            <th>
-                Ngày kết thúc
-            </th>
-            <th>
-                Phạm vi
-            </th>
-            <th>
-                Trạng thái
-            </th>
-            <th></th>
-        </tr>
-    
-    @foreach (var item in Model.Tasks) {
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.Title)
@@ -67,7 +67,7 @@
             <td>
                 @if (item.Scope == true)
                 {
-                    <select class="Scope">
+                    <select class="Scope" >
                         <option value="true" id="@item.Id" selected>public</option>
                         <option value="false" id="@item.Id">private</option>
                     </select>
@@ -109,18 +109,11 @@
                 </div>
             </td>
             <td>
-                @if (item.StatusId != 3 || item.StatusId == 2)
-                {
-                    @Html.ActionLink("Sửa |", "Edit", new { id = item.Id })
-                }
-                else
-                {
-                    <span>Sửa |</span>
-                }
+                @Html.ActionLink("Sửa |", "Edit", new { id = item.Id })
                 @Html.ActionLink("Chi tiết", "Detail", new { id = item.Id })
             </td>
         </tr>
-    }
+                    }
 </table>
 @{
     var disNext = !Model.Tasks.HasNext ? " visibility: hidden" : "";

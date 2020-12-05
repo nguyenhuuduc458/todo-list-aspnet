@@ -192,6 +192,25 @@
 <div class="row bootstrap">
     @{
         var taskId = Model.task.Id;
+
+        // check if user is assigned for this task except administrator
+        bool isAssign = false;
+        if(Session["role"].ToString().Equals("1"))
+        {
+            isAssign = true;
+        }
+        else
+        {
+            foreach (var item in Model.EmployeeAssign)
+            {
+                if (item.Id.ToString().Equals(Session["userId"].ToString()))
+                {
+                    isAssign = true;
+                    break;
+                }
+            }
+        }
+
     }
     <div class="col-md-12 col-sm-12">
         <div class="comment-wrapper">
@@ -321,7 +340,7 @@
                                                         {
                                                             <tr>
                                                                 <td>@item.Id</td>
-                                                                <td>@item.C_Path</td>
+                                                                <td><a target="_blank" href="">@item.C_Path</a></td>
                                                             </tr>
                                                         }
                                                     </tbody>
@@ -329,7 +348,22 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="text-right mt-4">
+                                                @if (!isAssign)
+                                                {
+                                                    <button type="submit" class="btn btn-success waves-effect waves-light" disabled>Sửa công việc</button>
+                                                }
+                                                else
+                                                {
+                                                    <a href="@Url.Action("Edit", "Task", new { id = taskId})" style="text-decoration:none; color:white">
+                                                        <button type="submit" class="btn btn-success waves-effect waves-light">Sửa công việc</button></a>
+                                                }
+</div>
+                                        </div>
+                                    </div>
+                                </div> 
                             </div>
                             <!-- end col -->
                         </div>
@@ -351,11 +385,16 @@
                 </div>
                 <div id="comment" class="panel">
                     <div class="panel-body">
-                        <textarea id="comment-box" class="form-control" placeholder="Thêm bình luận..." rows="3" maxlength="255"></textarea>
-                        <br>
-                        <button type="button" class="btn btn-primary pull-right" id="btnPostComment">Đăng</button>
-                        <div class="clearfix"></div>
-                        <hr>
+                        @{
+                            var isVisible = !isAssign ? "display:none" : "";
+                        }
+                        <div style="@isVisible">
+                            <textarea id="comment-box" class="form-control" placeholder="Thêm bình luận..." rows="3" maxlength="255"></textarea>
+                            <br>
+                            <button type="button" class="btn btn-primary pull-right" id="btnPostComment">Đăng</button>
+                            <div class="clearfix"></div>
+                            <hr>
+                        </div>
                         <ul id="list-comment" class="media-list">
                             @Html.Partial("_CommentPartial")
                         </ul>
@@ -420,6 +459,7 @@
                     data: { taskId: taskId, content:content  },
                     success: function (response) {
                         $("#list-comment").html(response)
+                        location.reload();
                     }
                 })
             }

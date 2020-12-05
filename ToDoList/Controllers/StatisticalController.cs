@@ -35,7 +35,16 @@ namespace ToDoList.Controllers
             {
                 return RedirectToAction("Index", "Account");
             }
-            StatisticalIndexVM vm = _service.loadStatiscalTaskByStatus(startDate, endDate, pageIndex, statusId);
+            StatisticalIndexVM vm = null;
+            if (statusId == 0)
+            {
+                vm = _service.loadDefaultStatistical(startDate, endDate, pageIndex);
+            }
+            else
+            {
+                vm = _service.loadStatiscalTaskByStatus(startDate, endDate, pageIndex, statusId);
+            }
+
             return PartialView("StatisticalTaskByStatus", vm);
         }
 

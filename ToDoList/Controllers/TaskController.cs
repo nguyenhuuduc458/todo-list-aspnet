@@ -126,12 +126,12 @@ namespace ToDoList.Controllers
                         flag = false;
                     }
                 }
-                if( DateTime.Compare(now,TaskCreateVM.EndDate) > 0 )
+                if( DateTime.Compare(now,TaskCreateVM.EndDate)  > 0 )
                 {
                     ViewBag.errorEndDate = "Thời điểm kết thúc phải lớn hơn hiện tại";
                     flag = false;
                 }
-                if (TaskCreateVM.EmployeeIsAssigned == null)
+                if (TaskCreateVM.EmployeeIsAssigned == null && Session["role"].ToString().Equals("1"))
                 {
                     ViewBag.ErrorEmployeeIsAssigned = "Vui lòng phân công";
                     flag = false;
@@ -155,10 +155,22 @@ namespace ToDoList.Controllers
 
                     _service.Add(task);
 
-                    foreach (int employeeId in TaskCreateVM.EmployeeIsAssigned)
+                    if(Session["role"].ToString().Equals("1"))
+                    {
+                        foreach (int employeeId in TaskCreateVM.EmployeeIsAssigned)
+                        {
+                            Assignment a = new Assignment();
+                            a.EmployeeId = employeeId;
+                            a.TaskId = task.Id;
+
+                            _service.AddAssignment(a);
+                        }
+
+                    }
+                    else
                     {
                         Assignment a = new Assignment();
-                        a.EmployeeId = employeeId;
+                        a.EmployeeId = ParseSessionUserIdToInt();
                         a.TaskId = task.Id;
 
                         _service.AddAssignment(a);
@@ -176,27 +188,36 @@ namespace ToDoList.Controllers
                         //Add Current Date To Attached File Name  
 
                         //Get Upload path from Web.Config file AppSettings.  
-                        string UploadPath = @"E:\Baitap\HK7\PhanLop\ToDoList\ToDoList\File\";
+                        string UploadPath = Server.MapPath(@"\File\");
 
-                        string path = UploadPath + FileName + FileExtension;
+                        //string path = UploadPath + FileName + FileExtension;
                         //Its Create complete path to store in server.  
-
-                        if (_service.isFileNameDuplicate(path))
+                        //FileName += FileExtension;
+                        if (_service.isFileNameDuplicate(FileName))
                         {
-                            path = _service.createFileName(1, _service.GetAllFileManager(), FileName, "", FileExtension, UploadPath,path);
+                            FileName = _service.createFileName(1, _service.GetAllFileManager(), FileName, "", FileExtension);
                         }
 
                         //Add to file manager
                         FileManager fileManager = new FileManager();
-                        fileManager.C_Path = path;
+                        fileManager.C_Path = FileName;
                         fileManager.TaskId = task.Id;
 
                         _service.AddFileManager(fileManager);
 
                         //To copy and save file into server.  
-                        TaskCreateVM.File.SaveAs(path);
+                        TaskCreateVM.File.SaveAs(UploadPath + FileName);
 
                     }
+
+                    //Write Log
+                    TaskLog tl = new TaskLog();
+                    tl.TaskId = task.Id;
+                    tl.Content = "Đã khởi tạo công việc";
+                    tl.C_TimeStamp = DateTime.Now;
+                    tl.EmployeeId = ParseSessionUserIdToInt();
+                    _service.AddTaskLog(tl);
+
 
                     return RedirectToAction("Index", "Task");
                 }
@@ -206,9 +227,9 @@ namespace ToDoList.Controllers
         }
 
 
-        public ActionResult Edit(int id)
+        public ActionResult Edit(int? id)
         {
-            if (Session["userId"] == null || id == 0)
+            if (Session["userId"] == null || id == null)
             {
                 return RedirectToAction("Index", "Account");
             }
@@ -271,7 +292,7 @@ namespace ToDoList.Controllers
                 //if (DateTime.Compare(now, TaskCreateVM.EndDate) > 0)
                 //{
                 //    ViewBag.errorEndDate = "Thời điểm kết thúc phải lớn hơn hiện tại";
-                //    flag = false;
+                //    flag = false; 
                 //}
                 if (TaskCreateVM.EmployeeIsAssigned == null)
                 {

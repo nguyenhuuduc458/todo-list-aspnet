@@ -166,16 +166,16 @@ namespace ToDoList.Services
             assignmentRepository.Add(a);
         }
 
-        public List<Employee> GetEmployeeByTaskId(int id)
+        public List<Employee> GetEmployeeByTaskId(int? id)
         {
-            return assignmentRepository.GetEmployeeByTaskId(id);
+            return assignmentRepository.GetEmployeeByTaskId(id.GetValueOrDefault());
         }
 
-        public TaskCreateVM getTaskCreateVM(int id)
+        public TaskCreateVM getTaskCreateVM(int? id)
         {
             TaskCreateVM vm = new TaskCreateVM();
 
-            Task t = taskRepository.GetById(id);
+            Task t = taskRepository.GetById(id.GetValueOrDefault());
 
             vm.EndDate = t.EndDate;
             vm.StartDate = t.StartDate;
@@ -432,17 +432,32 @@ namespace ToDoList.Services
             return false;
         }
 
-        public string createFileName(int n, List<FileManager> list, string fileName, string fileRename, string extention, string uploadPath, string path)
+        //public string createFileName(int n, List<FileManager> list, string fileName, string fileRename, string extention, string uploadPath, string path)
+        //{
+        //    if (isFileNameDuplicate(path))
+        //    {
+        //        fileRename = fileName + " (" + n.ToString() + ")";
+        //        n++;
+        //        path = uploadPath + fileRename + extention;
+        //        path = createFileName(n, list, fileName, fileRename, extention, uploadPath, path);
+        //    }
+        //    return path;
+        //}
+        public string createFileName(int n, List<FileManager> list, string fileName, string fileRename, string extention)
         {
-            if (isFileNameDuplicate(path))
+            if (isFileNameDuplicate(fileName))
             {
-                fileRename = fileName + " (" + n.ToString() + ")";
+                fileRename = fileName + " (" + n.ToString() + ")" + extention;
                 n++;
-                path = uploadPath + fileRename + extention;
-                path = createFileName(n, list, fileName, fileRename, extention, uploadPath, path);
+               
+                fileName = createFileName(n, list, fileName, fileRename, extention);
             }
-            return path;
+            return fileName;
         }
+        //cái này tui trả ra cái path ko lẻ viết thêm 1 cái trả ra cái name
+        // tại vì nó sẽ kiểm coi tên có chưa, nếu có rồi thì nó sẽ thêm tenfile (1), rồi lấy cái tên đó so tiếp nếu có rồi thì tên file (2) cứ vậy
+        // vậy h lúc hiện lên nó hiện tam.txt tam(1).txt tam(n).txt hả uah như wwinfdow luôn
+        // nếu mà hiển thi lên đang tính dùng thẻ <a href="/File/item.filepath" target="_blank"> là nó show ra trang mới lấy 
 
 
     }

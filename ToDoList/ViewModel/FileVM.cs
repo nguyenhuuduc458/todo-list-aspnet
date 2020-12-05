@@ -8,6 +8,6 @@ namespace ToDoList.ViewModel
 {
     public class FileVM : FileManager
     {
-        public HttpPostedFileBase File { get; set; }
+        public HttpPostedFileBase[] File { get; set; }
     }
 }

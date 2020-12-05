@@ -19,6 +19,7 @@ namespace ToDoList.Services
         private TaskLogRepsitory taskLogRepository;
         private TaskStatusRepository taskStatusRepository;
         private EmployeeRepository employeeRepository;
+        private FileManagerRepository fileManagerRepository;
         public TaskService()
         {
             taskRepository = new TaskRepository();
@@ -27,6 +28,7 @@ namespace ToDoList.Services
             taskLogRepository = new TaskLogRepsitory();
             taskStatusRepository = new TaskStatusRepository();
             employeeRepository = new EmployeeRepository();
+            fileManagerRepository = new FileManagerRepository();
         }
 
         public TaskIndexVM getAllTaskOfUser(string filter, int pageIndex, int userId)
@@ -408,5 +410,40 @@ namespace ToDoList.Services
             List<Assignment> list = GetAssignByTaskId(id);
             assignmentRepository.RemoveRange(list);
         }
+
+        public void AddFileManager(FileManager f)
+        {
+            fileManagerRepository.Add(f);
+        }
+
+        public List<FileManager> GetAllFileManager()
+        {
+            return fileManagerRepository.GetAll().ToList();
+        }
+
+        public bool isFileNameDuplicate(string path)
+        {
+            List<FileManager> list = fileManagerRepository.GetAll().ToList();
+                foreach(FileManager item in list)
+                {
+                    if (item.C_Path == path)
+                    return true;
+                }
+            return false;
+        }
+
+        public string createFileName(int n, List<FileManager> list, string fileName, string fileRename, string extention, string uploadPath, string path)
+        {
+            if (isFileNameDuplicate(path))
+            {
+                fileRename = fileName + " (" + n.ToString() + ")";
+                n++;
+                path = uploadPath + fileRename + extention;
+                path = createFileName(n, list, fileName, fileRename, extention, uploadPath, path);
+            }
+            return path;
+        }
+
+
     }
 }

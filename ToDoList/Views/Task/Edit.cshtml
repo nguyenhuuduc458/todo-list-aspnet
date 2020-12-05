@@ -18,6 +18,7 @@
             <div class="col-md-10">
                 @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
                 @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                <span class="text-danger">@ViewBag.errorTitle</span>
             </div>
         </div>
 
@@ -26,6 +27,7 @@
             <div class="col-md-10">
                 @Html.TextBoxFor(m => m.StartDate, "{0:s}", new { @type = "datetime-local", @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+                <span class="text-danger">@ViewBag.errorStartDate</span>
             </div>
         </div>
 
@@ -34,6 +36,8 @@
             <div class="col-md-10">
                 @Html.TextBoxFor(m => m.EndDate, "{0:s}", new { @type = "datetime-local", @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                <span class="text-danger">@ViewBag.errorEndDate</span>
+
             </div>
         </div>
 
@@ -71,6 +75,7 @@
                 <div class="col-md-10">
                     @Html.DropDownList("EmployeeIsAssigned", (MultiSelectList)ViewBag.MTEmployeeIsAssigned, htmlAttributes: new { multiple = "multiple", @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.StatusId, "", new { @class = "text-danger" })
+                    <span class="text-danger">@ViewBag.errorEmployeeIsAssigned</span>
                 </div>
             </div>
         }

@@ -17,6 +17,17 @@ namespace ToDoList.Controllers
             _service = new TaskService();
         }
 
+        private void createViewBagForView()
+        {
+            List<TaskStatu> taskStatus = _service.GetAllTaskStatus();
+            List<Employee> employee = _service.GetAllEmployee();
+
+            SelectList listEmployee = new SelectList(employee, "Id", "Name", 0);
+            SelectList listStatus = new SelectList(taskStatus, "Id", "StatusName", 1);
+            ViewBag.listEmployee = listEmployee;
+            ViewBag.listStatus = listStatus;
+        }
+
         // GET: Task
         public ActionResult Index(string searchString, string currentFilter,string filterByTaskStatus, int pageIndex = 1)
         {
@@ -68,18 +79,19 @@ namespace ToDoList.Controllers
         {
             if (Session["userId"] != null)
             {
-                List<TaskStatu> taskStatus = _service.GetAllTaskStatus();
-                List<Employee> employee = _service.GetAllEmployee();
+                createViewBagForView();
 
-                SelectList listEmployee = new SelectList(employee, "Id", "Name", 1);
-                SelectList listStatus = new SelectList(taskStatus, "Id", "StatusName", 1);
-
-                ViewBag.listEmployee = listEmployee;
-                ViewBag.listStatus = listStatus;
                 return View(new TaskCreateVM());
 
             }
             return RedirectToAction("Index", "Account");
+        }
+
+        private bool dateValid(DateTime start,DateTime end)
+        {
+            if (DateTime.Compare(start, end) < 0)
+                return true;
+            return false;
         }
 
         [HttpPost]
@@ -87,48 +99,108 @@ namespace ToDoList.Controllers
         {
             if (Session["userId"] != null)
             {
-                Task task = new Task();
-                task.EndDate = TaskCreateVM.EndDate;
-                task.StartDate = TaskCreateVM.StartDate;
-                task.Scope = TaskCreateVM.Scope;
-                task.Title = TaskCreateVM.Title;
-                task.StatusId = TaskCreateVM.StatusId;
+                bool flag = true;
+                DateTime defaultDate = new DateTime(1,1,1);
+                DateTime now = DateTime.Now;
 
-                _service.Add(task);
-
-                foreach(int employeeId in TaskCreateVM.EmployeeIsAssigned)
+                if(string.IsNullOrEmpty(TaskCreateVM.Title))
                 {
-                    Assignment a = new Assignment();
-                    a.EmployeeId = employeeId;
-                    a.TaskId = task.Id;
-
-                    _service.AddAssignment(a);
+                    ViewBag.errorTitle = "Vui lòng nhập tiêu đề";
+                    flag = false;
+                }
+                if(DateTime.Compare(TaskCreateVM.StartDate,defaultDate) == 0)
+                {
+                    ViewBag.errorStartDate = "Vui lòng chọn thời điểm bắt đầu";
+                    flag = false;
+                }
+                if (DateTime.Compare(TaskCreateVM.EndDate, defaultDate) == 0)
+                {
+                    ViewBag.errorEndDate = "Vui lòng chọn thời điểm kết thúc";
+                    flag = false;
+                }
+                if(TaskCreateVM.StartDate != null && TaskCreateVM.EndDate != null)
+                {
+                    if (!dateValid(TaskCreateVM.StartDate, TaskCreateVM.EndDate))
+                    {
+                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu không được lớn hơn kết thúc";
+                        flag = false;
+                    }
+                }
+                if( DateTime.Compare(now,TaskCreateVM.EndDate) > 0 )
+                {
+                    ViewBag.errorEndDate = "Thời điểm kết thúc phải lớn hơn hiện tại";
+                    flag = false;
+                }
+                if (TaskCreateVM.EmployeeIsAssigned == null)
+                {
+                    ViewBag.ErrorEmployeeIsAssigned = "Vui lòng phân công";
+                    flag = false;
                 }
 
-                //upload file
-                if(TaskCreateVM.File != null)
+                if(flag == false)
                 {
-                    //Use Namespace called :  System.IO  
-                    string FileName = Path.GetFileNameWithoutExtension(TaskCreateVM.File.FileName);
-
-                    //To Get File Extension  
-                    string FileExtension = Path.GetExtension(TaskCreateVM.File.FileName);
-
-                    //Add Current Date To Attached File Name  
-                    FileName = FileName.Trim() + FileExtension;
-
-                    //Get Upload path from Web.Config file AppSettings.  
-                    string UploadPath = @"E:\Baitap\HK7\PhanLop\ToDoList\ToDoList\File\";
-
-                    //Its Create complete path to store in server.  
-                    string path = UploadPath + FileName;
-
-                    //To copy and save file into server.  
-                    TaskCreateVM.File.SaveAs(path);
-
+                    createViewBagForView();
+                    return View(TaskCreateVM);
                 }
 
-                return RedirectToAction("Index", "Task");
+                else if(ModelState.IsValid )
+                {
+                    //Add Task
+                    Task task = new Task();
+                    task.EndDate = TaskCreateVM.EndDate;
+                    task.StartDate = TaskCreateVM.StartDate;
+                    task.Scope = TaskCreateVM.Scope;
+                    task.Title = TaskCreateVM.Title;
+                    task.StatusId = TaskCreateVM.StatusId;
+
+                    _service.Add(task);
+
+                    foreach (int employeeId in TaskCreateVM.EmployeeIsAssigned)
+                    {
+                        Assignment a = new Assignment();
+                        a.EmployeeId = employeeId;
+                        a.TaskId = task.Id;
+
+                        _service.AddAssignment(a);
+                    }
+
+                    //upload file
+                    if (TaskCreateVM.File != null)
+                    {
+                        //Use Namespace called :  System.IO  
+                        string FileName = Path.GetFileNameWithoutExtension(TaskCreateVM.File.FileName).Trim();
+
+                        //To Get File Extension  
+                        string FileExtension = Path.GetExtension(TaskCreateVM.File.FileName);
+
+                        //Add Current Date To Attached File Name  
+
+                        //Get Upload path from Web.Config file AppSettings.  
+                        string UploadPath = @"E:\Baitap\HK7\PhanLop\ToDoList\ToDoList\File\";
+
+                        string path = UploadPath + FileName + FileExtension;
+                        //Its Create complete path to store in server.  
+
+                        if (_service.isFileNameDuplicate(path))
+                        {
+                            path = _service.createFileName(1, _service.GetAllFileManager(), FileName, "", FileExtension, UploadPath,path);
+                        }
+
+                        //Add to file manager
+                        FileManager fileManager = new FileManager();
+                        fileManager.C_Path = path;
+                        fileManager.TaskId = task.Id;
+
+                        _service.AddFileManager(fileManager);
+
+                        //To copy and save file into server.  
+                        TaskCreateVM.File.SaveAs(path);
+
+                    }
+
+                    return RedirectToAction("Index", "Task");
+                }
+                
             }
             return RedirectToAction("Index", "Account");
         }
@@ -169,47 +241,109 @@ namespace ToDoList.Controllers
             }
             else
             {
-                Task t = new Task();
-                t.Id = TaskCreateVM.Id;
-                t.Scope = TaskCreateVM.Scope;
-                t.StartDate = TaskCreateVM.StartDate;
-                t.EndDate = TaskCreateVM.EndDate;
-                t.StatusId = TaskCreateVM.StatusId;
-                t.Title = TaskCreateVM.Title;
+                bool flag = true;
+                DateTime defaultDate = new DateTime(1, 1, 1);
+                DateTime now = DateTime.Now;
 
-                //WriteLog
-
-                string log = _service.writeTaskLogWhenTitleChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.Title);
-                log += _service.writeTaskLogWhenStartDateChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StartDate);
-                log += _service.writeTaskLogWhenEndDateChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.EndDate);
-                log += _service.writeTaskLogWhenStatusChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StatusId);
-                log += _service.writeTaskLogAssignChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(),TaskCreateVM.EmployeeIsAssigned);
-
-                TaskLog tl = new TaskLog();
-                tl.Content = log;
-                tl.EmployeeId = ParseSessionUserIdToInt();
-                tl.C_TimeStamp = DateTime.Now;
-                tl.TaskId = t.Id;
-
-                //_service.Add Task Log
-                _service.AddTaskLog(tl);
-
-                //Delete all assign have task id
-                _service.RemoveAssignByTaskId(t.Id);
-                //Add new Assign
-                foreach (int employeeId in TaskCreateVM.EmployeeIsAssigned)
+                if (string.IsNullOrEmpty(TaskCreateVM.Title))
                 {
-                    Assignment a = new Assignment();
-                    a.EmployeeId = employeeId;
-                    a.TaskId = t.Id;
-
-                    _service.AddAssignment(a);
+                    ViewBag.errorTitle = "Vui lòng nhập tiêu đề";
+                    flag = false;
+                }
+                if (DateTime.Compare(TaskCreateVM.StartDate, defaultDate) == 0)
+                {
+                    ViewBag.errorStartDate = "Vui lòng chọn thời điểm bắt đầu";
+                    flag = false;
+                }
+                if (DateTime.Compare(TaskCreateVM.EndDate, defaultDate) == 0)
+                {
+                    ViewBag.errorEndDate = "Vui lòng chọn thời điểm kết thúc";
+                    flag = false;
+                }
+                if (TaskCreateVM.StartDate != null && TaskCreateVM.EndDate != null)
+                {
+                    if (!dateValid(TaskCreateVM.StartDate, TaskCreateVM.EndDate))
+                    {
+                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu không được lớn hơn kết thúc";
+                        flag = false;
+                    }
+                }
+                //if (DateTime.Compare(now, TaskCreateVM.EndDate) > 0)
+                //{
+                //    ViewBag.errorEndDate = "Thời điểm kết thúc phải lớn hơn hiện tại";
+                //    flag = false;
+                //}
+                if (TaskCreateVM.EmployeeIsAssigned == null)
+                {
+                    ViewBag.ErrorEmployeeIsAssigned = "Vui lòng phân công";
+                    flag = false;
                 }
 
-                //add Task
-                _service.Update(t);
+                if (flag == false)
+                {
+                    TaskCreateVM vm = _service.getTaskCreateVM(TaskCreateVM.Id);
 
-                return RedirectToAction("Index", "Task");
+                    List<Employee> listEmployee = _service.GetAllEmployee();
+                    List<Employee> EmployeeIsAssigned = _service.GetEmployeeByTaskId(TaskCreateVM.Id);
+
+                    MultiSelectList MTEmployeeIsAssigned = new MultiSelectList(listEmployee, "Id", "Name", _service.ListEmployeeIdIsAssign(EmployeeIsAssigned));
+                    ViewBag.MTEmployeeIsAssigned = MTEmployeeIsAssigned;
+
+                    ViewBag.Scope = vm.Scope;
+
+                    List<TaskStatu> taskStatus = _service.GetAllTaskStatus();
+                    SelectList listStatus = new SelectList(taskStatus, "Id", "StatusName");
+                    ViewBag.listStatus = listStatus;
+                    return View(TaskCreateVM);
+                }
+
+                else
+                {
+                    Task t = new Task();
+                    t.Id = TaskCreateVM.Id;
+                    t.Scope = TaskCreateVM.Scope;
+                    t.StartDate = TaskCreateVM.StartDate;
+                    t.EndDate = TaskCreateVM.EndDate;
+                    t.StatusId = TaskCreateVM.StatusId;
+                    t.Title = TaskCreateVM.Title;
+                    if (DateTime.Compare(now, t.EndDate) > 0)
+                    {
+                        t.StatusId = 3; //Trễ hạn
+                    }
+
+                    //WriteLog
+                    string log = _service.writeTaskLogWhenTitleChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.Title);
+                    log += _service.writeTaskLogWhenStartDateChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StartDate);
+                    log += _service.writeTaskLogWhenEndDateChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.EndDate);
+                    log += _service.writeTaskLogWhenStatusChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StatusId);
+                    log += _service.writeTaskLogAssignChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), TaskCreateVM.EmployeeIsAssigned);
+
+                    TaskLog tl = new TaskLog();
+                    tl.Content = log;
+                    tl.EmployeeId = ParseSessionUserIdToInt();
+                    tl.C_TimeStamp = DateTime.Now;
+                    tl.TaskId = t.Id;
+
+                    //_service.Add Task Log
+                    _service.AddTaskLog(tl);
+
+                    //Delete all assign have task id
+                    _service.RemoveAssignByTaskId(t.Id);
+                    //Add new Assign
+                    foreach (int employeeId in TaskCreateVM.EmployeeIsAssigned)
+                    {
+                        Assignment a = new Assignment();
+                        a.EmployeeId = employeeId;
+                        a.TaskId = t.Id;
+
+                        _service.AddAssignment(a);
+                    }
+
+                    //add Task
+                    _service.Update(t);
+
+                    return RedirectToAction("Index", "Task");
+                }
             }
         }
 

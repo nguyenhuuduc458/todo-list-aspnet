@@ -257,6 +257,7 @@
     <Compile Include="Repositories\AssignmentRepository.cs" />
     <Compile Include="Repositories\CommentRepository.cs" />
     <Compile Include="Repositories\EmployeeRepository.cs" />
+    <Compile Include="Repositories\FileRepository.cs" />
     <Compile Include="Repositories\Repository.cs" />
     <Compile Include="Repositories\TaskLogRepsitory.cs" />
     <Compile Include="Repositories\TaskRepository.cs" />

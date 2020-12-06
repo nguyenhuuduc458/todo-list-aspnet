@@ -149,20 +149,8 @@ namespace ToDoList.Services
         
         public void writeTaskLogWhenTaskScopeChange(int taskId, string role, string userId, bool scope)
         {
-            var taskLogContent = "";
+            var taskLogContent = "Đã cập nhật trạng thái công việc thành" + Convert.ToString(scope ? "public" : "private");
             TaskLog taskLog = new TaskLog();
-            
-            if(role.Equals("1"))
-            {
-                taskLogContent = "Quản trị viên đã cập nhật phạm vi công việc thành " +  Convert.ToString(scope ? "public" : "private");
-            }
-            else if (role.Equals("2"))
-            {
-                taskLogContent = "Nhân viên đã cập nhật phạm vi công việc thành " + Convert.ToString(scope ? "public" : "private");
-            } else
-            {
-                taskLogContent = "Ban điều hành đã cập nhật phạm vi công việc thành " + Convert.ToString(scope ? "public" : "private");
-            }
 
             taskLog.TaskId = taskId;
             taskLog.EmployeeId = Int32.Parse(userId);

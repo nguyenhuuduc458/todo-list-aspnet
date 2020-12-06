@@ -166,6 +166,7 @@ namespace ToDoList.Controllers
             }
         }
 
+
         [HttpPost]
         public ActionResult Edit(TaskCreateVM TaskCreateVM)
         {
@@ -263,6 +264,13 @@ namespace ToDoList.Controllers
             _service.addComment(comment);
             DetailTaskVM vm = _service.loadTaskDetail(taskId);
             return PartialView("_CommentPartial", vm);
+        }
+
+        public FileResult DownloadFile(string fileName)
+        {
+            string path = Server.MapPath(@"\File\") + fileName;
+            byte[] fileBytes = System.IO.File.ReadAllBytes(path);
+            return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
         }
     }
 }

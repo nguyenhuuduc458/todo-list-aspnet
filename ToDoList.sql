@@ -173,6 +173,7 @@ VALUES
 	(6, 3, N'Khởi tạo công việc','2020-12-04 08:35:00.000'),
 	(8, 4, N'Khởi tạo công việc','2020-12-04 08:37:00.000'),
 	(10, 5, N'Khởi tạo công việ','2020-12-04 08:39:00.000')
+
 --TABLE COMMENT
 DELETE FROM dbo.Comment
 DBCC CHECKIDENT ('Comment', RESEED, 0)

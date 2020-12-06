@@ -133,7 +133,7 @@
                         @{
                             if (!item.StatusId.ToString().Equals("3"))
                             {
-                                @Html.ActionLink("Sửa |", "Edit", new { id = item.Id }) 
+                                @Html.ActionLink("Sửa |", "Edit", "Task", new { id = item.Id }, null) 
                             }
                             else
                             {
@@ -141,7 +141,7 @@
                             }
                         }
                        
-                        @Html.ActionLink("Chi tiết", "Details", new { id = item.Id }) |
+                        @Html.ActionLink("Chi tiết", "Detail", "Task", new { id = item.Id }, null) |
                     </td>
                 </tr>
             }

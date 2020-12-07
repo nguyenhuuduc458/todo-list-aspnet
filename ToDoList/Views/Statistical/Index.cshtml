@@ -61,7 +61,7 @@
                 <input id="modalEmployeeId" type="hidden" value="" />
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
             </div>
         </div>
 
@@ -132,7 +132,7 @@
             var startDate = $("#startDate").val();
             var endDate = $("#endDate").val();
             var taskStatusOption = $("#taskStatusOption").val();
-            var statisticalType = $("#statisticalType").val();
+            //var statisticalType = $("#statisticalType").val();
             loadStatiscalTaskByStatus(startDate, endDate, taskStatusOption, pageIndex);
         });
 
@@ -142,7 +142,7 @@
             var pageIndex = $(this).attr('data-pageIndex');
             var startDate = $("#startDate").val();
             var endDate = $("#endDate").val();
-            var statisticalType = $("#statisticalType").val();
+            //var statisticalType = $("#statisticalType").val();
             loadStatiscalExpiredTask(startDate, endDate, pageIndex);
         });
 

@@ -60,7 +60,7 @@ namespace ToDoList.Services
            
             if(!String.IsNullOrEmpty(filter))
             {
-                predicate = m => m.Name.ToLower().Contains(filter.ToLower());    
+                predicate = m => m.Name.ToLower().Contains(filter.ToLower()) && m.RoleId == 2;    
             }
 
             var employees = employeeRepository.Find(predicate);
@@ -88,6 +88,37 @@ namespace ToDoList.Services
 
         }
 
+        public EmployeeIndexVM getAllAdmin(string sortOrder, string filter, int pageIndex)
+        {
+            Expression<Func<Employee, bool>> predicate = m => m.RoleId == 1;
+
+            if (!String.IsNullOrEmpty(filter))
+            {
+                predicate = m => m.Name.ToLower().Contains(filter.ToLower()) && m.RoleId == 1;
+            }
+
+            var employees = employeeRepository.Find(predicate);
+
+            switch (sortOrder)
+            {
+                case "Name_desc":
+                    employees = employees.OrderByDescending(e => e.Name);
+                    break;
+                case "Birthdate":
+                    employees = employees.OrderBy(e => e.BirthDate);
+                    break;
+                case "Birthdate_desc":
+                    employees = employees.OrderByDescending(e => e.BirthDate);
+                    break;
+                default:
+                    employees = employees.OrderBy(e => e.Name);
+                    break;
+            }
+            return new EmployeeIndexVM
+            {
+                Employees = PaginatedList<Employee>.Create(employees.ToList(), pageIndex, pageSize)
+            };
+        }
         public void lockAndUnlockUser(int userId, bool status)
         {
             if (userId < 0 ) return;
@@ -141,6 +172,7 @@ namespace ToDoList.Services
             if (e == null) return;
             e.Name = employee.Name;
             e.BirthDate = employee.BirthDate;
+            e.Email = employee.Email;
             e.Gender = employee.Gender;
             e.RoleId = employee.RoleId;
             employeeRepository.complete();

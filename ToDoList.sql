@@ -111,7 +111,8 @@ INSERT INTO dbo.Role
         ( RoleName, [_Description] )
 VALUES  
         ( N'Lãnh đạo', N'Quản lý nhân viên, xem danh sách công việc'),
-		( N'Nhân viên', N'Lập danh sách các công việc, đánh dấu công việc hoặc chỉnh sửa danh sách công việc')
+		( N'Nhân viên', N'Lập danh sách các công việc, đánh dấu công việc hoặc chỉnh sửa danh sách công việc'),
+		( N'Super admin', N'Quản lý các lãnh đạo')
 
 --TABLE Employee
 DELETE FROM dbo.Employee
@@ -129,7 +130,11 @@ VALUES
 	(N'Nguyễn Xuân Mai', '08/07/1999', N'Nữ', 'nguyenxuanmai@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Nguyễn Trúc Quỳnh', '05/06/1999', N'Nữ', 'nguyentrucquynh@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Phạm Trúc Quỳnh', '04/02/1999', N'Nữ', 'phamtrucquynh@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
-	(N'Quản trị viên', '10/04/1999', 'Nam', 'root@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1)
+	(N'Nguyễn Văn Bằng', '10/04/1999', 'Nam', 'root@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1),
+	(N'Quản trị viên cấp cao', '10/04/1999', 'Nam', 'root2@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 3),
+	(N'Thái Bảo Nam', '10/04/1997', 'Nam', 'rootV1@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1),
+	(N'Nguyễn Phi Phụng', '10/04/1996', N'Nữ', 'rootV2@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1),
+	(N'Nguyễn Văn Tĩnh', '10/04/1995', 'Nam', 'rootV3@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1)
 
 --TABLE TASK
 DELETE FROM dbo.Task
@@ -139,9 +144,9 @@ INSERT INTO dbo.Task
 VALUES 
 	(N'Cập nhật database', '10/04/2020 08:30:00 AM', '10/16/2020 08:30:00 AM', 0,1),
 	(N'Sửa báo cáo thống kê', '12/04/2020 08:30:00 AM', '12/07/2020 08:30:00 AM', 0,1),
-	(N'Thống kê hàng tồn', '12/04/2020 08:30:00', '12/07/2020 08:30:00', 0,1),
-	(N'Lập báo cáo nhập hàng','12/04/2020 08:30:00', '12/07/2020 08:30:00', 0,1),
-	(N'Lập báo cáo lương nhân viên','12/04/2020 08:30:00', '12/07/2020 08:30:00', 0,1)
+	(N'Thống kê hàng tồn', '12/04/2020 08:30:00', '12/30/2020 08:30:00', 0,1),
+	(N'Lập báo cáo nhập hàng','12/04/2020 08:30:00', '12/25/2020 08:30:00', 0,1),
+	(N'Lập báo cáo lương nhân viên','12/04/2020 08:30:00', '12/21/2020 08:30:00', 0,1)
 
 --TABLE ASSIGNMENT
 DELETE FROM dbo.Assignment
@@ -169,7 +174,7 @@ INSERT INTO dbo.TaskLog
 VALUES 
 
 	(1, 1, N'Khởi tạo công việc','2020-10-04 08:30:00.000'),
-	(3, 2, N'Khởi tạo công việc','2020-12-04 08:32:00.000'),
+	(4, 2, N'Khởi tạo công việc','2020-12-04 08:32:00.000'),
 	(6, 3, N'Khởi tạo công việc','2020-12-04 08:35:00.000'),
 	(8, 4, N'Khởi tạo công việc','2020-12-04 08:37:00.000'),
 	(10, 5, N'Khởi tạo công việ','2020-12-04 08:39:00.000')
@@ -178,6 +183,11 @@ VALUES
 DELETE FROM dbo.Comment
 DBCC CHECKIDENT ('Comment', RESEED, 0)
 
+--TABLE FileManagemer
+DELETE FROM dbo.FileManager
+DBCC CHECKIDENT ('FileManager', RESEED, 0)
+
+
 	select * from Assignment
 	select * from TaskStatus
 	select * from TaskLog
@@ -185,3 +195,12 @@ DBCC CHECKIDENT ('Comment', RESEED, 0)
 	select * from employee
 	select * from comment
 	use ToDoList 
+
+	select * from task
+	select * from Assignment
+
+	select e.Name, a.TaskId
+	from Assignment as a 
+	join Employee as e
+	on a.EmployeeId = e.Id
+	where TaskId = 7

@@ -49,14 +49,18 @@
         <!-- Sidebar -->
         <div class="bg-light border-right" id="sidebar-wrapper" style="margin-bottom: -10%; padding-bottom: 10%">
             <div class="sidebar-heading">Thanh tác vụ</div>
-            @if (Session["role"].Equals("2"))
+            @if (Session["role"].ToString().Equals("2"))
             {
                 @Html.Partial("_NVMenu")
 
             }
-            else
+            else if(Session["role"].ToString().Equals("1"))
             {
                 @Html.Partial("_QTMenu")
+            }
+            else
+            {
+                @Html.Partial("_SupperMenu")
             }
         </div>
         <!-- /#sidebar-wrapper -->
@@ -129,6 +133,22 @@
                 $(this).addClass("active");
             });
         });
+        $(document).ready(function () {
+            setInterval(function () {
+                autoUpdateTask()
+            }, 5000);
+        })
+
+        function autoUpdateTask() {
+            $.ajax({
+                type: "Post",
+                url: "/Task/autoUpdateTask",
+                success: function (response) {
+                    console.log("update task successfully")
+                }
+            })
+        }
+        autoUpdateTask();
     </script>
 </body>
 </html>

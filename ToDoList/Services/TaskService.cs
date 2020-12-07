@@ -28,16 +28,21 @@ namespace ToDoList.Services
             taskLogRepository = new TaskLogRepsitory();
             taskStatusRepository = new TaskStatusRepository();
             employeeRepository = new EmployeeRepository();
+        }
 
+        public void autoUpdateTask()
+        {
             //auto update task
             var tasks = taskRepository.GetAll();
             autoUpdateTaskStatusWhenExpired(tasks.ToList());
-
         }
 
         public TaskIndexVM getAllTaskOfUser(string filter, int pageIndex, int userId)
         {
-            if (!isExistsTaskOfUser(userId)) return null;
+            if (!isExistsTaskOfUser(userId)) return new TaskIndexVM
+            {
+                Tasks = PaginatedList<Task>.Create(new List<Task>(), pageIndex, pageSize)
+            };
 
             var tasks = taskRepository.getTaskOfUser(userId);
 
@@ -75,7 +80,7 @@ namespace ToDoList.Services
 
             if (!String.IsNullOrEmpty(searchString))
             {
-                predicate = m => m.Title.ToLower().Contains(searchString.ToLower());
+                predicate = m => m.Title.ToLower().Contains(searchString.ToLower()) && m.Scope == true;
             }
             var tasks = taskRepository.Find(predicate);
 
@@ -149,7 +154,7 @@ namespace ToDoList.Services
         
         public void writeTaskLogWhenTaskScopeChange(int taskId, string role, string userId, bool scope)
         {
-            var taskLogContent = "Đã cập nhật trạng thái công việc thành" + Convert.ToString(scope ? "public" : "private");
+            var taskLogContent = "Đã cập nhật trạng thái công việc thành " + Convert.ToString(scope ? "public" : "private");
             TaskLog taskLog = new TaskLog();
 
             taskLog.TaskId = taskId;

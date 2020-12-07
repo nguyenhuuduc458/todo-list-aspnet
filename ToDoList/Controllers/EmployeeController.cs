@@ -69,7 +69,7 @@ namespace ToDoList.Controllers
                 }
                 if (_service.isExistEmail(employee.Email, null))
                 {
-                    ViewBag.errorMessage = "Email is existed";
+                    ViewBag.errorMessage = "Email đã tồn tại";
                 }
                 if (employee.Gender.Equals("0"))
                 {
@@ -93,9 +93,13 @@ namespace ToDoList.Controllers
 
         public ActionResult Edit(int? id)
         {
-            if(Session["username"] == null || id == 0)
+            if(Session["username"] == null)
             {
                 return RedirectToAction("Index", "Account");
+            }
+            if(id == null)
+            {
+                return RedirectToAction("Index", "Employee");
             }
             Employee employee = _service.getById(id);
             if (employee == null)
@@ -126,7 +130,7 @@ namespace ToDoList.Controllers
         [HttpPost]
         public ActionResult lockAndUnlockUser(String userId, bool status)
         {
-            if (Session["username"] != null && Session["role"].Equals("1"))
+            if (Session["username"] != null && (Session["role"].Equals("1") || Session["role"].Equals("3")))
             {
                 _service.lockAndUnlockUser(Int32.Parse(userId), status);
                 string message = !status ? "Đã khóa người dùng" : "Đã mở khóa người dùng";
@@ -143,7 +147,7 @@ namespace ToDoList.Controllers
             }
             Employee employee = _service.getById(id);
             TaskService taskService = new TaskService();
-            TaskIndexVM taskIndexVM = taskService.getAllTaskOfUser("", 1, id==null?0:(int)id);
+            TaskIndexVM taskIndexVM = taskService.getAllTaskOfUser("", 1, id.GetValueOrDefault());
             if (employee == null)
             {
                 return HttpNotFound();

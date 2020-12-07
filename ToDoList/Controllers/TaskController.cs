@@ -83,6 +83,12 @@ namespace ToDoList.Controllers
             return View(vm);
         }
 
+        [HttpPost]
+        public void autoUpdateTask()
+        {
+            _service.autoUpdateTask();
+        }
+
         public ActionResult Create()
         {
             if (Session["userId"] != null)
@@ -129,7 +135,6 @@ namespace ToDoList.Controllers
             return RedirectToAction("Index", "Account");
         }
 
-
         public ActionResult Edit(int id)
         {
             if (Session["userId"] == null || id == 0)
@@ -165,7 +170,6 @@ namespace ToDoList.Controllers
                 return View(vm);
             }
         }
-
 
         [HttpPost]
         public ActionResult Edit(TaskCreateVM TaskCreateVM)

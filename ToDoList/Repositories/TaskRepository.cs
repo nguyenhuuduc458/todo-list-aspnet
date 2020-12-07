@@ -98,18 +98,19 @@ namespace ToDoList.Repositories
         /*STATISTICAL PAGE*/
         public string findCreatorOfTask(int taskId)
         {
-            var creators = from a in context.Assignments
-                           join e in context.Employees
-                           on a.EmployeeId equals e.Id
-                           where a.TaskId == taskId
-                           select e.Name;
-            return creators.FirstOrDefault().ToString();
+            var creators = context
+                            .Assignments
+                            .Where(t => t.TaskId == taskId)
+                            .Select(e => e.Employee)
+                            .Select(e => e.Name);
+            return creators.First().ToString();
         }
 
         public IEnumerable<StatiscalTaskByStatusModel> loadStatiscalTaskByStatus(DateTime startDate, DateTime endDate, int statusId)
         {
             var criteriaStatistical = from t in context.Tasks
-                                      where (DbFunctions.TruncateTime(t.StartDate) >= DbFunctions.TruncateTime(startDate) && DbFunctions.TruncateTime(t.EndDate) <= DbFunctions.TruncateTime(endDate)) && t.StatusId == statusId
+                                      where (DbFunctions.TruncateTime(t.StartDate) >= DbFunctions.TruncateTime(startDate) && DbFunctions.TruncateTime(t.EndDate) <= DbFunctions.TruncateTime(endDate)) 
+                                      && t.StatusId == statusId
                                       select new StatiscalTaskByStatusModel
                                       {
                                           Id = t.Id,

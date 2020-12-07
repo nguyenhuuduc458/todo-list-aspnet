@@ -50,13 +50,14 @@
                 var isAdminSelected = ViewBag.roleVal == 1 ? "selected" : "";
             }
             <div class="form-group">
-                <label class="control-label col-md-2">Vai trò</label>
+                @*<label class="control-label col-md-2">Vai trò</label>
                 <div class="col-md-10">
                     <select name="RoleId" class="form-control">
                         <option value="1" @isAdminSelected>Quản trị viên</option>
                         <option value="2" @isEmployeeSelected>Nhân viên</option>
                     </select>
-                </div>
+                </div>*@
+                <input type="hidden" name="RoleId" value="2" />
             </div>
 
             <div class="form-group">

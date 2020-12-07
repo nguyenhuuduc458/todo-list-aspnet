@@ -54,19 +54,16 @@
                 <span class="text-danger">@ViewBag.errorMessage</span>
             </div>
         </div>
-        @{
-            var isEmployeeSelected = ViewBag.roleVal == 2 ? "selected" : "";
-            var isAdminSelected = ViewBag.roleVal == 1 ? "selected" : "";
-        }
         <div class="form-group">
             <div class="col-md-3">
-                <label class="control-label">Vai trò</label>
+                @*<label class="control-label">Vai trò</label>
                 <select name="RoleId" class="form-control">
                     <option value="0" selected>[Chọn vai trò]</option>
                     <option value="1" @isAdminSelected>Quản trị viên</option>
                     <option value="2" @isEmployeeSelected>Nhân viên</option>
                 </select>
-                    <span class="text-danger">@ViewBag.roleError</span>
+                    <span class="text-danger">@ViewBag.roleError</span>*@
+                <input type="hidden" value="2" name="RoleId"/>
             </div>
         </div>
         <div class="form-group">

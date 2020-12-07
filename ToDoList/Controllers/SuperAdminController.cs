@@ -9,15 +9,15 @@ using ToDoList.ViewModel;
 
 namespace ToDoList.Controllers
 {
-    public class SupperAdminController : Controller
+    public class SuperAdminController : Controller
     {
         private EmployeeService _service;
 
-        public SupperAdminController()
+        public SuperAdminController()
         {
             _service = new EmployeeService();
         }
-        // GET: SupperAdmin
+        // GET: SuperAdmin
         public ActionResult Index(string sortOrder, string searchString, string currentFilter, int pageIndex = 1)
         {
             ViewBag.currenSort = sortOrder;
@@ -64,7 +64,7 @@ namespace ToDoList.Controllers
                     ViewBag.genderError = "";
                     ViewBag.roleError = "";
                     _service.createEmployee(employee);
-                    return RedirectToAction("Index", "SupperAdmin");
+                    return RedirectToAction("Index", "SuperAdmin");
                 }
                 if (_service.isExistEmail(employee.Email, null))
                 {
@@ -99,7 +99,7 @@ namespace ToDoList.Controllers
             }
             if (id == null)
             {
-                return RedirectToAction("Index", "SupperAdmin");
+                return RedirectToAction("Index", "SuperAdmin");
             }
             Employee employee = _service.getById(id);
             if (employee == null)
@@ -135,7 +135,7 @@ namespace ToDoList.Controllers
             }
             if (id == null)
             {
-                return RedirectToAction("Index", "SupperAdmin");
+                return RedirectToAction("Index", "SuperAdmin");
             }
             Employee employee = _service.getById(id);
             if (employee == null)

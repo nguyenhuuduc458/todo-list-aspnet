@@ -7,7 +7,7 @@
 <h3>Quản lý nhân viên</h3>
 <br />
 
-@using (Html.BeginForm("Index", "SupperAdmin", FormMethod.Get))
+@using (Html.BeginForm("Index", "SuperAdmin", FormMethod.Get))
 {
     <div class="form-group">
         <span class="search-label">Tìm kiếm:</span>
@@ -89,11 +89,11 @@
 <ul class="pagination justify-content-end" style="margin:20px 0">
     <li class="page-item">
         <a class="page-link" style="@disPre"
-           href="@Url.Action("Index", "SupperAdmin", new { pageIndex= 1, sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><<</a>
+           href="@Url.Action("Index", "SuperAdmin", new { pageIndex= 1, sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><<</a>
     </li>
     <li class="page-item">
         <a class="page-link" style="@disPre"
-           href="@Url.Action("Index", "SupperAdmin", new { pageIndex= Model.Employees.PageIndex - 1 , sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><</a>
+           href="@Url.Action("Index", "SuperAdmin", new { pageIndex= Model.Employees.PageIndex - 1 , sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><</a>
     </li>
     @{
         for (int i = 1; i <= Model.Employees.TotalPages; i++)
@@ -115,7 +115,7 @@
                 {
                     <li class="page-item ">
                         <a class="page-link"
-                           href="@Url.Action("Index", "SupperAdmin", new { pageIndex=i , sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">@i</a>
+                           href="@Url.Action("Index", "SuperAdmin", new { pageIndex=i , sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">@i</a>
                     </li>
                 }
                 if (@i == Model.Employees.PageIndex + 2 && @i < Model.Employees.TotalPages)
@@ -135,7 +135,7 @@
                 {
                     <li class="page-item">
                         <a class="page-link"
-                           href="@Url.Action("Index", "SupperAdmin", new { pageIndex= i, sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">@i</a>
+                           href="@Url.Action("Index", "SuperAdmin", new { pageIndex= i, sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">@i</a>
                     </li>
                 }
             }
@@ -143,11 +143,11 @@
     }
     <li class="page-item">
         <a class="page-link" style="@disNext"
-           href="@Url.Action("Index", "SupperAdmin", new { pageIndex= Model.Employees.PageIndex + 1 , sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">></a>
+           href="@Url.Action("Index", "SuperAdmin", new { pageIndex= Model.Employees.PageIndex + 1 , sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">></a>
     </li>
     <li class="page-item">
         <a class="page-link" style="@disNext"
-           href="@Url.Action("Index", "SupperAdmin", new { pageIndex= Model.Employees.TotalPages, sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">>></a>
+           href="@Url.Action("Index", "SuperAdmin", new { pageIndex= Model.Employees.TotalPages, sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">>></a>
     </li>
 </ul>
 

@@ -205,7 +205,7 @@
     <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\StatisticalController.cs" />
-    <Compile Include="Controllers\SupperAdminController.cs" />
+    <Compile Include="Controllers\SuperAdminController.cs" />
     <Compile Include="Controllers\TaskController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -304,11 +304,11 @@
     <Content Include="Views\Task\Edit.cshtml" />
     <Content Include="Views\Employee\Detail.cshtml" />
     <Content Include="Views\Task\PublicTask.cshtml" />
-    <Content Include="Views\SupperAdmin\Index.cshtml" />
-    <Content Include="Views\SupperAdmin\Create.cshtml" />
-    <Content Include="Views\SupperAdmin\Edit.cshtml" />
-    <Content Include="Views\SupperAdmin\Detail.cshtml" />
-    <Content Include="Views\Shared\_SupperMenu.cshtml" />
+    <Content Include="Views\Shared\_SuperMenu.cshtml" />
+    <Content Include="Views\SuperAdmin\Create.cshtml" />
+    <Content Include="Views\SuperAdmin\Detail.cshtml" />
+    <Content Include="Views\SuperAdmin\Edit.cshtml" />
+    <Content Include="Views\SuperAdmin\Index.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

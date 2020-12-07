@@ -48,9 +48,9 @@
             @Html.LabelFor(model => model.Scope, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                     @*@Html.EditorFor(model => model.Scope)*@
-                    <select name="@Model.Scope" class="form-control">
-                        <option value=true selected>Public</option>
-                        <option value=false >Private</option>
+                    <select asp-for="Scope" name="Scope" id="Scope" class="form-control">
+                        <option value="true" selected>Public</option>
+                        <option value="false" >Private</option>
                     </select>
                     @Html.ValidationMessageFor(model => model.Scope, "", new { @class = "text-danger" })
             </div>
@@ -83,8 +83,10 @@
         <div class="form-group">
             @Html.LabelFor(model => model.File, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.TextBoxFor(model => model.File, new { type = "file" })
+                @Html.TextBoxFor(model => model.File, new { type = "file", @multiple = "multiple" })
                 @Html.ValidationMessageFor(model => model.File, "", new { @class = "text-danger",  })
+                <span class="text-danger">@ViewBag.fileError</span>
+
             </div>
         </div>
         

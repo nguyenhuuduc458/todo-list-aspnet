@@ -19,7 +19,9 @@ namespace ToDoList.Repositories
             var result = from e in context.Employees
                          join a in context.Assignments
                          on e.Id equals a.EmployeeId
-                         where a.TaskId == id
+                         join r in context.Roles
+                         on e.RoleId equals r.Id
+                         where a.TaskId == id && r.Id == 2
                          select e;
             return result.ToList();
         }
@@ -27,7 +29,11 @@ namespace ToDoList.Repositories
         public List<Assignment> GetAssignByTaskId(int id)
         {
             var result = from a in context.Assignments
-                         where a.TaskId == id
+                         join e in context.Employees
+                         on a.EmployeeId equals e.Id
+                         join r in context.Roles
+                         on e.RoleId equals r.Id
+                         where a.TaskId == id && r.Id == 2
                          select a;
             return result.ToList();
         }

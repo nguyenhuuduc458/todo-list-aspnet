@@ -44,7 +44,7 @@ namespace ToDoList.Services
 
             return new TaskIndexVM
             {
-                Tasks = PaginatedList<Task>.Create(tasks.ToList(), pageIndex, pageSize)
+                Tasks = PaginatedList<Task>.Create(tasks.OrderByDescending(m => m.StartDate).ToList(), pageIndex, pageSize)
             };
 
         }
@@ -111,7 +111,37 @@ namespace ToDoList.Services
             }
         }
 
-        
+        private bool isTaskScopeChange(int taskId, bool scope)
+        {
+            if (scope == taskRepository.GetById(taskId).Scope)
+                return false;
+            return true;
+        }
+        public string writeTaskLogWhenEditTaskScope(int taskId, int role, int userId, bool scope)
+        {
+            if(isTaskScopeChange(taskId,scope))
+            {
+                var taskLogContent = "";
+                TaskLog taskLog = new TaskLog();
+
+                if (role.Equals("1"))
+                {
+                    taskLogContent = "Quản trị viên đã cập nhật phạm vi công việc thành " + Convert.ToString(scope ? "public" : "private") + "\n";
+                }
+                else if (role.Equals("2"))
+                {
+                    taskLogContent = "Nhân viên đã cập nhật phạm vi công việc thành " + Convert.ToString(scope ? "public" : "private") + "\n";
+                }
+                else
+                {
+                    taskLogContent = "Ban điều hành đã cập nhật phạm vi công việc thành " + Convert.ToString(scope ? "public" : "private") + "\n";
+                }
+
+                return taskLogContent;
+            }
+            return null;
+        }
+
         public void writeTaskLogWhenTaskScopeChange(int taskId, string role, string userId, bool scope)
         {
             var taskLogContent = "";
@@ -331,11 +361,14 @@ namespace ToDoList.Services
         public string getStringEmployeeAssigned(List<int> assign)
         {
             string result = "";
-            foreach(int item in assign)
+            if(assign.Count != 0 )
             {
-                result += employeeRepository.GetById(item).Name + ", ";
+                foreach (int item in assign)
+                {
+                    result += employeeRepository.GetById(item).Name + ", ";
+                }
+                result = result.Remove(result.Length - 2);
             }
-            result = result.Remove(result.Length - 2);
             return result;
         }
 
@@ -346,12 +379,12 @@ namespace ToDoList.Services
             {
                 if (role == 1)
                 {
-                    string result = "+ Quản trị viên sửa trạng thái công việc từ " + "'" + getStringEmployeeAssigned(oldAssign) + "' thành '" + getStringEmployeeAssigned(assign) + "'\n";
+                    string result = "+ Quản trị viên sửa phân công việc từ " + "'" + getStringEmployeeAssigned(oldAssign) + "' thành '" + getStringEmployeeAssigned(assign) + "'\n";
                     return result;
                 }
                 else
                 {
-                    string result = "+ Nhân viên sửa trạng thái công việc từ " + "'" + getStringEmployeeAssigned(oldAssign) + "' thành '" + getStringEmployeeAssigned(assign) + "'\n";
+                    string result = "+ Nhân viên sửa phân công việc từ " + "'" + getStringEmployeeAssigned(oldAssign) + "' thành '" + getStringEmployeeAssigned(assign) + "'\n";
                     return result;
                 }
 
@@ -392,7 +425,7 @@ namespace ToDoList.Services
 
         public List<Employee> GetAllEmployee()
         {
-            return employeeRepository.GetAll().ToList();
+            return employeeRepository.GetAll().Where(s => s.RoleId != 1).ToList();
         }
 
         public void Add(Task task)
@@ -443,21 +476,91 @@ namespace ToDoList.Services
         //    }
         //    return path;
         //}
-        public string createFileName(int n, List<FileManager> list, string fileName, string fileRename, string extention)
+        public string createFileName(int n, List<FileManager> list, string fileName, string extention, string fullName)
         {
-            if (isFileNameDuplicate(fileName))
+            if (isFileNameDuplicate(fullName))
             {
-                fileRename = fileName + " (" + n.ToString() + ")" + extention;
+                string fileRename = fileName + " (" + n.ToString() + ")";
                 n++;
-               
-                fileName = createFileName(n, list, fileName, fileRename, extention);
+                fullName = fileRename + extention;
+                fullName = createFileName(n, list, fileName, extention,fullName);
             }
-            return fileName;
+            return fullName;
         }
-        //cái này tui trả ra cái path ko lẻ viết thêm 1 cái trả ra cái name
-        // tại vì nó sẽ kiểm coi tên có chưa, nếu có rồi thì nó sẽ thêm tenfile (1), rồi lấy cái tên đó so tiếp nếu có rồi thì tên file (2) cứ vậy
-        // vậy h lúc hiện lên nó hiện tam.txt tam(1).txt tam(n).txt hả uah như wwinfdow luôn
-        // nếu mà hiển thi lên đang tính dùng thẻ <a href="/File/item.filepath" target="_blank"> là nó show ra trang mới lấy 
+
+        public string writeTaskLogWhenAddFile(int id, int role, int userId,List<string> listFileName)
+        {
+            if(listFileName != null)
+            {
+                string result = "";
+
+                string fileNames = "";
+                foreach (string item in listFileName)
+                {
+                    fileNames += item + ", ";
+                }
+                fileNames = fileNames.Remove(fileNames.Length -2);
+                if (role == 1)
+                {
+                    result = "+ Quản trị viên đã thêm file " + fileNames + "\n";
+                }
+                else
+                {
+                    result = "+ Nhân viên viên đã thêm file " + fileNames + "\n";
+                }
+                return result;
+            }
+            return null;
+        }
+
+        public void DeleteFileManagerById(int fileId)
+        {
+            FileManager file = fileManagerRepository.GetById(fileId);
+            fileManagerRepository.Remove(file);
+        }
+
+        public void writeTaskLogWhenDeleteFile(int fileId, int role, int userId,int taskId)
+        {
+            FileManager file = fileManagerRepository.GetById(fileId);
+
+            TaskLog tl = new TaskLog();
+            tl.C_TimeStamp = DateTime.Now;
+            tl.EmployeeId = userId;
+            tl.TaskId = taskId;
+            if (role == 1)
+            {
+                tl.Content = "+ Quản trị viên đã xóa file " + file.C_Path;
+            }
+            else
+            {
+                tl.Content = "+ Nhân viên viên đã xóa file " + file.C_Path;
+            }
+
+            taskLogRepository.Add(tl);
+
+        }
+
+        private List<FileManager> getFileManagerByTaskId(int? id)
+        {
+            return fileManagerRepository.getByTaskId(id);
+        }
+
+        public TaskEditVM getTaskEditVM(int? id)
+        {
+            TaskEditVM vm = new TaskEditVM();
+
+            Task t = taskRepository.GetById(id.GetValueOrDefault());
+
+            vm.EndDate = t.EndDate;
+            vm.StartDate = t.StartDate;
+            vm.Scope = t.Scope;
+            vm.StatusId = t.StatusId;
+            vm.Title = t.Title;
+            vm.ListFile = getFileManagerByTaskId(id);
+
+            return vm;
+        } 
+       
 
 
     }

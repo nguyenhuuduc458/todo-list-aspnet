@@ -1,4 +1,4 @@
-﻿@model ToDoList.ViewModel.TaskCreateVM
+﻿@model ToDoList.ViewModel.TaskEditVM
 @{
     ViewBag.Title = "Chỉnh sửa công việc";
 }
@@ -29,7 +29,8 @@
            background-color: #7f8a9a;
        }
 </style>
-@using (Html.BeginForm())
+@using (Html.BeginForm("Edit", "Task", FormMethod.Post, new
+{ enctype = "multipart/form-data" }))
 {
     @Html.AntiForgeryToken()
 
@@ -70,16 +71,16 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Scope, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                <select name="@Model.Scope" class="form-control">
+                <select asp-for="Scope" name="Scope" id="Scope" class="form-control">
                     @if (ViewBag.Scope == true)
                     {
-                        <option value=true selected>Public</option>
-                        <option value=false>Private</option>
+                        <option value="true" selected>Public</option>
+                        <option value="false">Private</option>
                     }
                     else
                     {
-                        <option value=true>Public</option>
-                        <option value=false selected>Private</option>
+                        <option value="true">Public</option>
+                        <option value="false" selected>Private</option>
                     }
 
                 </select>
@@ -105,24 +106,29 @@
                 </div>
             </div>
         }
-        @*<div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="file"
-                       class="filepond"
-                       name="filepond"
-                       multiple
-                       data-max-file-size="3MB"
-                       data-max-files="3" />
-            </div>
-        </div>*@
-      
+        <div id="divDisplayFile">
+            @Html.Partial("_TableFilePartial")
+        </div>
+        
 
         <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Save" class="btn btn-default" />
+            @Html.LabelFor(model => model.File, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.File, new { type = "file", @multiple = "multiple" })
+                @Html.ValidationMessageFor(model => model.File, "", new { @class = "text-danger", })
+                <span class="text-danger">@ViewBag.fileError</span>
+
             </div>
         </div>
-    </div>
+
+
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Save" class="btn btn-default" />
+                </div>
+            </div>
+        </div>
 }
 
 <div>
@@ -136,5 +142,24 @@
         $("#StatusId option[value='3']").each(function () {
             $(this).remove();
         });
+    })
+
+    //delete file in filemanager
+    $(document).ready(function () {
+        $(".btnDeleteFile").click(function () {
+            var fileId = $(this).attr("id");
+            var fileName = $(this).attr("fileName");
+            var taskId = $(this).attr("taskId");
+            $.ajax({
+                type: "Post",
+                url: "/Task/deleteFile",
+                data: { fileId :fileId ,taskId: taskId},
+                success: function (response) {
+                    alert("Đã xóa file " + fileName + ".");
+                    $("#divDisplayFile").html(response);
+                }
+            })
+
+        })
     })
 </script>

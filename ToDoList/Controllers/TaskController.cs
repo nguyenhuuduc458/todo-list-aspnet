@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
+using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using ToDoList.Models;
 using ToDoList.Services;
@@ -118,15 +120,15 @@ namespace ToDoList.Controllers
                     ViewBag.errorEndDate = "Vui lòng chọn thời điểm kết thúc";
                     flag = false;
                 }
-                if(TaskCreateVM.StartDate != null && TaskCreateVM.EndDate != null)
+                if(TaskCreateVM.StartDate != null && TaskCreateVM.EndDate != null && ViewBag.errorEndDate == null )
                 {
                     if (!dateValid(TaskCreateVM.StartDate, TaskCreateVM.EndDate))
                     {
-                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu không được lớn hơn kết thúc";
+                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu phải lớn hơn thời điểm kết thúc";
                         flag = false;
                     }
                 }
-                if( DateTime.Compare(now,TaskCreateVM.EndDate)  > 0 )
+                if( DateTime.Compare(now,TaskCreateVM.EndDate)  > 0 && ViewBag.errorEndDate == null)
                 {
                     ViewBag.errorEndDate = "Thời điểm kết thúc phải lớn hơn hiện tại";
                     flag = false;
@@ -136,12 +138,25 @@ namespace ToDoList.Controllers
                     ViewBag.ErrorEmployeeIsAssigned = "Vui lòng phân công";
                     flag = false;
                 }
+                if (TaskCreateVM.File != null && TaskCreateVM.File.Count(file => file != null) != 0)
+                {
+                    foreach (HttpPostedFileBase item in TaskCreateVM.File)
+                    {
+                        if (item.ContentLength >= 4 * 1024 * 1024)
+                        {
+                            ViewBag.fileError = "Dung lượng tệp đính kèm không được lớn hơn 4mb";
+                            flag = false;
+                            break;
+                        }
+                    }
+                }
 
-                if(flag == false)
+                if (flag == false)
                 {
                     createViewBagForView();
                     return View(TaskCreateVM);
                 }
+
 
                 else if(ModelState.IsValid )
                 {
@@ -157,12 +172,17 @@ namespace ToDoList.Controllers
 
                     if(Session["role"].ToString().Equals("1"))
                     {
+                        //assign admin first to db
+                        Assignment admin = new Assignment();
+                        admin.EmployeeId = ParseSessionUserIdToInt();
+                        admin.TaskId = task.Id;
+                        _service.AddAssignment(admin);
+
                         foreach (int employeeId in TaskCreateVM.EmployeeIsAssigned)
                         {
                             Assignment a = new Assignment();
                             a.EmployeeId = employeeId;
                             a.TaskId = task.Id;
-
                             _service.AddAssignment(a);
                         }
 
@@ -177,36 +197,41 @@ namespace ToDoList.Controllers
                     }
 
                     //upload file
-                    if (TaskCreateVM.File != null)
+                    if (TaskCreateVM.File != null && TaskCreateVM.File.Count(file => file != null) != 0)
                     {
-                        //Use Namespace called :  System.IO  
-                        string FileName = Path.GetFileNameWithoutExtension(TaskCreateVM.File.FileName).Trim();
-
-                        //To Get File Extension  
-                        string FileExtension = Path.GetExtension(TaskCreateVM.File.FileName);
-
-                        //Add Current Date To Attached File Name  
-
-                        //Get Upload path from Web.Config file AppSettings.  
-                        string UploadPath = Server.MapPath(@"\File\");
-
-                        //string path = UploadPath + FileName + FileExtension;
-                        //Its Create complete path to store in server.  
-                        //FileName += FileExtension;
-                        if (_service.isFileNameDuplicate(FileName))
+                        foreach(HttpPostedFileBase file in TaskCreateVM.File)
                         {
-                            FileName = _service.createFileName(1, _service.GetAllFileManager(), FileName, "", FileExtension);
+                            //Use Namespace called :  System.IO  
+                            string FileName = Path.GetFileNameWithoutExtension(file.FileName).Trim();
+
+                            //To Get File Extension  
+                            string FileExtension = Path.GetExtension(file.FileName);
+
+                            //Add Current Date To Attached File Name  
+
+                            //Get Upload path from Web.Config file AppSettings.  
+                            string UploadPath = Server.MapPath(@"\File\");
+
+                            //string path = UploadPath + FileName + FileExtension;
+                            //Its Create complete path to store in server.  
+                            //FileName += FileExtension;
+                            String fullName = FileName + FileExtension;
+                            if (_service.isFileNameDuplicate(fullName))
+                            {
+                                fullName = _service.createFileName(1, _service.GetAllFileManager(), FileName, FileExtension, fullName);
+                            }
+
+                            //Add to file manager
+                            FileManager fileManager = new FileManager();
+                            fileManager.C_Path = fullName;
+                            fileManager.TaskId = task.Id;
+
+                            _service.AddFileManager(fileManager);
+
+                            //To copy and save file into server.  
+                            file.SaveAs(UploadPath + FileName);
+
                         }
-
-                        //Add to file manager
-                        FileManager fileManager = new FileManager();
-                        fileManager.C_Path = FileName;
-                        fileManager.TaskId = task.Id;
-
-                        _service.AddFileManager(fileManager);
-
-                        //To copy and save file into server.  
-                        TaskCreateVM.File.SaveAs(UploadPath + FileName);
 
                     }
 
@@ -219,9 +244,10 @@ namespace ToDoList.Controllers
                     _service.AddTaskLog(tl);
 
 
-                    return RedirectToAction("Index", "Task");
+                    return RedirectToAction("Detail", "Task", new { id = task.Id } );
+
                 }
-                
+
             }
             return RedirectToAction("Index", "Account");
         }
@@ -235,7 +261,7 @@ namespace ToDoList.Controllers
             }
             else
             {
-                TaskCreateVM vm = _service.getTaskCreateVM(id);
+                TaskEditVM vm = _service.getTaskEditVM(id);
 
                 List<Employee> listEmployee = _service.GetAllEmployee();
                 List<Employee> EmployeeIsAssigned = _service.GetEmployeeByTaskId(id);
@@ -254,7 +280,7 @@ namespace ToDoList.Controllers
         }
 
         [HttpPost]
-        public ActionResult Edit(TaskCreateVM TaskCreateVM)
+        public ActionResult Edit(TaskEditVM TaskEditVM)
         {
             if (Session["userId"] == null)
             {
@@ -266,26 +292,26 @@ namespace ToDoList.Controllers
                 DateTime defaultDate = new DateTime(1, 1, 1);
                 DateTime now = DateTime.Now;
 
-                if (string.IsNullOrEmpty(TaskCreateVM.Title))
+                if (string.IsNullOrEmpty(TaskEditVM.Title))
                 {
                     ViewBag.errorTitle = "Vui lòng nhập tiêu đề";
                     flag = false;
                 }
-                if (DateTime.Compare(TaskCreateVM.StartDate, defaultDate) == 0)
+                if (DateTime.Compare(TaskEditVM.StartDate, defaultDate) == 0)
                 {
                     ViewBag.errorStartDate = "Vui lòng chọn thời điểm bắt đầu";
                     flag = false;
                 }
-                if (DateTime.Compare(TaskCreateVM.EndDate, defaultDate) == 0)
+                if (DateTime.Compare(TaskEditVM.EndDate, defaultDate) == 0)
                 {
                     ViewBag.errorEndDate = "Vui lòng chọn thời điểm kết thúc";
                     flag = false;
                 }
-                if (TaskCreateVM.StartDate != null && TaskCreateVM.EndDate != null)
+                if (TaskEditVM.StartDate != null && TaskEditVM.EndDate != null)
                 {
-                    if (!dateValid(TaskCreateVM.StartDate, TaskCreateVM.EndDate))
+                    if (!dateValid(TaskEditVM.StartDate, TaskEditVM.EndDate))
                     {
-                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu không được lớn hơn kết thúc";
+                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu phải lớn hơn thời điểm kết thúc";
                         flag = false;
                     }
                 }
@@ -294,18 +320,30 @@ namespace ToDoList.Controllers
                 //    ViewBag.errorEndDate = "Thời điểm kết thúc phải lớn hơn hiện tại";
                 //    flag = false; 
                 //}
-                if (TaskCreateVM.EmployeeIsAssigned == null)
+                if (TaskEditVM.EmployeeIsAssigned == null && Session["role"].ToString().Equals("1"))
                 {
                     ViewBag.ErrorEmployeeIsAssigned = "Vui lòng phân công";
                     flag = false;
                 }
+                if (TaskEditVM.File != null && TaskEditVM.File.Count(file => file != null) != 0)
+                {
+                    foreach (HttpPostedFileBase item in TaskEditVM.File)
+                    {
+                        if (item.ContentLength >= 4 * 1024 * 1024)
+                        {
+                            ViewBag.fileError = "Dung lượng tệp đính kèm không được lớn hơn 4mb";
+                            flag = false;
+                            break;
+                        }
+                    }
+                }
 
                 if (flag == false)
                 {
-                    TaskCreateVM vm = _service.getTaskCreateVM(TaskCreateVM.Id);
+                    TaskEditVM vm = _service.getTaskEditVM(TaskEditVM.Id);
 
                     List<Employee> listEmployee = _service.GetAllEmployee();
-                    List<Employee> EmployeeIsAssigned = _service.GetEmployeeByTaskId(TaskCreateVM.Id);
+                    List<Employee> EmployeeIsAssigned = _service.GetEmployeeByTaskId(TaskEditVM.Id);
 
                     MultiSelectList MTEmployeeIsAssigned = new MultiSelectList(listEmployee, "Id", "Name", _service.ListEmployeeIdIsAssign(EmployeeIsAssigned));
                     ViewBag.MTEmployeeIsAssigned = MTEmployeeIsAssigned;
@@ -315,21 +353,66 @@ namespace ToDoList.Controllers
                     List<TaskStatu> taskStatus = _service.GetAllTaskStatus();
                     SelectList listStatus = new SelectList(taskStatus, "Id", "StatusName");
                     ViewBag.listStatus = listStatus;
-                    return View(TaskCreateVM);
+                    return View(vm);
+
                 }
 
                 else
                 {
                     Task t = new Task();
-                    t.Id = TaskCreateVM.Id;
-                    t.Scope = TaskCreateVM.Scope;
-                    t.StartDate = TaskCreateVM.StartDate;
-                    t.EndDate = TaskCreateVM.EndDate;
-                    t.StatusId = TaskCreateVM.StatusId;
-                    t.Title = TaskCreateVM.Title;
+                    t.Id = TaskEditVM.Id;
+                    t.Scope = TaskEditVM.Scope;
+                    t.StartDate = TaskEditVM.StartDate;
+                    t.EndDate = TaskEditVM.EndDate;
+                    t.StatusId = TaskEditVM.StatusId;
+                    t.Title = TaskEditVM.Title;
                     if (DateTime.Compare(now, t.EndDate) > 0)
                     {
                         t.StatusId = 3; //Trễ hạn
+                    }
+
+                    //Save new name file to writelog
+                    List<string> listNewNameFile = new List<string>();
+                    //upload file
+                    if (TaskEditVM.File != null && TaskEditVM.File.Count(file => file != null) != 0)
+                    {
+                        foreach (HttpPostedFileBase file in TaskEditVM.File)
+                        {
+                            
+                            //Use Namespace called :  System.IO  
+                            string FileName = Path.GetFileNameWithoutExtension(file.FileName).Trim();
+
+                            //To Get File Extension  
+                            string FileExtension = Path.GetExtension(file.FileName);
+
+                            //Add Current Date To Attached File Name  
+
+                            //Get Upload path from Web.Config file AppSettings.  
+                            string UploadPath = Server.MapPath(@"\File\");
+
+                            //string path = UploadPath + FileName + FileExtension;
+                            //Its Create complete path to store in server.  
+                            //FileName += FileExtension;
+                            String fullName = FileName + FileExtension;
+                            if (_service.isFileNameDuplicate(fullName))
+                            {
+                                fullName = _service.createFileName(1, _service.GetAllFileManager(), FileName, FileExtension, fullName);
+                            }
+
+                            //Add to file manager
+                            FileManager fileManager = new FileManager();
+                            fileManager.C_Path = fullName;
+                            fileManager.TaskId = t.Id;
+
+                            //add new filename for list
+                            listNewNameFile.Add(fullName);
+                            _service.AddFileManager(fileManager);
+
+                            //To copy and save file into server.  
+                            file.SaveAs(UploadPath + FileName);
+
+                        }
+
                     }
 
                     //WriteLog
@@ -337,34 +420,65 @@ namespace ToDoList.Controllers
                     log += _service.writeTaskLogWhenStartDateChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StartDate);
                     log += _service.writeTaskLogWhenEndDateChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.EndDate);
                     log += _service.writeTaskLogWhenStatusChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), t.StatusId);
-                    log += _service.writeTaskLogAssignChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), TaskCreateVM.EmployeeIsAssigned);
-
-                    TaskLog tl = new TaskLog();
-                    tl.Content = log;
-                    tl.EmployeeId = ParseSessionUserIdToInt();
-                    tl.C_TimeStamp = DateTime.Now;
-                    tl.TaskId = t.Id;
-
-                    //_service.Add Task Log
-                    _service.AddTaskLog(tl);
-
-                    //Delete all assign have task id
-                    _service.RemoveAssignByTaskId(t.Id);
-                    //Add new Assign
-                    foreach (int employeeId in TaskCreateVM.EmployeeIsAssigned)
+                    log += _service.writeTaskLogWhenEditTaskScope(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(),t.Scope);
+                    if (Session["role"].ToString().Equals("1"))
                     {
-                        Assignment a = new Assignment();
-                        a.EmployeeId = employeeId;
-                        a.TaskId = t.Id;
-
-                        _service.AddAssignment(a);
+                        log += _service.writeTaskLogAssignChange(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), TaskEditVM.EmployeeIsAssigned);
+                    }
+                    if (TaskEditVM.File != null && TaskEditVM.File.Count(file => file != null) != 0)
+                    {
+                        log += _service.writeTaskLogWhenAddFile(t.Id, ParseSessionRoleToInt(), ParseSessionUserIdToInt(), listNewNameFile);
                     }
 
-                    //add Task
+                    if(!string.IsNullOrEmpty(log))
+                    {
+                        TaskLog tl = new TaskLog();
+                        tl.Content = log;
+                        tl.EmployeeId = ParseSessionUserIdToInt();
+                        tl.C_TimeStamp = DateTime.Now;
+                        tl.TaskId = t.Id;
+
+                        //Add Task Log
+                        _service.AddTaskLog(tl);
+                    }
+                    
+
+                    if(TaskEditVM.EmployeeIsAssigned != null)
+                    {
+                        //Delete all assign have task id except admin
+                        _service.RemoveAssignByTaskId(t.Id);
+
+                        //Add new Assign
+                        foreach (int employeeId in TaskEditVM.EmployeeIsAssigned)
+                        {
+                            Assignment a = new Assignment();
+                            a.EmployeeId = employeeId;
+                            a.TaskId = t.Id;
+
+                            _service.AddAssignment(a);
+                        }
+                    }
+                   
+
+                    //update Task
                     _service.Update(t);
 
-                    return RedirectToAction("Index", "Task");
+                    return RedirectToAction("Detail", "Task", new { id = t.Id } );
                 }
+            }
+        }
+
+        //Global.asax
+        private void Application_Error(object sender, EventArgs e)
+        {
+            var ex = Server.GetLastError();
+            var httpException = ex as HttpException ?? ex.InnerException as HttpException;
+            if (httpException == null) return;
+
+            if (((System.Web.HttpException)httpException.InnerException).WebEventCode == System.Web.Management.WebEventCodes.RuntimeErrorPostTooLarge)
+            {
+                //handle the error
+                Response.Write("Too big a file, dude"); //for example
             }
         }
 
@@ -389,6 +503,34 @@ namespace ToDoList.Controllers
                 return Json(new { Message = message });
             }
             return RedirectToAction("Index", "Account");
+        }
+
+        [HttpPost]
+        public ActionResult deleteFile(int fileId, int taskId)
+            {
+            if (Session["userId"] != null)
+            {
+                _service.writeTaskLogWhenDeleteFile(fileId, ParseSessionRoleToInt(), ParseSessionUserIdToInt(),taskId);
+                _service.DeleteFileManagerById(fileId);
+
+                TaskEditVM vm = _service.getTaskEditVM(taskId);
+
+                List<Employee> listEmployee = _service.GetAllEmployee();
+                List<Employee> EmployeeIsAssigned = _service.GetEmployeeByTaskId(taskId);
+
+                MultiSelectList MTEmployeeIsAssigned = new MultiSelectList(listEmployee, "Id", "Name", _service.ListEmployeeIdIsAssign(EmployeeIsAssigned));
+                ViewBag.MTEmployeeIsAssigned = MTEmployeeIsAssigned;
+
+                ViewBag.Scope = vm.Scope;
+
+                List<TaskStatu> taskStatus = _service.GetAllTaskStatus();
+                SelectList listStatus = new SelectList(taskStatus, "Id", "StatusName");
+                ViewBag.listStatus = listStatus;
+
+                return PartialView("_TableFilePartial", vm);
+            }
+            return RedirectToAction("Index", "Account");
+           
         }
 
         public ActionResult Detail(int? id) // id : taskId

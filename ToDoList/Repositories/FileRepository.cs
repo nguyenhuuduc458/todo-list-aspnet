@@ -14,5 +14,14 @@ namespace ToDoList.Repositories
         {
             get { return Context as ToDoListEntities; }
         }
+
+        public List<FileManager> getByTaskId(int? id)
+        {
+            int taskID = id.GetValueOrDefault();
+            var result = from f in context.FileManagers
+                         where f.TaskId == taskID
+                         select f;
+            return result.ToList();
+        }
     }
 }

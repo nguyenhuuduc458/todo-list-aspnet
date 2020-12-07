@@ -131,7 +131,7 @@ VALUES
 	(N'Nguyễn Trúc Quỳnh', '05/06/1999', N'Nữ', 'nguyentrucquynh@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Phạm Trúc Quỳnh', '04/02/1999', N'Nữ', 'phamtrucquynh@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 2),
 	(N'Nguyễn Văn Bằng', '10/04/1999', 'Nam', 'root@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1),
-	(N'Quản trị viên cấp cao', '10/04/1999', 'Nam', 'root2@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1),
+	(N'Quản trị viên cấp cao', '10/04/1999', 'Nam', 'root2@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 3),
 	(N'Thái Bảo Nam', '10/04/1997', 'Nam', 'rootV1@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1),
 	(N'Nguyễn Phi Phụng', '10/04/1996', N'Nữ', 'rootV2@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1),
 	(N'Nguyễn Văn Tĩnh', '10/04/1995', 'Nam', 'rootV3@gmail.com', 'e10adc3949ba59abbe56e057f20f883e', '1', 1)

@@ -139,7 +139,7 @@ namespace ToDoList.Controllers
             return RedirectToAction("Index", "Account");
 
         }
-        public ActionResult Details(int? id)
+        public ActionResult Detail(int? id)
         {
             if (Session["username"] == null || id == 0)
             {

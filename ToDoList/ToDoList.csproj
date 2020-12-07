@@ -302,7 +302,7 @@
     <Content Include="Views\Shared\_ModalView.cshtml" />
     <Content Include="Views\Task\Create.cshtml" />
     <Content Include="Views\Task\Edit.cshtml" />
-    <Content Include="Views\Employee\Details.cshtml" />
+    <Content Include="Views\Employee\Detail.cshtml" />
     <Content Include="Views\Task\PublicTask.cshtml" />
     <Content Include="Views\SupperAdmin\Index.cshtml" />
     <Content Include="Views\SupperAdmin\Create.cshtml" />

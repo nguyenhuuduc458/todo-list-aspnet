@@ -112,7 +112,7 @@ INSERT INTO dbo.Role
 VALUES  
         ( N'Lãnh đạo', N'Quản lý nhân viên, xem danh sách công việc'),
 		( N'Nhân viên', N'Lập danh sách các công việc, đánh dấu công việc hoặc chỉnh sửa danh sách công việc'),
-		( N'Supper andmin', N'Lập danh sách các công việc, đánh dấu công việc hoặc chỉnh sửa danh sách công việc')
+		( N'Super admin', N'Quản lý các lãnh đạo')
 
 --TABLE Employee
 DELETE FROM dbo.Employee
@@ -178,6 +178,7 @@ VALUES
 	(6, 3, N'Khởi tạo công việc','2020-12-04 08:35:00.000'),
 	(8, 4, N'Khởi tạo công việc','2020-12-04 08:37:00.000'),
 	(10, 5, N'Khởi tạo công việ','2020-12-04 08:39:00.000')
+
 --TABLE COMMENT
 DELETE FROM dbo.Comment
 DBCC CHECKIDENT ('Comment', RESEED, 0)

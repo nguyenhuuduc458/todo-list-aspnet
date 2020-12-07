@@ -123,6 +123,10 @@
 <ul class="pagination justify-content-end" style="margin:20px 0">
     <li class="page-item">
         <a class="page-link" style="@disPre"
+           href="@Url.Action("Index", "Task", new { pageIndex= 1, currentFilter = ViewBag.currentFilter })"><<</a>
+    </li>
+    <li class="page-item">
+        <a class="page-link" style="@disPre"
            href="@Url.Action("Index", "Task", new { pageIndex= Model.Tasks.PageIndex - 1, currentFilter = ViewBag.currentFilter })"><</a>
     </li>
     @{
@@ -174,6 +178,10 @@
     <li class="page-item">
         <a class="page-link" style="@disNext"
            href="@Url.Action("Index", "Task", new { pageIndex= Model.Tasks.PageIndex + 1 ,  currentFilter = ViewBag.currentFilter })">></a>
+    </li>
+    <li class="page-item">
+        <a class="page-link" style="@disNext"
+           href="@Url.Action("Index", "Task", new { pageIndex= Model.Tasks.TotalPages,  currentFilter = ViewBag.currentFilter })">>></a>
     </li>
 </ul>
 

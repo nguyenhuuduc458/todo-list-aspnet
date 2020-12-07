@@ -89,6 +89,10 @@
 <ul class="pagination justify-content-end" style="margin:20px 0">
     <li class="page-item">
         <a class="page-link" style="@disPre"
+           href="@Url.Action("Index", "SupperAdmin", new { pageIndex= 1, sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><<</a>
+    </li>
+    <li class="page-item">
+        <a class="page-link" style="@disPre"
            href="@Url.Action("Index", "SupperAdmin", new { pageIndex= Model.Employees.PageIndex - 1 , sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><</a>
     </li>
     @{
@@ -140,6 +144,10 @@
     <li class="page-item">
         <a class="page-link" style="@disNext"
            href="@Url.Action("Index", "SupperAdmin", new { pageIndex= Model.Employees.PageIndex + 1 , sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">></a>
+    </li>
+    <li class="page-item">
+        <a class="page-link" style="@disNext"
+           href="@Url.Action("Index", "SupperAdmin", new { pageIndex= Model.Employees.TotalPages, sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">>></a>
     </li>
 </ul>
 

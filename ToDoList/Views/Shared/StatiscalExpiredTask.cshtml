@@ -40,6 +40,10 @@
     <ul id="paginationExpiredTask" class="pagination justify-content-end" style="margin:20px 0">
         <li class="page-item">
             <a class="page-link" style="@disPre"
+               href="" data-pageIndex="1"><<</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" style="@disPre"
                href="" data-pageIndex="@Model.statisticalExpiredTasks.PageIndex - 1"><</a>
         </li>
         @{
@@ -93,6 +97,13 @@
                 var nextPage = Model.statisticalExpiredTasks.PageIndex + 1;
             }
             <a class="page-link" style="@disNext" data-pageIndex="@nextPage"
+               href="">></a>
+        </li>
+        <li class="page-item">
+            @{
+                var totalPage = Model.statisticalExpiredTasks.TotalPages;
+            }
+            <a class="page-link" style="@disNext" data-pageIndex="@totalPage"
                href="">></a>
         </li>
     </ul>

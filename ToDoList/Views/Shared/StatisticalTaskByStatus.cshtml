@@ -67,6 +67,10 @@
     <ul id="paginationStatusOfTask" class="pagination justify-content-end" style="margin:20px 0">
         <li class="page-item">
             <a class="page-link" style="@disPre"
+               href="" data-pageIndex="1"><<</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" style="@disPre"
                href="" data-pageIndex="@Model.statisticalTasks.PageIndex - 1"><</a>
         </li>
         @{
@@ -121,6 +125,13 @@
             }
             <a class="page-link" style="@disNext" data-pageIndex="@nextPage"
                href="">></a>
+        </li>
+        <li class="page-item">
+            @{
+                var totalPage = Model.statisticalTasks.TotalPages;
+            }
+            <a class="page-link" style="@disNext" data-pageIndex="@totalPage"
+               href="">>></a>
         </li>
     </ul>
     <!-- END PROJECT TABLE -->

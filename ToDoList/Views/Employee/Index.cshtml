@@ -87,7 +87,12 @@
 <ul class="pagination justify-content-end" style="margin:20px 0">
     <li class="page-item">
         <a class="page-link" style="@disPre"
-           href="@Url.Action("Index", "Employee", new { pageIndex= Model.Employees.PageIndex - 1 , sortOrder =ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><</a>
+           href="@Url.Action("Index", "Employee", new { pageIndex = 1, sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><<</a>
+    </li>
+
+    <li class="page-item">
+        <a class="page-link" style="@disPre"
+           href="@Url.Action("Index", "Employee", new { pageIndex= Model.Employees.PageIndex - 1 , sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })"><</a>
     </li>
     @{
         for (int i = 1; i <= Model.Employees.TotalPages; i++)
@@ -138,6 +143,10 @@
     <li class="page-item">
         <a class="page-link" style="@disNext"
            href="@Url.Action("Index", "Employee", new { pageIndex= Model.Employees.PageIndex + 1 , sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">></a>
+    </li>
+    <li class="page-item">
+        <a class="page-link" style="@disNext"
+           href="@Url.Action("Index", "Employee", new { pageIndex= Model.Employees.TotalPages, sortOrder = ViewBag.currentSort, currentFilter = ViewBag.currentFilter })">>></a>
     </li>
 </ul>
 

@@ -7,11 +7,10 @@
     DateTime now = DateTime.Now;
 }
 <input type="hidden" id="role" value="@role" />
-@using (Html.BeginForm("Create", "Task",FormMethod.Post, new { id = "createForm"}))
+@using (Html.BeginForm("Create", "Task", FormMethod.Post, new { enctype = "multipart/form-data" }))
 {
-    @Html.AntiForgeryToken()
-    
-    <div class="form-horizontal">
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
         <h4>Công việc cần làm</h4>
         <hr />
         @Html.ValidationSummary(true, "", new { @class = "text-danger" })
@@ -20,34 +19,33 @@
             <div class="col-md-10">
                 @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control", id="title" } })
                 @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                <span class="text-danger">@ViewBag.errorTitle</span>
+
             </div>
         </div>
 
         <div class="form-group">
             @Html.LabelFor(model => model.StartDate, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @*@Html.EditorFor(model => model.StartDate, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })*@
                @Html.TextBoxFor(model => model.StartDate, htmlAttributes: new { id = "startDate", type = "datetime-local" })
+                <span class="text-danger">@ViewBag.errorStartDate</span>
             </div>
         </div>
 
         <div class="form-group">
             @Html.LabelFor(model => model.EndDate, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @*@Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })*@
                 @Html.TextBoxFor(model => model.EndDate, htmlAttributes: new { id = "endDate", type = "datetime-local" })
+                <span class="text-danger">@ViewBag.errorEndDate</span>
             </div>
         </div>
 
         <div class="form-group">
             @Html.LabelFor(model => model.Scope, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                    @*@Html.EditorFor(model => model.Scope)*@
-                    <select name="@Model.Scope" class="form-control">
-                        <option value=true selected>Public</option>
-                        <option value=false >Private</option>
+                    <select asp-for="Scope" name="Scope" id="Scope" class="form-control">
+                        <option value="true" selected>Public</option>
+                        <option value="false" >Private</option>
                     </select>
                     @Html.ValidationMessageFor(model => model.Scope, "", new { @class = "text-danger" })
             </div>
@@ -55,8 +53,10 @@
         <div class="form-group">
             @Html.LabelFor(model => model.StatusId, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownList("StatusId", (IEnumerable<SelectListItem>)ViewBag.listStatus , htmlAttributes: new { @class = "form-control", id = "listAssign" })
+                @Html.DropDownList("StatusId", (IEnumerable<SelectListItem>)ViewBag.listStatus , htmlAttributes: new { @class = "form-control", id = "StatusId" })
                 @Html.ValidationMessageFor(model => model.StatusId, "", new { @class = "text-danger" })
+                <span class="text-danger">@ViewBag.errorStatusId</span>
+
             </div>
         </div>
         @if (Session["role"].ToString().Equals("1"))
@@ -65,9 +65,21 @@
                 <label class="control-label col-md-2">Nhân viên tham gia</label>
                 <div class="col-md-10">
                     @Html.DropDownList("EmployeeIsAssigned", (MultiSelectList)ViewBag.listEmployee, htmlAttributes: new { multiple = "multiple", @class = "form-control" })
+                    <span class="text-danger">@ViewBag.errorEmployeeIsAssigned</span>
+
                 </div>
             </div>
         }
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.File, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.File, new { type = "file", @multiple = "multiple" })
+                @Html.ValidationMessageFor(model => model.File, "", new { @class = "text-danger",  })
+                <span class="text-danger">@ViewBag.fileError</span>
+
+            </div>
+        </div>
         <div class="form-group">
             <div class="col-md-offset-2 col-md-10">
                 <input type="submit" value="Tạo" class="btn btn-primary" />
@@ -81,47 +93,6 @@
 
 <script>
     $(document).ready(function () {
-        //// check something before submit form
-      
-        //$("#createForm").submit(function () {
-        //    var title = $("#title").val();
-        //    var startDateVal = $("#startDate").val();
-        //    var endDateVal = $("#endDate").val();
-        //    var role = $("#role").val();
-        //    if (title == null) {
-        //        alert("Vui lòng nhập tiêu đề công việc")
-        //        return false;
-        //    }
-        //    if (startDateVal == null) {
-        //        alert("Vui lòng chọn ngày bắt đầu")
-        //        return false;
-        //    }
-        //    if (endDateVal == null) {
-        //        alert("Vui lòng chọn ngày kết thúc")
-        //        return false;
-        //    }
-        //    var startDate = new Date(startDateVal);
-        //    var endDatate = new Date(endDateVal);
-        //    var today = new Date();
-        //    today.setSeconds(0);
-        //    if (endDatate <= today) {
-        //        alert("Thời gian kết thúc công việc phải lớn hơn thời gian hiện tại")
-        //        return false;
-        //    }
-        //    if (startDate > endDatate) {
-        //        alert("Thời gian kết thúc công việc phải sớm hơn thời gian bắt đầu")
-        //        return false;
-        //    }
-        //    if (startDate === endDate) {
-        //        alert("Thời gian bắt đầu công việc không được trùng với thời gian kết thúc công việc")
-        //        return false;
-        //    }
-
-        //    //var listAssign = $("#listAssign");
-        //    //alert(listAssign);
-        //    return false;
-        //});
-
         // auto remove expired status
         $("#StatusId option[value='3']").each(function () {
             $(this).remove();

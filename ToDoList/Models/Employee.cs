@@ -22,7 +22,6 @@ namespace ToDoList.Models
             this.Comments = new HashSet<Comment>();
             this.TaskLogs = new HashSet<TaskLog>();
         }
-
         public int Id { get; set; }
         [Required(ErrorMessage = "Vui lòng nhập họ tên")]
         [Display(Name = "Họ tên")]
@@ -37,16 +36,14 @@ namespace ToDoList.Models
         public string Gender { get; set; }
         [Display(Name = "Email")]
         [Required(ErrorMessage = "Vui lòng nhập Email")]
-        [EmailAddress(ErrorMessage = "Địa chỉ Email không hợp lệ")]
+        [EmailAddress(ErrorMessage = "Invalid Email Address")]
         public string Email { get; set; }
         public string C_Password { get; set; }
-        [Display(Name = "Trạng thái")]
+        [Display(Name = "Trạng Thái")]
         public Nullable<bool> IsActive { get; set; }
         [Display(Name = "Vai trò")]
         [Required(ErrorMessage = "Vui lòng chọn chức vụ")]
         public int RoleId { get; set; }
-
-
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Assignment> Assignments { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

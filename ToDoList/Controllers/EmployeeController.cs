@@ -25,7 +25,7 @@ namespace ToDoList.Controllers
             ViewBag.sortName = String.IsNullOrEmpty(sortOrder) ? "Name_desc" : "";
             ViewBag.sortBirthDate = sortOrder == "Birthdate_desc" ? "Birthdate" : "Birthdate_desc";
 
-            if(searchString != null)
+            if (searchString != null)
             {
                 pageIndex = 1;
             } else
@@ -114,15 +114,21 @@ namespace ToDoList.Controllers
         [HttpPost] 
         public ActionResult Edit([Bind(Include = "Id, Name, Birthdate, Gender, Email, RoleId")]  Employee employee)
         {
-            if (ModelState.IsValid && !_service.isExistEmail(employee.Email, employee.Id ))
+            //&& !_service.isExistEmail(employee.Email, employee.Id)
+            if (ModelState.IsValid)
             {
-                _service.edit(employee);
-                return RedirectToAction("Detail", "Employee", new { id = employee.Id});
+                if (_service.isExistEmail(employee.Email, employee.Id))
+                {
+                    ViewBag.errorMessage = "Email đã tồn tại";
+                    return View(employee);
+                } else
+                {
+                    _service.edit(employee);
+                    return RedirectToAction("Detail", "Employee", new { id = employee.Id });
+                }
+               
             }
-            if (_service.isExistEmail(employee.Email, null))
-            {
-                ViewBag.errorMessage = "Email đã tồn tại";
-            }
+           
             if (employee.Gender.Equals("0"))
             {
                 ViewBag.genderError = "Vui lòng chọn giới tính";

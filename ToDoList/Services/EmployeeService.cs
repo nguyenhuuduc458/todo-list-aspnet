@@ -70,6 +70,9 @@ namespace ToDoList.Services
                 case "Name_desc":
                     employees = employees.OrderByDescending(e => e.Name);
                     break;
+                //case "Name_desc":
+                //    employees = employees.OrderByDescending(e => e.Name);
+                //    break;
                 case "Birthdate":
                     employees = employees.OrderBy(e => e.BirthDate);
                     break;

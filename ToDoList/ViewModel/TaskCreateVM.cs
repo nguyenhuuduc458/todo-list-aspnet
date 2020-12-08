@@ -10,5 +10,6 @@ namespace ToDoList.ViewModel
     public class TaskCreateVM : Task
     {
         public List<int> EmployeeIsAssigned { get; set; }
+        public HttpPostedFileBase[] File { get; set; }
     }
 }

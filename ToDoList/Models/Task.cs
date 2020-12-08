@@ -26,15 +26,15 @@ namespace ToDoList.Models
     
         public int Id { get; set; }
         [Display(Name = "Tiêu đề")]
-        [Required(ErrorMessage ="Vui lòng nhập tiêu đề công việc")]
+        [Required(ErrorMessage = "Vui lòng nhập tiêu đề công việc")]
         public string Title { get; set; }
         [Display(Name = "Ngày bắt đầu")]
-        [Required(ErrorMessage = "Vui lòng chọn thời gian bắt đầu công việc")]
+        [Required(ErrorMessage = "Vui lòng chọn ngày bắt đầu")]
         public System.DateTime StartDate { get; set; }
         [Display(Name = "Ngày kết thúc")]
-        [Required(ErrorMessage = "Vui lòng chọn thời gian kết thúc công việc")]
+        [Required(ErrorMessage = "Vui lòng chọn ngày kết thúc")]
         public System.DateTime EndDate { get; set; }
-        [Display(Name = "Phạm vi công việc")]
+        [Display(Name = "Phạm vi")]
         [Required(ErrorMessage = "Vui lòng chọn phạm vi công việc")]
         public bool Scope { get; set; }
         [Display(Name = "Trạng thái")]

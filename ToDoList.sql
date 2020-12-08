@@ -94,7 +94,7 @@ CREATE TABLE TaskLog
 /* INSERT DATAS */
 --TABLE TaskStatus
 DELETE FROM dbo.TaskStatus
-DBCC CHECKIDENT ('TaskStatus', RESEED, 0)
+DBCC CHECKIDENT ('TaskStatus', RESEED, 1)
 
 INSERT INTO dbo.TaskStatus
 		( StatusName )
@@ -105,7 +105,7 @@ VALUES
 
 --TABLE Role
 DELETE FROM dbo.Role
-DBCC CHECKIDENT ('Role', RESEED, 0)
+DBCC CHECKIDENT ('Role', RESEED, 1)
 
 INSERT INTO dbo.Role
         ( RoleName, [_Description] )
@@ -116,7 +116,7 @@ VALUES
 
 --TABLE Employee
 DELETE FROM dbo.Employee
-DBCC CHECKIDENT ('Employee', RESEED, 0)
+DBCC CHECKIDENT ('Employee', RESEED, 1)
 
 INSERT INTO dbo.Employee 
 VALUES
@@ -138,7 +138,7 @@ VALUES
 
 --TABLE TASK
 DELETE FROM dbo.Task
-DBCC CHECKIDENT ('Task', RESEED, 0)
+DBCC CHECKIDENT ('Task', RESEED, 1)
 
 INSERT INTO dbo.Task
 VALUES 
@@ -150,7 +150,7 @@ VALUES
 
 --TABLE ASSIGNMENT
 DELETE FROM dbo.Assignment
-DBCC CHECKIDENT ('Assignment', RESEED, 0)
+DBCC CHECKIDENT ('Assignment', RESEED, 1)
 
 INSERT INTO dbo.Assignment
 VALUES 
@@ -168,7 +168,7 @@ VALUES
 
 --TABLE TASKLOG
 DELETE FROM dbo.TaskLog
-DBCC CHECKIDENT ('TaskLog', RESEED, 0)
+DBCC CHECKIDENT ('TaskLog', RESEED, 1)
 
 INSERT INTO dbo.TaskLog
 VALUES 
@@ -181,7 +181,7 @@ VALUES
 
 --TABLE COMMENT
 DELETE FROM dbo.Comment
-DBCC CHECKIDENT ('Comment', RESEED, 0)
+DBCC CHECKIDENT ('Comment', RESEED, 1)
 
 --TABLE FileManagemer
 DELETE FROM dbo.FileManager

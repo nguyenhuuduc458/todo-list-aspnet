@@ -117,11 +117,27 @@ namespace ToDoList.Controllers
             if (ModelState.IsValid && !_service.isExistEmail(employee.Email, employee.Id ))
             {
                 _service.edit(employee);
-                return RedirectToAction("Index");
+                return RedirectToAction("Detail", "Employee", new { id = employee.Id});
             }
-            if (_service.isExistEmail(employee.Email, employee.Id))
+            if (_service.isExistEmail(employee.Email, null))
             {
-                ViewBag.errorMessage = "Email đã tồn tại vui lòng nhập địa chỉ email khác";
+                ViewBag.errorMessage = "Email đã tồn tại";
+            }
+            if (employee.Gender.Equals("0"))
+            {
+                ViewBag.genderError = "Vui lòng chọn giới tính";
+            }
+            else
+            {
+                ViewBag.genderVal = employee.Gender;
+            }
+            if (employee.RoleId == 0)
+            {
+                ViewBag.roleError = "Vui lòng chọn chức vụ";
+            }
+            else
+            {
+                ViewBag.roleVal = employee.RoleId;
             }
             ViewBag.genderVal = employee.Gender;
             ViewBag.roleVal = employee.RoleId;

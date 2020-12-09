@@ -405,9 +405,16 @@ namespace ToDoList.Controllers
                     t.EndDate = TaskEditVM.EndDate;
                     t.StatusId = TaskEditVM.StatusId;
                     t.Title = TaskEditVM.Title;
-                    if (DateTime.Compare(now, t.EndDate) > 0)
+                    // TH1: End < Now và stt = Đang làm
+                    if (DateTime.Compare(now, t.EndDate) > 0 && t.StatusId == 1)
                     {
                         t.StatusId = 3; //Trễ hạn
+                    }
+
+                    // TH2: End > Now và stt = TRẽ hạn
+                    else if (DateTime.Compare(now, t.EndDate) < 0 && t.StatusId == 3)
+                    {
+                        t.StatusId = 1; // Đang làm
                     }
 
                     //Save new name file to writelog

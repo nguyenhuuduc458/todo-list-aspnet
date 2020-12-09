@@ -1,4 +1,3 @@
-E:\Baitap\HK7\PhanLop\ToDoList\ToDoList\obj\Debug\ToDoList.dll
 D:\Tien\Study\All_Project\todolist\ToDoList\bin\ApplicationInsights.config
 D:\Tien\Study\All_Project\todolist\ToDoList\bin\roslyn\csc.exe
 D:\Tien\Study\All_Project\todolist\ToDoList\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll

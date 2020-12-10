@@ -2,9 +2,6 @@
 @{
     ViewBag.Title = "Thêm nhân viên";
 }
-<div>
-    @Html.ActionLink("Quay trở lại trang trước", "Index", null, new { @class = "btn btn-info" })
-</div>
 <br/>
 
 @using (Html.BeginForm()) 
@@ -73,3 +70,6 @@
         </div>
     </div>
 }
+<div>
+    @Html.ActionLink("Quay trở lại trang trước", "Index")
+</div>

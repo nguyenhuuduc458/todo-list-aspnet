@@ -23,7 +23,7 @@
             @foreach (var item in Model.statisticalTasks)
             {
                 <tr>
-                    <td><a href="#">@item.Title</a></td>
+                    <td>@item.Title</td>
                     @{
                         var startDate = item.StartDate.ToString("dd/MM/yyyy HH:MM tt");
                         var endDate = item.EndDate.ToString("dd/MM/yyyy HH:MM tt");
@@ -53,7 +53,7 @@
                     <td>
                         <span class="label @labelScopeColor">@labelScopeText</span>
                     </td>
-                    <td><img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="Avatar" class="avatar img-circle"> <a href="#">@item.Creator</a></td>
+                    <td>@item.Creator</td>
                     <td><span class="label @statusColor">@statusText</span></td>
                     <td><button type="button" class="btn btn-outline-secondary"><a href="@Url.Action("Detail", "Task", new { id=item.Id })" style="text-decoration:none; color: black;">Chi tiết</a></button></td>
                 </tr>

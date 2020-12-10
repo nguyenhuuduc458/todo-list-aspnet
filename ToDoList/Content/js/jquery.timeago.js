@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Timeago is a jQuery plugin that makes it easy to support automatically
  * updating fuzzy timestamps (e.g. "4 minutes ago" or "about 1 day ago").
  *
@@ -49,21 +49,21 @@
       strings: {
         prefixAgo: null,
         prefixFromNow: null,
-        suffixAgo: "ago",
-        suffixFromNow: "from now",
-        inPast: "any moment now",
-        seconds: "less than a minute",
+        suffixAgo: "trước",   // ago
+        suffixFromNow: "vừa xong",  // from now
+        inPast: "bất kì lúc nào",   // any moment now
+        seconds: "vài giây",  // less than a minute
         //seconds: "just now",
-        minute: "about a minute",
-        minutes: "%d minutes",
-        hour: "about an hour",
-        hours: "about %d hours",
-        day: "a day",
-        days: "%d days",
-        month: "about a month",
-        months: "%d months",
-        year: "about a year",
-        years: "%d years",
+        minute: "1 phút",   // about a minute
+        minutes: "%d phút",  // %d minutes
+        hour: "1 tiếng",  // about an hour
+        hours: "%d giờ",    // about %d hours
+        day: "1 ngày", // a day
+        days: "%d ngày",    // %d days
+        month: "1 tháng", // about a month
+        months: "%d tháng",    // %d months
+        year: "1 năm",   // about a year
+        years: "%d năm",  // %d years
         wordSeparator: " ",
         numbers: []
       }

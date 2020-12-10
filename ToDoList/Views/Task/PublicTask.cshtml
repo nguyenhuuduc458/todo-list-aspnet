@@ -16,11 +16,6 @@
     </div>
 }
 <br />
-@foreach (var item in Model.Tasks)
-{
-
-    <select name="filterByTaskStatus"></select>
-}
 <table class="table table-striped">
     <thead class="thead-dark">
         <tr>
@@ -46,7 +41,7 @@
         @if (Model.Tasks.Count <= 0)
         {
             <tr>
-                <td colspan="6" style="text-align:center;"><i>Không có công việc công khai</i></td>
+                <td colspan="6" style="text-align:center;"><i>(Không có công việc công khai)</i></td>
             </tr>
         }
         @foreach (var item in Model.Tasks)

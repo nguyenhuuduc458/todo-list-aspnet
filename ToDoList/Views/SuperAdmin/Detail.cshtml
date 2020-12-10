@@ -1,10 +1,13 @@
-﻿@model  ToDoList.Models.Employee
+﻿@{ 
+    ViewBag.Title = "Thông tin của quản trị viên";
+}
+@model  ToDoList.Models.Employee
 <div>
-    <h4>Thông tin chi tiết của nhân viên</h4>
+    <h4>Thông tin của quản trị viên</h4>
     <hr />
     <dl class="dl-horizontal">
         <dt>
-            @Html.DisplayNameFor(tuple => tuple.Name)
+            @Html.DisplayNameFor(tuple => tuple.Name):
         </dt>
 
         <dd>
@@ -12,7 +15,7 @@
         </dd>
 
         <dt>
-            @Html.DisplayNameFor(tuple => tuple.BirthDate)
+            @Html.DisplayNameFor(tuple => tuple.BirthDate):
         </dt>
 
         <dd>
@@ -24,7 +27,7 @@
         </dd>
 
         <dt>
-            @Html.DisplayNameFor(tuple => tuple.Gender)
+            @Html.DisplayNameFor(tuple => tuple.Gender):
         </dt>
 
         <dd>
@@ -32,15 +35,17 @@
         </dd>
 
         <dt>
-            @Html.DisplayNameFor(tuple => tuple.Email)
+            @Html.DisplayNameFor(tuple => tuple.Email):
         </dt>
 
         <dd>
             @Html.DisplayFor(tuple => tuple.Email)
         </dd>
+
         <dt>
-            @Html.DisplayNameFor(tuple => tuple.IsActive)
+            @Html.DisplayNameFor(tuple => tuple.IsActive):
         </dt>
+        
         <dd>
             @{
                 var model = Model as ToDoList.Models.Employee;

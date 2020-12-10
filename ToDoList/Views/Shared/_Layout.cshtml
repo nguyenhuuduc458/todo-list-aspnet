@@ -17,6 +17,8 @@
 
     @*Custom styles for this template*@
     <link href=@Url.Content("/Content/BoostrapPageIndex/css/simple-sidebar.css") rel="stylesheet">
+    <link href=@Url.Content("/Content/css/task_detail.css") rel="stylesheet"/>
+    <link href=@Url.Content("/Content/css/file.css") rel="stylesheet" />
     
     <style type="text/css" rel="stylesheet">
         th > a {
@@ -38,6 +40,10 @@
 
         .add-btn {
             float: right;
+        }
+
+        .project-list > tbody > tr > td {
+            padding: 12px 8px;
         }
     </style>
 </head>
@@ -77,7 +83,7 @@
                     <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                Xin chào: @Session["Name"]
+                                Xin chào, @Session["Name"]
                             </a>
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
                                 <a class="dropdown-item" href="@Url.Action("Logout","Account")">Đăng xuất</a>

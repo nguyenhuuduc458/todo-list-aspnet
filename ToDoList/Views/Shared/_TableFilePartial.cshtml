@@ -2,12 +2,12 @@
 
 <div class="assign-team mt-4 ">
     @*<h5 class="m-b-5">Danh sách tập tin đính kèm</h5>*@
-    @Html.LabelFor(model => model.ListFile, "StatusId", htmlAttributes: new { @class = "control-label col-md-2" })
-    <div class="table-responsive table-striped col-md-10">
+    @Html.LabelFor(model => model.ListFile, "Danh sách tập tin đính kèm", htmlAttributes: new { @class = "control-label" })
+    <div class="table-responsive table-striped">
         <table class="table">
             <thead class="thead-dark">
                 <tr>
-                    <th>Mã File</th>
+                    <th>Mã file</th>
                     <th>Tên file</th>
                     <th>Thao tác</th>
                 </tr>
@@ -18,7 +18,11 @@
                     <tr>
                         <td>@item.Id </td>
                         <td>@item.C_Path </td>
-                        <td class="btnDeleteFile" id="@item.Id" fileName="@item.C_Path" taskId="@item.TaskId"> DELETE </td>
+                        <td class="btnDeleteFile" id="@item.Id" fileName="@item.C_Path" taskId="@item.TaskId">
+                            <button type="button" class="btn btn-danger" aria-label="Xóa">
+                                <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+                            </button>
+                        </td>
                     </tr>
                 }
             </tbody>

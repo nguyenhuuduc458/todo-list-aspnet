@@ -35,8 +35,8 @@ namespace ToDoList.Models
         [Display(Name = "Giới tính")]
         public string Gender { get; set; }
         [Display(Name = "Email")]
-        [Required(ErrorMessage = "Vui lòng nhập Email")]
-        [EmailAddress(ErrorMessage = "Invalid Email Address")]
+        [Required(ErrorMessage = "Vui lòng nhập email")]
+        [EmailAddress(ErrorMessage = "Email không hợp lệ")]
         public string Email { get; set; }
         public string C_Password { get; set; }
         [Display(Name = "Trạng Thái")]

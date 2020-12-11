@@ -26,7 +26,6 @@ namespace ToDoList.Models
     
         public int Id { get; set; }
         [Display(Name = "Tiêu đề")]
-        [Required(ErrorMessage = "Vui lòng nhập tiêu đề công việc")]
         public string Title { get; set; }
         [Display(Name = "Ngày bắt đầu")]
         [Required(ErrorMessage = "Vui lòng chọn ngày bắt đầu")]

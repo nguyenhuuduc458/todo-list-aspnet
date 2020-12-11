@@ -98,12 +98,12 @@ namespace ToDoList.Repositories
         /*STATISTICAL PAGE*/
         public string findCreatorOfTask(int taskId)
         {
-            var creators = context
-                            .Assignments
-                            .Where(t => t.TaskId == taskId)
-                            .Select(e => e.Employee)
-                            .Select(e => e.Name);
-            return creators.First().ToString();
+            var creator = context
+                           .TaskLogs
+                           .Where(t => t.TaskId == taskId && (t.Content.Equals("Đã khởi tạo công việc") || t.Content.Equals("Khởi tạo công việc")))
+                           .Select(t => t.Employee.Name)
+                           .FirstOrDefault();
+            return creator;
         }
 
         public IEnumerable<StatiscalTaskByStatusModel> loadStatiscalTaskByStatus(DateTime startDate, DateTime endDate, int statusId)

@@ -208,6 +208,7 @@ namespace ToDoList.Services
             return new DetailTaskVM
             {
                 task = task,
+                creator = taskRepository.findCreatorOfTask(taskId.GetValueOrDefault()),
                 Comments = taskRepository.loadCommentOfTask(taskId.GetValueOrDefault()),
                 TaskLogs = taskRepository.loadTaskLogOfTask(taskId.GetValueOrDefault()),
                 EmployeeAssign = taskRepository.getEmployeeAssignToTask(taskId.GetValueOrDefault()),

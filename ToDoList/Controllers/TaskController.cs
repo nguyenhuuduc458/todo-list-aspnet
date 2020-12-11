@@ -137,7 +137,7 @@ namespace ToDoList.Controllers
                 if(string.IsNullOrEmpty(TaskCreateVM.Title))
                 {
                     ViewBag.errorTitle = "Vui lòng nhập tiêu đề";
-                    flag = false;
+                    flag = false; 
                 }
                 if(DateTime.Compare(TaskCreateVM.StartDate,defaultDate) == 0)
                 {
@@ -153,7 +153,7 @@ namespace ToDoList.Controllers
                 {
                     if (!dateValid(TaskCreateVM.StartDate, TaskCreateVM.EndDate))
                     {
-                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu phải lớn hơn thời điểm kết thúc";
+                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu phải nhỏ hơn thời điểm kết thúc";
                         flag = false;
                     }
                 }
@@ -350,7 +350,7 @@ namespace ToDoList.Controllers
                 {
                     if (!dateValid(TaskEditVM.StartDate, TaskEditVM.EndDate))
                     {
-                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu phải lớn hơn thời điểm kết thúc";
+                        ViewBag.ErrorEndDate = "Thời điểm bắt đầu phải nhỏ hơn thời điểm kết thúc";
                         flag = false;
                     }
                 }
@@ -368,9 +368,9 @@ namespace ToDoList.Controllers
                 {
                     foreach (HttpPostedFileBase item in TaskEditVM.File)
                     {
-                        if (item.ContentLength >= 4 * 1024 * 1024)
+                        if (item.ContentLength >= 5 * 1024 * 1024)
                         {
-                            ViewBag.fileError = "Dung lượng tệp đính kèm không được lớn hơn 4mb";
+                            ViewBag.fileError = "Dung lượng tệp đính kèm không được lớn hơn 5mb";
                             flag = false;
                             break;
                         }
@@ -405,9 +405,14 @@ namespace ToDoList.Controllers
                     t.EndDate = TaskEditVM.EndDate;
                     t.StatusId = TaskEditVM.StatusId;
                     t.Title = TaskEditVM.Title;
-                    if (DateTime.Compare(now, t.EndDate) > 0)
+                    if (DateTime.Compare(now, t.EndDate) > 0 && t.StatusId == 1)
                     {
                         t.StatusId = 3; //Trễ hạn
+                    }
+
+                    if(DateTime.Compare(now, t.EndDate) < 0 && t.StatusId == 3)
+                    {
+                        t.StatusId = 1; //đang làm
                     }
 
                     //Save new name file to writelog

@@ -9,7 +9,7 @@ namespace ToDoList.ViewModel
 {
     public class DetailTaskVM
     {
-
+        public string creator { get; set; }
         public Task task { get; set; }
         public IEnumerable<CommentModel> Comments { get; set; }
         public List<TaskLogModel> TaskLogs { get; set; } 
